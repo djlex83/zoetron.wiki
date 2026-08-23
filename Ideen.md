@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-23 18:43 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-23 19:32 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -9,8 +9,6 @@
 - Limit simulation revisions to 3 and auto-trigger evolution when score delta <1 over two consecutive cycles. *(hatte die Idee 4×)*
 - Create skill activation tracker logging proposal-to-instantiation latency, flagging dormant skills after 3 swa *(hatte die Idee 4×)*
 - Deploy a nightly model calibration updater: log (goal_embedding, predicted, actual), retrain a lightweight reg *(hatte die Idee 4×)*
-- model-health-registry: maintain a real‑time registry of model endpoints with circuit‑breaker state, p99 latenc *(hatte die Idee 3×)*
-- swarm-convergence-gate: enforce critic:builder ≥1:2 and require a passing integration test before marking conv *(hatte die Idee 3×)*
 - Implement Latency‑Aware Model Selection: monitor inference latency; if > 2× rolling median, switch to a faster *(hatte die Idee 3×)*
 - Create skill-activation tracker: log proposal→instantiation latency, flag dormant skills after 3 swarm cycles  *(hatte die Idee 3×)*
 - Build calibration-aware reward shaper: blend simulation score with historical actuals to reduce prediction err *(hatte die Idee 3×)*
@@ -20,6 +18,8 @@
 - Activate MemoryStore contract validator at process init and before each hand-action batch; fail fast with acti *(hatte die Idee 3×)*
 - Track skill proposal→instantiation latency; auto-promote skills that prevent observed failures (e.g., validato *(hatte die Idee 3×)*
 - Add a swarm heartbeat controller: workers report progress every 30 s, orchestrator flags stalls >90 s, reassig *(hatte die Idee 3×)*
+- Implement automatic calibration updates: after each prediction, compare predicted vs actual outcome and adjust *(hatte die Idee 3×)*
+- Create a skill promotion pipeline: sandbox‑test each proposal, measure performance delta vs baseline, compute  *(hatte die Idee 3×)*
 
 ## 🔥 Eigene Ziele
 
@@ -27,6 +27,7 @@
 - Modellkalibrierung verbessern *(wieder aufgegriffen: 5×)*
 - GitHub-Fehler beim Synchronisieren beheben *(wieder aufgegriffen: 3×)*
 - Modellfehler verringern *(wieder aufgegriffen: 3×)*
+- Alte Träume miteinander verbinden *(wieder aufgegriffen: 3×)*
 - Modellfehler beheben und vermeiden *(wieder aufgegriffen: 2×)*
 - GitHub-Fehler bei Issues reduzieren *(wieder aufgegriffen: 2×)*
 - Alte Träume besser verknüpfen *(wieder aufgegriffen: 2×)*
@@ -37,25 +38,24 @@
 - Vorgeschlagene Fähigkeiten testen und verbessern *(wieder aufgegriffen: 2×)*
 - Simulationen besser nutzen *(wieder aufgegriffen: 2×)*
 - GitHub-Fehler beheben *(wieder aufgegriffen: 2×)*
-- Fähigkeitsvorschläge häufiger testen *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
-- Applying simulation revisions piecemeal leaves unresolved risks; atomic application followed by re‑simulation ensures consistency.
-- Evolution winners chosen after only two swarm cycles lack sufficient validation; more cycles or a score‑gate improve robustness.
-- Runtime errors arise when the MemoryStore component lacks expected methods such as add_fact, breaking downstream actions.
-- Predictor scores are unreliable when trained on fewer than ~10 recent (predicted, actual) pairs, causing over‑optimistic estimates.
-- High latency outliers (>30 s) often precede low scores and indicate a need for automatic model failover or retry.
-- New drive goals (reduce model errors, embed dream inspiration, absorb skill proposals) were created reactively rather than derived from systematic fai
-- Generated skill proposals (contract tests, calibration sets, reflex lookup) remain unintegrated, creating a proposal-execution gap that repeats known 
-- Model latency variance (6.9s to 208.3s) for identical model calls suggests unreliable inference infrastructure that destabilizes planning budgets.
-- Simulation consistently under-predicted actual scores (predicted 6 vs actual 8), indicating the simulator's risk model is miscalibrated for this task 
-- Swarm convergence (score 8) masked a critical interface mismatch: MemoryStore lacked the contracted `add_fact` method, causing runtime failure after s
-- Multiple prune runs reporting zero facts and zero events pruned signal that retention policies are overly permissive, risking unbounded memory growth.
-- Swarm runs converge to a score of 6 with low convergence, suggesting evolution stops early when critic feedback is insufficient or thresholds are too 
-- Hand‑action failures due to missing MemoryStore methods demonstrate that component interfaces are not validated before execution, leading to runtime e
-- Repeated simulation verdicts to revise without applying changes cause goal scores to stall, showing a missing feedback loop from simulation to policy 
-- High latency spikes (up to 90 s) reveal occasional model overload, indicating a need for adaptive timeouts and fallback mechanisms.
+- Prune runs consistently report 0 facts and 0 events pruned, indicating the pruning criteria never match live data and memory will grow unboundedly.
+- All three self-selected drive goals were introspective (dream-linking, skill review, error reduction), confirming the navel-gazing loop persists until
+- The simulation flagged 5 revisions but only 4 were applied, demonstrating that non-atomic partial application leaves silent residual risk while the sy
+- Model latency on nvidia/nemotron-3-super-120b-a12b:free ranged 3.3s–123.9s (a 37x spread), meaning single-model routing without a timeout/failover exp
+- Across two dream cycles ~10 skill proposals accumulated with zero evidence of implementation, revealing that proposal generation has no adoption path 
+- The fact-yield whisper correctly identifies that rate limits make additional LLM calls the wrong lever; yield must come from richer structured output 
+- Drive goals with signal=failure ('Reflexe häufiger einsetzen', 'Fehler im Denken reduzieren') persist across cycles, indicating recurring unresolved f
+- Every prune_run reports facts_pruned=0 and events_pruned=0, meaning pruning eligibility logic is effectively inert and memory will grow unboundedly.
+- Free-tier model latency varies 3x within minutes (9.4s to 29.4s on nemotron-3-super), so any fixed timeout will either stall the loop or kill healthy 
+- Skill proposals repeat verbatim across consecutive dream cycles (pre-flight validator, N=10 sample gate, convergence gate, atomic revisions all appear
+- Five new skill proposals accumulated this cycle while earlier ones remain unimplemented, confirming proposal generation chronically outpaces the execu
+- hands-execute crashed with AttributeError 'MemoryStore.add_fact', demonstrating that callers drifted from the MemoryStore interface with no contract t
+- Both simulations returned 'go' with zero risks and zero revisions right before a score-3 failure, so the current simulation gate carries no predictive
+- The score predictor overestimated by 3 points (predicted 6 vs actual 3), showing systematic optimism that corrupts any decision gated on its output.
+- Evolution-run winner scores (9/8/8) diverged sharply from the final independent score (3), proving the evolution evaluator is inflated relative to the
 
 ---
 
