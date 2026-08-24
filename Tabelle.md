@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 1736 Neuronen · 33323 bewertete Synapsen
+Stand: 1746 Neuronen · 33566 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -10,8 +10,8 @@ Stand: 1736 Neuronen · 33323 bewertete Synapsen
 
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
-| 1 | 💭 | Latency spikes up to 62.5 s reveal the need for timeout, fallbac… | 158 | 0.25 |
-| 2 | 💭 | High latency variance (2.8s–83.8s) for same model shows need for… | 150 | 0.25 |
+| 1 | 💭 | Latency spikes up to 62.5 s reveal the need for timeout, fallbac… | 159 | 0.25 |
+| 2 | 💭 | High latency variance (2.8s–83.8s) for same model shows need for… | 152 | 0.25 |
 | 3 | 🚫 | 🚫 Gescheiterter Versuch für „Fußball: erste eigene Ei“ (Note 1/1… | 158 | 0.23 |
 | 4 | 🚫 | 🚫 Gescheiterter Versuch für „Best-of-N mit unbestechl“ (Note 3/1… | 158 | 0.23 |
 | 5 | 🚫 | 🚫 Gescheiterter Versuch für „Ersten Swarm-Lauf mit Sc“ (Note 3/1… | 158 | 0.23 |
