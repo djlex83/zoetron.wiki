@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 04:22 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 05:10 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,7 +23,7 @@
 
 ## 🔥 Eigene Ziele
 
-- Häufige Modellfehler verstehen und beheben *(wieder aufgegriffen: 8×)*
+- Häufige Modellfehler verstehen und beheben *(wieder aufgegriffen: 9×)*
 - Vorgeschlagene Fähigkeiten endlich ausprobieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Modellfehler verstehen und beheben *(wieder aufgegriffen: 6×)*
@@ -32,15 +32,20 @@
 - Alte Träume miteinander verbinden *(wieder aufgegriffen: 3×)*
 - Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Vorgeschlagene Fähigkeiten wirklich ausprobieren *(wieder aufgegriffen: 3×)*
+- Vorgeschlagene Fähigkeiten tatsächlich ausprobieren *(wieder aufgegriffen: 3×)*
 - Vorgeschlagene Fähigkeiten umsetzen *(wieder aufgegriffen: 2×)*
 - Schwarm-Aufgaben zu Ende bringen *(wieder aufgegriffen: 2×)*
 - Warum Modelle oft scheitern *(wieder aufgegriffen: 2×)*
 - Warum Modelle scheitern, herausfinden *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten ausprobieren *(wieder aufgegriffen: 2×)*
-- Vorschläge endlich ausprobieren *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Calibration was exact (predicted 4 vs actual 4), so the score-prediction heuristic is trustworthy enough to gate whether a goal deserves another itera
+- hand_action failed instantly (exit 1, 0.02s) and gh_issue_error shows MemoryStore lacks add_fact, indicating an interface mismatch between the planned
+- Metabolism was in 'conserve' state capping the run at max_tasks=3/max_iterations=1, which likely prevented convergence within the observed 2 cycles.
+- The evolution run produced a winning variant scored 9/10, but the swarm still finished at score 4 with converged=false, meaning the evolved winner was
+- The primary model (stealth/ox-alpha) and first fallback (z-ai/glm-5.2) both hit 429 rate limits repeatedly, while nvidia/nemotron-3-ultra-550b-a55b:fr
 - Calibration missed by 2 (predicted 3 vs actual 5) and the swarm did not converge after 2 cycles despite evolution improving variant scores from 6 to 9
 - A hard code defect blocked execution: MemoryStore lacks add_fact, raising AttributeError in hands-execute — this is a deterministic bug, not transient
 - stealth/ox-alpha succeeded in 5 of 7 attempts with acceptable latency (15–236s), making it the only reliable fallback; retry logic should prefer it im
@@ -51,11 +56,6 @@
 - Swarm consistently fails to converge (score 3, 2 cycles) on knowledge-distillation goals, suggesting insufficient critic depth or premature terminatio
 - MemoryStore missing 'add_fact' method reveals absent interface contract enforcement, allowing silent no-op operations until runtime.
 - Systemic 429 rate limits across all free-tier providers indicate shared quota exhaustion, not isolated endpoint failures.
-- Current metabolism limits (max 3 tasks, 1 iteration) restrict experimentation; expanding iteration capacity while conserving resources would enhance l
-- Tasks parked after three failed attempts reveal a decision‑making bottleneck that can be automated with confidence‑based thresholds.
-- The exemplar‑bank concept demonstrates that in‑context learning from prior high‑reward examples can accelerate skill acquisition without full retraini
-- Successful low‑latency runs show that limiting input token count while preserving essential context improves reliability.
-- Repeated 429 'Too Many Requests' errors indicate that request throttling and retry mechanisms are needed to stabilize model access.
 
 ---
 
