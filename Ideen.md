@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 07:21 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 07:50 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -16,20 +16,20 @@
 - Add a startup contract test that asserts MemoryStore exposes add_fact, query, and prune with correct signature *(hatte die Idee 2×)*
 - Modify the swarm controller to raise max_cycles or force a replan whenever score stays below 6 after the first *(hatte die Idee 2×)*
 - Build a skill-execution queue that dequeues the oldest untested proposal every idle cycle and runs it in a san *(hatte die Idee 2×)*
-- Implement exponential backoff with jitter and per-model health scoring before circuit breaker triggers.
-- Add request batching and local response caching for idempotent operations to reduce API call volume.
-- Create a lightweight local fallback model for critical path operations when all remote models are rate-limited
-- Introduce predictive rate-limit avoidance by tracking quota reset windows and scheduling around them.
+- Implement exponential backoff with jitter (5s, 30s, 120s) and max retries before marking a model as rate-limit
+- Build a provider-diverse model ladder with at least one paid/dedicated endpoint to avoid single-point-of-failu
+- Add a per-model lockout registry with TTL that model selection consults to skip recently rate-limited models.
+- Create latency profiles per model (p50, p95) to set dynamic timeouts and detect stalls early.
 
 ## 🔥 Eigene Ziele
 
 - Häufige Modellfehler verstehen und beheben *(wieder aufgegriffen: 11×)*
 - Vorgeschlagene Fähigkeiten endlich ausprobieren *(wieder aufgegriffen: 8×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Modellfehler verstehen und beheben *(wieder aufgegriffen: 6×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 5×)*
+- Vorgeschlagene Fähigkeiten wirklich ausprobieren *(wieder aufgegriffen: 5×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
-- Vorgeschlagene Fähigkeiten wirklich ausprobieren *(wieder aufgegriffen: 4×)*
 - Modellfehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
 - Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Vorgeschlagene Fähigkeiten tatsächlich ausprobieren *(wieder aufgegriffen: 3×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Calibration was perfect (predicted 4 vs actual 4) yet the outcome itself was poor, showing the predictor is well-calibrated but the goal pipeline need
+- The swarm finished with score 4/10 and converged=false after 2 cycles despite evolution producing variants scoring up to 9/10, meaning the winner-sele
+- A hard crash in hands-execute ('MemoryStore' object has no attribute 'add_fact') shows the memory API contract is not enforced at startup, allowing co
+- The nvidia/nemotron-3-ultra-550b-a55b:free model successfully absorbed both failover calls (latency 5.8s and 11.7s), proving it is a reliable fallback
+- 429 rate-limit failures on openrouter.ai occurred twice in quick succession across both stealth/ox-alpha and z-ai/glm-5.2:free, indicating a shared pr
 - prune_run removed 0 facts and 0 events despite an error event and parked goals in memory, showing the pruning criteria are too conservative to reclaim
 - 35 skill proposals have accumulated untested while new ones keep being generated, indicating proposal generation outpaces validation capacity and need
 - Goals are parked only after 3 failed attempts (e.g., the Destillat-Datensatz goal), so a convergence gate or explicit waiver decision should trigger e
@@ -51,11 +56,6 @@
 - Thirty skill proposals have accumulated but only a handful are validated, creating an untested backlog.
 - Metabolism conserve mode imposes a 1-iteration budget that forces premature goal closure before convergence.
 - Rate-limiting (429) on primary models repeatedly halts execution because no automatic provider failover exists.
-- Metabolism correctly throttled to conserve mode under stress 1.0 (max 3 tasks, 1 iteration), but the swarm still ran a full simulation plus evolution,
-- Calibration is accurate on this goal (predicted 3 vs actual 3, abs_error 0), so predicted scores can be trusted as a gating signal before spending com
-- The evolution loop works end-to-end when the primary model is available: a 3/10 deliverable was revised to a winning variant scoring 9/10 in one run.
-- Rate-limit failures cluster in bursts (three within ~10 seconds), indicating parallel or rapid sequential calls to the same provider; adding exponenti
-- Free-tier models (stealth/ox-alpha, z-ai/glm-5.2:free) fail repeatedly with 429 rate limits while nvidia/nemotron-3-ultra succeeds consistently, so th
 
 ---
 
