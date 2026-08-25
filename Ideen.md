@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 03:51 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 04:22 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -13,13 +13,13 @@
 - Add skill registrar that only accepts a skill after its generate() passes a non-placeholder smoke test in a sa *(hatte die Idee 2×)*
 - Create proposal tracker that deduplicates proposals, ages them, and auto-escalates unimplemented ones >3 dream *(hatte die Idee 2×)*
 - Instrument every model call with latency SLO (p95 < 30s); on breach, auto-fallback to next model and emit degr *(hatte die Idee 2×)*
-- Implement circuit breaker for model calls: cache last successful response and return it when latency exceeds 1
-- Add simulation memoization keyed by (goal, parameters) hash to skip re-simulation of identical scenarios.
-- Create swarm supervisor that tracks heartbeat per sub-task and auto-requeues stalled workers after 30s timeout
-- Schedule nightly benchmark suite comparing current model against baseline on fixed prompt set, alert on >10% l
-- Develop local quantized model fallback (e.g., 4-bit Nemotron) for critical-path inference when upstream is ove
 - Implement a per-endpoint circuit breaker for model calls that caches the last successful response and serves i
 - Memoize simulations keyed by hash(goal, parameters) so identical scenarios skip re-execution.
+- Add a swarm supervisor that tracks a heartbeat per sub-task and auto-requeues workers stalled beyond 30 second
+- Create a proposal-to-simulation pipeline: every skill_proposal event automatically enqueues a matching simulat
+- Add usage-aware pruning: record last-access timestamps on facts/events and evict entries untouched for N days 
+- Implement exponential backoff with jitter (e.g., 5s, 30s, 120s) before retrying any 429 instead of immediately
+- Build a provider-diverse fallback ladder mixing paid or differently-hosted endpoints so a single shared rate l
 
 ## 🔥 Eigene Ziele
 
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Calibration missed by 2 (predicted 3 vs actual 5) and the swarm did not converge after 2 cycles despite evolution improving variant scores from 6 to 9
+- A hard code defect blocked execution: MemoryStore lacks add_fact, raising AttributeError in hands-execute — this is a deterministic bug, not transient
+- stealth/ox-alpha succeeded in 5 of 7 attempts with acceptable latency (15–236s), making it the only reliable fallback; retry logic should prefer it im
+- The 404 on nvidia/nemotron-3-ultra-550b-a55b:free followed by an automatic 1800s lockout after 3 consecutive failures shows the circuit-breaker works,
+- 429 rate-limit errors cluster across multiple free-tier models simultaneously (stealth/ox-alpha, z-ai/glm-5.2:free, gemma variants), indicating shared
 - Error handling is fragmented: hand failures spawn GitHub issues but trigger no automatic recovery or model failover.
 - Model latency variance (26-48s for same model) makes interactive task planning unreliable without latency-aware routing.
 - Swarm consistently fails to converge (score 3, 2 cycles) on knowledge-distillation goals, suggesting insufficient critic depth or premature terminatio
@@ -51,11 +56,6 @@
 - The exemplar‑bank concept demonstrates that in‑context learning from prior high‑reward examples can accelerate skill acquisition without full retraini
 - Successful low‑latency runs show that limiting input token count while preserving essential context improves reliability.
 - Repeated 429 'Too Many Requests' errors indicate that request throttling and retry mechanisms are needed to stabilize model access.
-- MemoryStore contract violations (silent no-op prune) indicate missing interface verification at startup/CI, allowing broken methods to persist undetec
-- System operates in conserve mode (max 3 tasks, 1 iteration) while simultaneously attempting high-complexity swarm evolution, creating resource content
-- Football prediction swarm received 'go' verdict with 3 risks and 3 revisions, yet no post-swarm backtest against the 50.2% baseline occurred before me
-- Multiple skill proposals exist (backoff, validation gates, calibration, contract tests, latency routing) but none have been executed or validated in p
-- Rate limiting (429 errors) on primary models (stealth/ox-alpha, z-ai/glm-5.2) forces fallback to nemotron-3-ultra which consistently succeeds at ~13s 
 
 ---
 
