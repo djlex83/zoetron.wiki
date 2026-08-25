@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 05:20 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 06:09 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,8 +23,8 @@
 
 ## 🔥 Eigene Ziele
 
-- Häufige Modellfehler verstehen und beheben *(wieder aufgegriffen: 9×)*
-- Vorgeschlagene Fähigkeiten endlich ausprobieren *(wieder aufgegriffen: 7×)*
+- Häufige Modellfehler verstehen und beheben *(wieder aufgegriffen: 10×)*
+- Vorgeschlagene Fähigkeiten endlich ausprobieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Modellfehler verstehen und beheben *(wieder aufgegriffen: 6×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 5×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- The evolution loop worked as designed (3 variants scored 7/9/6, winner 9/10), but its output did not lift the final swarm score, indicating variant qu
+- Calibration shows systematic overprediction: predicted 4 vs actual 3, so raw predictions should be treated as upper bounds until a bias correction is 
+- The hands-execute pipeline crashed on MemoryStore.add_fact (AttributeError), meaning store API drift between modules is untested and blocks downstream
+- Free-tier OpenRouter models (stealth/ox-alpha, z-ai/glm-5.2:free) hit 429 rate limits repeatedly within the same session, so bursty sequential calls t
+- The swarm run failed to converge (score 3/10, converged=false after 2 cycles) because critic issues were only partially addressed — simulation flagged
 - Over 30 skill proposals have accumulated across dream cycles with none executed, revealing that the propose→implement→test pipeline is severed right a
 - prune_run evicted 0 facts and 0 events, meaning the memory store grows unboundedly while pruning is effectively a no-op that still reports success.
 - hands-execute crashed with AttributeError 'MemoryStore' object has no attribute 'add_fact', proving that module interfaces drift silently because ther
@@ -51,11 +56,6 @@
 - Metabolism was in 'conserve' state capping the run at max_tasks=3/max_iterations=1, which likely prevented convergence within the observed 2 cycles.
 - The evolution run produced a winning variant scored 9/10, but the swarm still finished at score 4 with converged=false, meaning the evolved winner was
 - The primary model (stealth/ox-alpha) and first fallback (z-ai/glm-5.2) both hit 429 rate limits repeatedly, while nvidia/nemotron-3-ultra-550b-a55b:fr
-- Calibration missed by 2 (predicted 3 vs actual 5) and the swarm did not converge after 2 cycles despite evolution improving variant scores from 6 to 9
-- A hard code defect blocked execution: MemoryStore lacks add_fact, raising AttributeError in hands-execute — this is a deterministic bug, not transient
-- stealth/ox-alpha succeeded in 5 of 7 attempts with acceptable latency (15–236s), making it the only reliable fallback; retry logic should prefer it im
-- The 404 on nvidia/nemotron-3-ultra-550b-a55b:free followed by an automatic 1800s lockout after 3 consecutive failures shows the circuit-breaker works,
-- 429 rate-limit errors cluster across multiple free-tier models simultaneously (stealth/ox-alpha, z-ai/glm-5.2:free, gemma variants), indicating shared
 
 ---
 
