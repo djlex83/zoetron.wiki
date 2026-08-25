@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 06:52 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 07:21 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -16,10 +16,10 @@
 - Add a startup contract test that asserts MemoryStore exposes add_fact, query, and prune with correct signature *(hatte die Idee 2×)*
 - Modify the swarm controller to raise max_cycles or force a replan whenever score stays below 6 after the first *(hatte die Idee 2×)*
 - Build a skill-execution queue that dequeues the oldest untested proposal every idle cycle and runs it in a san *(hatte die Idee 2×)*
-- Implement exponential backoff with jitter (e.g., 5s, 30s, 120s) before retrying any 429 instead of immediately
-- Build a provider-diverse fallback ladder mixing paid or differently-hosted endpoints so a single shared rate l
-- Maintain a central per-model lockout registry that is checked during model selection so locked models are skip
-- Set per-model expected-latency profiles (e.g., ≥180s for stealth/ox-alpha) used to choose timeouts and decide 
+- Implement exponential backoff with jitter and per-model health scoring before circuit breaker triggers.
+- Add request batching and local response caching for idempotent operations to reduce API call volume.
+- Create a lightweight local fallback model for critical path operations when all remote models are rate-limited
+- Introduce predictive rate-limit avoidance by tracking quota reset windows and scheduling around them.
 
 ## 🔥 Eigene Ziele
 
@@ -30,8 +30,8 @@
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 5×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
 - Vorgeschlagene Fähigkeiten wirklich ausprobieren *(wieder aufgegriffen: 4×)*
+- Modellfehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
 - Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
-- Modellfehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Vorgeschlagene Fähigkeiten tatsächlich ausprobieren *(wieder aufgegriffen: 3×)*
 - Vorgeschlagene Fähigkeiten umsetzen *(wieder aufgegriffen: 2×)*
 - Schwarm-Aufgaben zu Ende bringen *(wieder aufgegriffen: 2×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- prune_run removed 0 facts and 0 events despite an error event and parked goals in memory, showing the pruning criteria are too conservative to reclaim
+- 35 skill proposals have accumulated untested while new ones keep being generated, indicating proposal generation outpaces validation capacity and need
+- Goals are parked only after 3 failed attempts (e.g., the Destillat-Datensatz goal), so a convergence gate or explicit waiver decision should trigger e
+- The swarm twice ended with verdict 'revise' and score 5 but converged=false, meaning revisions were applied yet the convergence criterion was never re
+- hands-execute crashed on 'MemoryStore' object has no attribute 'add_fact', revealing that store method signatures drift from call sites without a cont
 - Swarm controller exits on low scores instead of replanning, wasting simulation effort.
 - Prune runs consistently evict zero items, indicating the retention policy is not enforced.
 - Thirty skill proposals have accumulated but only a handful are validated, creating an untested backlog.
@@ -51,11 +56,6 @@
 - The evolution loop works end-to-end when the primary model is available: a 3/10 deliverable was revised to a winning variant scoring 9/10 in one run.
 - Rate-limit failures cluster in bursts (three within ~10 seconds), indicating parallel or rapid sequential calls to the same provider; adding exponenti
 - Free-tier models (stealth/ox-alpha, z-ai/glm-5.2:free) fail repeatedly with 429 rate limits while nvidia/nemotron-3-ultra succeeds consistently, so th
-- The evolution loop worked as designed (3 variants scored 7/9/6, winner 9/10), but its output did not lift the final swarm score, indicating variant qu
-- Calibration shows systematic overprediction: predicted 4 vs actual 3, so raw predictions should be treated as upper bounds until a bias correction is 
-- The hands-execute pipeline crashed on MemoryStore.add_fact (AttributeError), meaning store API drift between modules is untested and blocks downstream
-- Free-tier OpenRouter models (stealth/ox-alpha, z-ai/glm-5.2:free) hit 429 rate limits repeatedly within the same session, so bursty sequential calls t
-- The swarm run failed to converge (score 3/10, converged=false after 2 cycles) because critic issues were only partially addressed — simulation flagged
 
 ---
 
