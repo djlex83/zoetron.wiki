@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 03:21 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 03:51 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -13,21 +13,21 @@
 - Add skill registrar that only accepts a skill after its generate() passes a non-placeholder smoke test in a sa *(hatte die Idee 2×)*
 - Create proposal tracker that deduplicates proposals, ages them, and auto-escalates unimplemented ones >3 dream *(hatte die Idee 2×)*
 - Instrument every model call with latency SLO (p95 < 30s); on breach, auto-fallback to next model and emit degr *(hatte die Idee 2×)*
-- Add mandatory invocation smoke test in act_done: execute each new tool once with synthetic input and verify no
-- Build skill_proposal_filter that scores proposals by novelty, feasibility, and alignment with active drive goa
-- Create benchmark_arbitrator that detects stalled optimization (3 cycles no improvement), snapshots state, and 
-- Instrument prune_run with candidate_generated vs candidate_pruned metrics; auto-tune aggressiveness when prune
-- Implement model_health.py with per-model EMA latency, 3-state circuit breaker (trip at 2× median, probe recove
-- Replace filesystem-polling bruecke.py with a proper IPC channel (Unix domain socket or named pipe) that suppor
-- Add a skill_proposal_filter that scores proposals by novelty, feasibility, and alignment with active drive goa
+- Implement circuit breaker for model calls: cache last successful response and return it when latency exceeds 1
+- Add simulation memoization keyed by (goal, parameters) hash to skip re-simulation of identical scenarios.
+- Create swarm supervisor that tracks heartbeat per sub-task and auto-requeues stalled workers after 30s timeout
+- Schedule nightly benchmark suite comparing current model against baseline on fixed prompt set, alert on >10% l
+- Develop local quantized model fallback (e.g., 4-bit Nemotron) for critical-path inference when upstream is ove
+- Implement a per-endpoint circuit breaker for model calls that caches the last successful response and serves i
+- Memoize simulations keyed by hash(goal, parameters) so identical scenarios skip re-execution.
 
 ## 🔥 Eigene Ziele
 
+- Häufige Modellfehler verstehen und beheben *(wieder aufgegriffen: 8×)*
+- Vorgeschlagene Fähigkeiten endlich ausprobieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
-- Häufige Modellfehler verstehen und beheben *(wieder aufgegriffen: 7×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 6×)*
-- Vorgeschlagene Fähigkeiten endlich ausprobieren *(wieder aufgegriffen: 6×)*
 - Modellfehler verstehen und beheben *(wieder aufgegriffen: 6×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 5×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
 - Alte Träume miteinander verbinden *(wieder aufgegriffen: 3×)*
 - Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Error handling is fragmented: hand failures spawn GitHub issues but trigger no automatic recovery or model failover.
+- Model latency variance (26-48s for same model) makes interactive task planning unreliable without latency-aware routing.
+- Swarm consistently fails to converge (score 3, 2 cycles) on knowledge-distillation goals, suggesting insufficient critic depth or premature terminatio
+- MemoryStore missing 'add_fact' method reveals absent interface contract enforcement, allowing silent no-op operations until runtime.
+- Systemic 429 rate limits across all free-tier providers indicate shared quota exhaustion, not isolated endpoint failures.
 - Current metabolism limits (max 3 tasks, 1 iteration) restrict experimentation; expanding iteration capacity while conserving resources would enhance l
 - Tasks parked after three failed attempts reveal a decision‑making bottleneck that can be automated with confidence‑based thresholds.
 - The exemplar‑bank concept demonstrates that in‑context learning from prior high‑reward examples can accelerate skill acquisition without full retraini
@@ -51,11 +56,6 @@
 - Football prediction swarm received 'go' verdict with 3 risks and 3 revisions, yet no post-swarm backtest against the 50.2% baseline occurred before me
 - Multiple skill proposals exist (backoff, validation gates, calibration, contract tests, latency routing) but none have been executed or validated in p
 - Rate limiting (429 errors) on primary models (stealth/ox-alpha, z-ai/glm-5.2) forces fallback to nemotron-3-ultra which consistently succeeds at ~13s 
-- Simulation flagged 'revise' with 5 risks but only 3 revisions were applied, showing the revision loop silently drops identified risks instead of eithe
-- The swarm failed to converge after 2 cycles and still shipped a 3/10 result, indicating convergence checks are not gating output quality — low scores 
-- A hard crash in hands-execute (MemoryStore.add_fact AttributeError) reveals that hand-execution code paths are not covered by any integration test bef
-- Repeated 429 rate-limit failures on openrouter.ai across multiple models (stealth/ox-alpha, z-ai/glm-5.2:free) show free-tier routing has no backoff o
-- The football predictor (zoetron_4cd6909a57) scored 49.79% against a 50.18% baseline with worse log-loss (1.0133 vs 1.0073), meaning added model comple
 
 ---
 
