@@ -1,16 +1,15 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 02:13 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 02:23 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
 
-- Implement model_health.py with per-model EMA latency, 3-state circuit breaker (trip at 2× median, probe recove *(hatte die Idee 4×)*
-- Add mandatory invocation smoke test in act_done: execute each new tool once with synthetic input and verify no *(hatte die Idee 3×)*
-- Build skill_proposal_filter that scores proposals by novelty, feasibility, and alignment with active drive goa *(hatte die Idee 3×)*
-- Instrument prune_run with candidate_generated vs candidate_pruned metrics; auto-tune aggressiveness when prune *(hatte die Idee 3×)*
+- Implement model_health.py with per-model EMA latency, 3-state circuit breaker (trip at 2× median, probe recove *(hatte die Idee 3×)*
 - Exempt goals tagged 'test-time-compute' from conserve-mode iteration caps, or require stress < 0.5 before laun *(hatte die Idee 3×)*
-- Create benchmark_arbitrator that detects stalled optimization (3 cycles no improvement), snapshots state, and  *(hatte die Idee 2×)*
+- Add mandatory invocation smoke test in act_done: execute each new tool once with synthetic input and verify no *(hatte die Idee 2×)*
+- Build skill_proposal_filter that scores proposals by novelty, feasibility, and alignment with active drive goa *(hatte die Idee 2×)*
+- Instrument prune_run with candidate_generated vs candidate_pruned metrics; auto-tune aggressiveness when prune *(hatte die Idee 2×)*
 - ProposalLedger: persist every skill proposal with a stable ID, problem-class tag, and status (open/in_progress *(hatte die Idee 2×)*
 - Trigger forced memory review when two consecutive prune_runs remove 0 items: scan the oldest 20% of facts/even *(hatte die Idee 2×)*
 - Add a circuit breaker that pauses all OpenRouter calls for a cooldown after N consecutive 429s within a 60-sec *(hatte die Idee 2×)*
@@ -20,6 +19,7 @@
 - Instrument every model call with latency SLO (p95 < 30s); on breach, auto-fallback to next model and emit degr *(hatte die Idee 2×)*
 - Add __getattr__ fallback or explicit add_fact to MemoryStore and write a contract test that fails if any calle
 - Implement circuit-breaker with exponential backoff and per-model p50/p95 latency tracking for routing.
+- Build skill-adoption ledger: proposal → PR → deploy → impact metric; alert on proposals stale >14 days.
 
 ## 🔥 Eigene Ziele
 
@@ -30,17 +30,22 @@
 - Modellfehler verstehen und beheben *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
 - Alte Träume miteinander verbinden *(wieder aufgegriffen: 3×)*
+- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Vorgeschlagene Fähigkeiten wirklich ausprobieren *(wieder aufgegriffen: 3×)*
-- Vorgeschlagene Skills wirklich nutzen *(wieder aufgegriffen: 2×)*
 - Schwärme zuverlässiger zum Abschluss bringen *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten umsetzen *(wieder aufgegriffen: 2×)*
 - Schwarm-Aufgaben zu Ende bringen *(wieder aufgegriffen: 2×)*
-- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 2×)*
 - Warum Modelle oft scheitern *(wieder aufgegriffen: 2×)*
 - Warum Modelle scheitern, herausfinden *(wieder aufgegriffen: 2×)*
+- Vorgeschlagene Fähigkeiten ausprobieren *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Simulation flagged 'revise' with 5 risks but only 3 revisions were applied, showing the revision loop silently drops identified risks instead of eithe
+- The swarm failed to converge after 2 cycles and still shipped a 3/10 result, indicating convergence checks are not gating output quality — low scores 
+- A hard crash in hands-execute (MemoryStore.add_fact AttributeError) reveals that hand-execution code paths are not covered by any integration test bef
+- Repeated 429 rate-limit failures on openrouter.ai across multiple models (stealth/ox-alpha, z-ai/glm-5.2:free) show free-tier routing has no backoff o
+- The football predictor (zoetron_4cd6909a57) scored 49.79% against a 50.18% baseline with worse log-loss (1.0133 vs 1.0073), meaning added model comple
 - The prune_run removed zero facts and zero events, so memory growth is unbounded and pruning logic is currently a no-op that should be investigated or 
 - nvidia/nemotron-3-ultra-550b-a55b:free completed both large tasks (3051 and 8284 output tokens) without failure, making it the most reliable fallback 
 - The football prediction task shows systematic overprediction (predicted 4 vs actual 3; delta -0.5 over 15 edges), meaning internal confidence/scoring 
@@ -51,11 +56,6 @@
 - The football predictor zoetron_058e699a31 landed at 50.01% accuracy vs. a 50.18% baseline with worse log-loss (1.0103 vs 1.0073), meaning all variants
 - The swarm failed to converge (score 4/10 after 2 cycles) despite evolution selecting a 9/10 variant internally, showing that winner selection does not
 - 429 Too Many Requests errors hit both z-ai/glm-5.2:free and stealth/ox-alpha within the same window, indicating shared rate-limit pressure on OpenRout
-- The evolution loop improved variant scores (4→9) but did not converge externally after 2 cycles, suggesting score-based stopping criteria must incorpo
-- The hands-execute step crashed on 'MemoryStore' lacking 'add_fact', showing interface drift between modules that a schema/contract test would have cau
-- Rate-limit failures (429) clustered across multiple free-tier models simultaneously, so retrying the same model immediately is wasteful; failover to a
-- Both football variants underperformed the 50.2% baseline (worst by -25.95pp), indicating the zoetron prediction approach has no edge and needs a funda
-- The swarm's internal critic scores (9/10 winner) diverged sharply from the external measurement (4/10), meaning self-evaluation without real-world val
 
 ---
 
