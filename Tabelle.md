@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 1827 Neuronen · 36542 bewertete Synapsen
+Stand: 1837 Neuronen · 36773 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
