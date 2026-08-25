@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 07:50 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 12:22 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- The hands-execute step crashed with AttributeError 'MemoryStore' object has no attribute 'add_fact', indicating an API drift between the memory module
+- Calibration error was only 1 point (predicted 4 vs actual 3), suggesting the scoring predictor is reliable enough to gate whether an evolution run is 
+- Simulation gates are working as intended: the 'revise' verdict (5 risks, 1 revision) preceded the failed attempt while the later 'go' verdict (3 revis
+- The swarm's first attempt on the LoRA goal scored 3/10 but evolution over 3 variants raised it to 9/10, confirming that critic-driven variant generati
+- 429 rate-limit failures on openrouter.ai occur in a fixed pattern (stealth/ox-alpha then z-ai/glm-5.2:free) and are always recoverable by falling back
 - Calibration was perfect (predicted 4 vs actual 4) yet the outcome itself was poor, showing the predictor is well-calibrated but the goal pipeline need
 - The swarm finished with score 4/10 and converged=false after 2 cycles despite evolution producing variants scoring up to 9/10, meaning the winner-sele
 - A hard crash in hands-execute ('MemoryStore' object has no attribute 'add_fact') shows the memory API contract is not enforced at startup, allowing co
@@ -51,11 +56,6 @@
 - Goals are parked only after 3 failed attempts (e.g., the Destillat-Datensatz goal), so a convergence gate or explicit waiver decision should trigger e
 - The swarm twice ended with verdict 'revise' and score 5 but converged=false, meaning revisions were applied yet the convergence criterion was never re
 - hands-execute crashed on 'MemoryStore' object has no attribute 'add_fact', revealing that store method signatures drift from call sites without a cont
-- Swarm controller exits on low scores instead of replanning, wasting simulation effort.
-- Prune runs consistently evict zero items, indicating the retention policy is not enforced.
-- Thirty skill proposals have accumulated but only a handful are validated, creating an untested backlog.
-- Metabolism conserve mode imposes a 1-iteration budget that forces premature goal closure before convergence.
-- Rate-limiting (429) on primary models repeatedly halts execution because no automatic provider failover exists.
 
 ---
 
