@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 06:21 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 06:52 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -13,19 +13,19 @@
 - Add skill registrar that only accepts a skill after its generate() passes a non-placeholder smoke test in a sa *(hatte die Idee 2×)*
 - Create proposal tracker that deduplicates proposals, ages them, and auto-escalates unimplemented ones >3 dream *(hatte die Idee 2×)*
 - Instrument every model call with latency SLO (p95 < 30s); on breach, auto-fallback to next model and emit degr *(hatte die Idee 2×)*
+- Add a startup contract test that asserts MemoryStore exposes add_fact, query, and prune with correct signature *(hatte die Idee 2×)*
+- Modify the swarm controller to raise max_cycles or force a replan whenever score stays below 6 after the first *(hatte die Idee 2×)*
+- Build a skill-execution queue that dequeues the oldest untested proposal every idle cycle and runs it in a san *(hatte die Idee 2×)*
 - Implement exponential backoff with jitter (e.g., 5s, 30s, 120s) before retrying any 429 instead of immediately
 - Build a provider-diverse fallback ladder mixing paid or differently-hosted endpoints so a single shared rate l
 - Maintain a central per-model lockout registry that is checked during model selection so locked models are skip
 - Set per-model expected-latency profiles (e.g., ≥180s for stealth/ox-alpha) used to choose timeouts and decide 
-- Design and implement the Hermes bridge: a persistent message channel to the messenger agent, reusing the archi
-- Implement exponential backoff with jitter and per-model health scoring before circuit breaker triggers.
-- Add request batching and local response caching for idempotent operations to reduce API call volume.
 
 ## 🔥 Eigene Ziele
 
 - Häufige Modellfehler verstehen und beheben *(wieder aufgegriffen: 11×)*
+- Vorgeschlagene Fähigkeiten endlich ausprobieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
-- Vorgeschlagene Fähigkeiten endlich ausprobieren *(wieder aufgegriffen: 7×)*
 - Modellfehler verstehen und beheben *(wieder aufgegriffen: 6×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 5×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Swarm controller exits on low scores instead of replanning, wasting simulation effort.
+- Prune runs consistently evict zero items, indicating the retention policy is not enforced.
+- Thirty skill proposals have accumulated but only a handful are validated, creating an untested backlog.
+- Metabolism conserve mode imposes a 1-iteration budget that forces premature goal closure before convergence.
+- Rate-limiting (429) on primary models repeatedly halts execution because no automatic provider failover exists.
 - Metabolism correctly throttled to conserve mode under stress 1.0 (max 3 tasks, 1 iteration), but the swarm still ran a full simulation plus evolution,
 - Calibration is accurate on this goal (predicted 3 vs actual 3, abs_error 0), so predicted scores can be trusted as a gating signal before spending com
 - The evolution loop works end-to-end when the primary model is available: a 3/10 deliverable was revised to a winning variant scoring 9/10 in one run.
@@ -51,11 +56,6 @@
 - The hands-execute pipeline crashed on MemoryStore.add_fact (AttributeError), meaning store API drift between modules is untested and blocks downstream
 - Free-tier OpenRouter models (stealth/ox-alpha, z-ai/glm-5.2:free) hit 429 rate limits repeatedly within the same session, so bursty sequential calls t
 - The swarm run failed to converge (score 3/10, converged=false after 2 cycles) because critic issues were only partially addressed — simulation flagged
-- Over 30 skill proposals have accumulated across dream cycles with none executed, revealing that the propose→implement→test pipeline is severed right a
-- prune_run evicted 0 facts and 0 events, meaning the memory store grows unboundedly while pruning is effectively a no-op that still reports success.
-- hands-execute crashed with AttributeError 'MemoryStore' object has no attribute 'add_fact', proving that module interfaces drift silently because ther
-- The swarm ended at score 4/10 non-converged after only 2 cycles despite an evolution run producing a 9/10 winner, showing the cycle budget terminates 
-- Free-tier OpenRouter models (stealth/ox-alpha, z-ai/glm-5.2) fail in synchronized 429 bursts while nvidia/nemotron keeps succeeding, so failover must 
 
 ---
 
