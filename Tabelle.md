@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 2025 Neuronen · 33343 bewertete Synapsen
+Stand: 2034 Neuronen · 33459 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -22,8 +22,8 @@ Stand: 2025 Neuronen · 33343 bewertete Synapsen
 | 10 | 💭 | Same model (nemotron-3-super) shows 8x latency variance (4.4s to… | 118 | 0.25 |
 | 11 | 💭 | Simulation verdicts='go' with 5 risks/5 revisions rarely transla… | 117 | 0.25 |
 | 12 | 💭 | Despite 5 revisions for 5 risks, the simulation verdict remained… | 122 | 0.24 |
-| 13 | 💭 | Model latency variance (4.6–138 s) violates SLOs and destabilize… | 119 | 0.25 |
-| 14 | 💭 | Missing interface contract validation risks AttributeError failu… | 115 | 0.25 |
+| 13 | 💭 | Missing interface contract validation risks AttributeError failu… | 116 | 0.25 |
+| 14 | 💭 | Model latency variance (4.6–138 s) violates SLOs and destabilize… | 119 | 0.25 |
 | 15 | 💭 | High latency variance (25–288s) on the same model makes fixed ti… | 117 | 0.25 |
 
 ## Die 15 stärksten Synapsen

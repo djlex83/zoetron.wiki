@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-26 00:06 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-26 00:13 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning removed nothing (0 facts, 0 events), suggesting memory growth is unchecked while attention is spent on low-yield consolidation cycles.
+- Five skill proposals were generated in this window but zero were executed or tested, confirming a persistent proposal-to-adoption gap that proposal-ag
+- The single 30s timeout is an outlier failure mode distinct from fast exits and needs its own handling path (timeout budget + retry), as already propos
+- Failures are interleaved between successes rather than clustered, so they likely stem from specific action types or argument shapes, not a systemic en
+- All hand_action failures except one exited within 0.03s, indicating immediate precondition/argument validation rejections rather than mid-execution er
 - Latency variance on model calls (2.4s vs 22.4s for similar token counts) correlates with output size, so long-form generation tasks should be budgeted
 - The swarm finished with score 4 but converged=false after only 2 cycles and 4 of 5 revisions applied, suggesting convergence is being cut short by cyc
 - Selbstdiagnose reported zero organ defects in the same window where ~40% of hand_actions failed, revealing a monitoring blind spot: action-layer failu
@@ -51,11 +56,6 @@
 - Simulation verdicts are consistently 'revise' but only a fraction of proposed revisions get applied (5→1, 4→3), meaning the revision-application step 
 - The swarm repeatedly terminates at score 5 without converging after only 2 cycles, indicating the termination criterion rewards 'acceptable' over 'con
 - hand_action is the most fragile subsystem: two distinct failure modes occurred (exit 1 in 0.03s and a 25s timeout), so every shell invocation needs bo
-- The hand_action exiting with code 1 in 0.03s indicates an immediate startup failure (bad path/binary/config), which a cheap pre-flight dry-run would h
-- The z-ai/glm-5.2:free network error ('Cannot assign requested address') plus a successful nemotron fallback confirms free-tier models are unreliable e
-- The calibration gap (predicted 6 vs actual 3) shows the system systematically overestimates its own capability on novel automation goals by roughly 2x
-- Evolution variant selection works: in the run with scores [6, 9, 7], the winner (index 1) was the highest-scoring variant, so the failure lies downstr
-- The 'Cortex-Upgrade-Reflex' goal failed twice at score 3/10 because swarm termination fired after only 2 cycles without convergence, cutting short the
 
 ---
 
