@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-25 23:35 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-08-26 00:06 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Latency variance on model calls (2.4s vs 22.4s for similar token counts) correlates with output size, so long-form generation tasks should be budgeted
+- The swarm finished with score 4 but converged=false after only 2 cycles and 4 of 5 revisions applied, suggesting convergence is being cut short by cyc
+- Selbstdiagnose reported zero organ defects in the same window where ~40% of hand_actions failed, revealing a monitoring blind spot: action-layer failu
+- The 30s timeout on one hand_action shows that retry logic must distinguish between instant rejections (fix inputs first) and hangs (abort and change a
+- Fast-failing hand_actions (exit 1 at ~0.03s) cluster together, indicating a systematic precondition failure (e.g., missing file, bad arguments, or wro
 - Skill proposals are accumulating faster than they are tested (the 'stale' drive signal confirms this), creating an unvalidated backlog that risks comp
 - Model latency is highly bimodal (3–22s typical vs. one 372s spike with 6238 output tokens), so long-generation tasks need an explicit time budget or s
 - Simulation verdicts are consistently 'revise' but only a fraction of proposed revisions get applied (5→1, 4→3), meaning the revision-application step 
@@ -51,11 +56,6 @@
 - The calibration gap (predicted 6 vs actual 3) shows the system systematically overestimates its own capability on novel automation goals by roughly 2x
 - Evolution variant selection works: in the run with scores [6, 9, 7], the winner (index 1) was the highest-scoring variant, so the failure lies downstr
 - The 'Cortex-Upgrade-Reflex' goal failed twice at score 3/10 because swarm termination fired after only 2 cycles without convergence, cutting short the
-- Prune runs removed zero facts and zero events, suggesting the pruning criteria are too conservative and memory is growing without pressure toward rele
-- 40+ skill proposals have accumulated but almost none were tested, so the proposal pipeline is producing knowledge that never converts into capability.
-- Reflex execution of the Cortex-Upgrade-Reflex succeeded in 0.5s and converged immediately, proving that pre-packaged reflexes outperform full swarm de
-- Selbstdiagnose found 9 ConnectError findings concentrated in the dream and drive organs, indicating transient network failures rather than logic bugs 
-- The swarm failed to converge (score 3, converged=false) because the critic kept issuing 'revise' verdicts while the 2-cycle budget expired before revi
 
 ---
 
