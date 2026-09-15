@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 7861 Neuronen · 810414 bewertete Synapsen
+Stand: 7860 Neuronen · 810125 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -15,7 +15,7 @@ Stand: 7861 Neuronen · 810414 bewertete Synapsen
 | 3 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 845 | 0.23 |
 | 4 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 838 | 0.22 |
 | 5 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 778 | 0.24 |
-| 6 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 791 | 0.23 |
+| 6 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 792 | 0.23 |
 | 7 | 💭 | Rate-limited models (glm-5.2) repeatedly fail with 429 errors wh… | 765 | 0.23 |
 | 8 | 💭 | Model failures cascade: nemotron-3-ultra returns 502 upstream er… | 756 | 0.23 |
 | 9 | 💭 | Repeated 429 errors across multiple Google and Poolside models i… | 747 | 0.24 |

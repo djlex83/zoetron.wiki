@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 19:31 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 19:48 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -24,23 +24,28 @@
 ## 🔥 Eigene Ziele
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 21×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 11×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 10×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 9×)*
-- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 7×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 7×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
-- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 4×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
+- Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 5×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
-- Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 - Ferngedächtnisse verbinden *(wieder aufgegriffen: 3×)*
+- Veraltete Fakten aktualisieren *(wieder aufgegriffen: 3×)*
+- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Swarm goals become stale over time, requiring periodic refresh to maintain relevance.
+- Reflex invocations can fail silently, necessitating input schema validation and safe defaults.
+- Hand actions fail when file paths are invalid or empty, so pre-execution filesystem validation is essential.
+- High metabolism stress (1.0) triggers a conserve state with limited task budget, indicating the need for adaptive load shedding.
+- Model API calls frequently fail with 429/502 errors and timeouts, requiring robust retry and fallback mechanisms.
 - Combining reflex-based error analysis with dream consolidation creates a self-healing feedback loop.
 - Many skill proposals are never built; a proposal-to-tool conversion pipeline with schema validation would close this gap.
 - Stale swarm knowledge hinders learning, so a scheduled refresh pipeline using reflex tools is essential.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate without implementation, creating a gap between ideation and execution that blocks system improvement.
 - Predicted performance metrics are systematically overconfident; applying a historical-error-based calibration factor brings planning closer to reality
 - Free-tier models frequently fail with 429 rate-limit errors; a router with exponential backoff and paid-tier fallback is essential for swarm reliabili
-- Dream and swarm cycles operate in isolation; merging them into a single joint reasoning loop would allow cross-pollination of insights and reduce redu
-- Reflex tools (e.g., trägeinnerungen-verbinden.py) run without input validation, leading to silent failures; wrap each reflex with schema checks and fa
-- System stress at 1.0 triggers conserve mode but does not automatically shed low-priority tasks; an adaptive load-shedder should drop tasks when stress
-- Hand actions fail because they execute without verifying that the target path exists and contains data; a pre-flight validator must gate every filesys
-- Primary models (gemma-4-26b/31b) consistently return 429 errors without retry logic, causing cascade failures; durable fix: exponential backoff with j
 
 ---
 
