@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 21:00 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 21:19 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -24,12 +24,12 @@
 ## 🔥 Eigene Ziele
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 19×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 10×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 9×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 9×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 5×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- The volume of pruned events suggests that the event generation process may be creating excessive noise, requiring better filtering at the source.
+- Automated reflexes for updating outdated goals are effective for self-maintenance and should be extended to other stale data sources.
+- The system's reliance on a single successful model (dots-studio) indicates a vulnerability that should be mitigated with diverse provider options.
+- A flat lockout policy after consecutive failures is too rigid; differentiated backoff strategies based on error type would improve system responsivene
+- Frequent model failures due to network timeouts and rate limiting highlight the need for resilient fallback mechanisms in distributed LLM calls.
 - The memory pruning process removed 9 facts and 29 events, showing that aggressive, regular context pruning is essential to maintain system responsiven
 - Self-diagnosis successfully detected and logged a transient 'push' organ failure, demonstrating that lightweight, periodic organ health checks can cat
 - The swarm achieved a high convergence score of 8 on the combined dream-swarm goal in a single cycle, proving that tightly coupled planning and executi
@@ -51,11 +56,6 @@
 - The simulation-revision loop caught 4 risks and prompted 5 revisions before execution, validating its risk-detection value.
 - The dots-studio/dots-3-note-preview:free model succeeded on all attempts despite latency spikes up to 89.6 seconds.
 - Free Google Gemma models consistently fail with HTTP 429 rate-limit errors, making them unreliable for production swarm tasks.
-- Metabolic stress reached 1.0 with a constrained budget, suggesting that task prioritization and iteration limits are needed.
-- Multiple skill proposals were generated but none were implemented, revealing a gap in converting ideas into functional tools.
-- The reflex 'traum-erinnerungen-verarbeiten.py' failed due to an invalid input path, highlighting the need for pre-execution validation.
-- The fallback model dots-studio/dots-3-note-preview:free shows high latency and large token usage, necessitating dynamic token budgeting.
-- The frequent HTTP 429 errors from google/gemma models indicate rate limiting and require a circuit-breaker mechanism.
 
 ---
 
