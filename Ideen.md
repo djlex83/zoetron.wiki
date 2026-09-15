@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 23:12 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 23:32 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -9,10 +9,6 @@
 - stale_facts_reflex_scheduler(): triggers domain-specific refresh reflexes based on fact age and access frequen *(hatte die Idee 4×)*
 - model_health_router_with_fallback(): tracks latency/429 rates per endpoint; fails over within 2s to next-healt *(hatte die Idee 3×)*
 - hand_action_preflight_with_dependency_graph(): checks paths, permissions, and transitive deps; returns structu *(hatte die Idee 3×)*
-- Add a pre-execution validator for reflex tools that checks file paths and environment variables. *(hatte die Idee 2×)*
-- Limit dream consolidation to the last 50 events and use the fastest available model. *(hatte die Idee 2×)*
-- Schedule periodic pruning of facts and events during low-activity windows. *(hatte die Idee 2×)*
-- Wrap hand actions in async timeout guards with a circuit breaker to prevent cascade blocking. *(hatte die Idee 2×)*
 - Build a proposal scoring engine that ranks skill proposals by urgency and historical success rate. *(hatte die Idee 2×)*
 - Implement a staleness detector that triggers automated data refreshes when swarm information exceeds a freshne *(hatte die Idee 2×)*
 - Design a fallback chain that routes requests through a sequence of models, skipping those that return 429 or e *(hatte die Idee 2×)*
@@ -20,17 +16,21 @@
 - Create path resolver utility that expands all file operations to absolute paths using ZOETRON_DATA and sys.arg *(hatte die Idee 2×)*
 - Build simulation harness that automatically applies revisions, runs TOR verification, and only commits on grün *(hatte die Idee 2×)*
 - Add metabolic budget guard that queues non-critical tasks when stress > 0.8 and max_iterations < 2. *(hatte die Idee 2×)*
+- Reactivate swarm feedback loop with scheduled polls and staleness detection to replace drive_goal signal:stale *(hatte die Idee 2×)*
+- Create a staleness detector that monitors swarm data age against freshness thresholds and triggers automated r *(hatte die Idee 2×)*
+- Add a warm-up routine that sends low-priority probe requests to each provider at startup and after cooldown to *(hatte die Idee 2×)*
+- Build simulation-revision pipeline as reusable skill: ingest stale facts → simulate risks → generate revisions *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
-- Modellfehler reduzieren *(wieder aufgegriffen: 18×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 8×)*
+- Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
-- Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Destructive tool calls (os.remove, subprocess) are correctly rejected pending human approval, but this can halt progress if non-destructive alternativ
+- Evolution generated a variant scoring 9/10, but the final swarm score stayed at 5/10, revealing a gap between evolved plans and execution constraints.
+- Google Gemma free models repeatedly return 429 Too Many Requests, indicating a shared rate limit that requires request spacing.
+- The circuit breaker blocks a model for 1800 seconds after 3 consecutive failures, preventing repeated attempts but also removing fallback options.
+- The model dots-studio/dots-3-note-preview:free is the only consistently successful model; all others fail with timeouts or 429 errors.
 - Calibration overestimated the result (predicted 8, actual 5), so the prediction model should be adjusted based on recent error patterns.
 - Timeouts and 502 upstream errors are transient; retrying with exponential backoff can recover without manual intervention.
 - Repeated 429 Too Many Requests from gemma models show rate limits are exceeded; spacing requests or using backoff would prevent this.
@@ -51,11 +56,6 @@
 - The dots-studio model succeeded despite 23s latency, proving that latency alone should not trigger failover.
 - Timeouts on large models show that fixed timeouts are insufficient; timeouts should scale with expected output token count.
 - Repeated 429 errors from Google models indicate rate limiting; a per-provider request quota with automatic failover is essential.
-- Fallback model (dots-studio) succeeds but with 25-41s latency, making it unsuitable for reflex-time SLAs without request queuing and priority lanes.
-- Recurring push organ errors and the "verify organ errors" drive goal indicate missing closed-loop diagnosis-to-remediation for organ health.
-- Skill proposals accumulate in memory but lack an automated pipeline to convert them into validated, registered tools, creating the "integrate faster" 
-- Reflex-driven maintenance (renew info, prune, refresh swarm) converges reliably but operates reactively without predictive scheduling.
-- Model 429 errors on Gemma variants reveal missing circuit-breaker and fallback logic, causing repeated failures before manual fallback to dots-studio 
 
 ---
 
