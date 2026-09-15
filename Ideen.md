@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 22:10 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 22:42 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -9,21 +9,21 @@
 - stale_facts_reflex_scheduler(): triggers domain-specific refresh reflexes based on fact age and access frequen *(hatte die Idee 4×)*
 - model_health_router_with_fallback(): tracks latency/429 rates per endpoint; fails over within 2s to next-healt *(hatte die Idee 3×)*
 - hand_action_preflight_with_dependency_graph(): checks paths, permissions, and transitive deps; returns structu *(hatte die Idee 3×)*
-- Implement a model health scoring system that tracks success rate, latency, and error class, auto‑demoting mode *(hatte die Idee 2×)*
-- Add a circuit‑breaker per provider that pauses for 60 seconds on 429 errors and reduces max tokens on timeouts *(hatte die Idee 2×)*
-- Create a pre‑execution validator for reflex tools that checks file paths, environment variables, and required  *(hatte die Idee 2×)*
-- Develop a simulation‑to‑action converter that automatically translates approved simulation steps into real exe *(hatte die Idee 2×)*
-- Build a latency‑aware model selector that prefers low‑latency models and warms them with dummy requests to red *(hatte die Idee 2×)*
 - Implement a model fallback chain with health checks, exponential backoff, and rate-limit tracking. *(hatte die Idee 2×)*
 - Add a pre-execution validator for reflex tools that checks file paths and environment variables. *(hatte die Idee 2×)*
 - Limit dream consolidation to the last 50 events and use the fastest available model. *(hatte die Idee 2×)*
 - Schedule periodic pruning of facts and events during low-activity windows. *(hatte die Idee 2×)*
 - Wrap hand actions in async timeout guards with a circuit breaker to prevent cascade blocking. *(hatte die Idee 2×)*
 - Build a proposal scoring engine that ranks skill proposals by urgency and historical success rate. *(hatte die Idee 2×)*
+- Implement a staleness detector that triggers automated data refreshes when swarm information exceeds a freshne *(hatte die Idee 2×)*
+- Design a fallback chain that routes requests through a sequence of models, skipping those that return 429 or e *(hatte die Idee 2×)*
+- Implement model router with health checks that auto-fails over to dots-studio when Nvidia/Google endpoints ret *(hatte die Idee 2×)*
+- Create path resolver utility that expands all file operations to absolute paths using ZOETRON_DATA and sys.arg *(hatte die Idee 2×)*
+- Build simulation harness that automatically applies revisions, runs TOR verification, and only commits on grün *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
-- Modellfehler reduzieren *(wieder aufgegriffen: 19×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 18×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
@@ -36,11 +36,16 @@
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
-- Veraltete Fakten auffrischen *(wieder aufgegriffen: 3×)*
-- Ferngedächtnisse verbinden *(wieder aufgegriffen: 3×)*
+- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning 10 facts and 34 events in one cycle highlights the need for a value-based retention policy to protect important memories.
+- Reflex actions successfully refreshed stale swarm data, demonstrating that automated maintenance scripts reduce manual overhead.
+- The dots-studio model succeeded despite 23s latency, proving that latency alone should not trigger failover.
+- Timeouts on large models show that fixed timeouts are insufficient; timeouts should scale with expected output token count.
+- Repeated 429 errors from Google models indicate rate limiting; a per-provider request quota with automatic failover is essential.
 - Fallback model (dots-studio) succeeds but with 25-41s latency, making it unsuitable for reflex-time SLAs without request queuing and priority lanes.
 - Recurring push organ errors and the "verify organ errors" drive goal indicate missing closed-loop diagnosis-to-remediation for organ health.
 - Skill proposals accumulate in memory but lack an automated pipeline to convert them into validated, registered tools, creating the "integrate faster" 
@@ -51,11 +56,6 @@
 - Stale swarm information can lead to outdated goals, so periodic refresh is necessary.
 - The dots-studio model consistently succeeds with moderate latency, making it a reliable fallback option.
 - Repeated 429 errors from Google Gemma models indicate rate limiting that requires backoff and fallback.
-- The volume of pruned events suggests that the event generation process may be creating excessive noise, requiring better filtering at the source.
-- Automated reflexes for updating outdated goals are effective for self-maintenance and should be extended to other stale data sources.
-- The system's reliance on a single successful model (dots-studio) indicates a vulnerability that should be mitigated with diverse provider options.
-- A flat lockout policy after consecutive failures is too rigid; differentiated backoff strategies based on error type would improve system responsivene
-- Frequent model failures due to network timeouts and rate limiting highlight the need for resilient fallback mechanisms in distributed LLM calls.
 
 ---
 
