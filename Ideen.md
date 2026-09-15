@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 20:42 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 21:00 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,11 +23,11 @@
 
 ## 🔥 Eigene Ziele
 
-- Modellfehler reduzieren *(wieder aufgegriffen: 20×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 19×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 10×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 9×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- The memory pruning process removed 9 facts and 29 events, showing that aggressive, regular context pruning is essential to maintain system responsiven
+- Self-diagnosis successfully detected and logged a transient 'push' organ failure, demonstrating that lightweight, periodic organ health checks can cat
+- The swarm achieved a high convergence score of 8 on the combined dream-swarm goal in a single cycle, proving that tightly coupled planning and executi
+- The system generated five actionable skill proposals but has not yet implemented them, creating a bottleneck where planning outpaces execution capabil
+- The frequent timeouts and HTTP 429 rate-limit errors from nvidia and google/gemma endpoints contrast with the stable performance of dots-studio, highl
 - Despite 6 model failures, the swarm completed the task because the fallback chain automatically routed to a working model.
 - Calibration predicted score 8 and actual was 8 with zero error, confirming the scoring model's accuracy for this task type.
 - The simulation-revision loop caught 4 risks and prompted 5 revisions before execution, validating its risk-detection value.
@@ -51,11 +56,6 @@
 - The reflex 'traum-erinnerungen-verarbeiten.py' failed due to an invalid input path, highlighting the need for pre-execution validation.
 - The fallback model dots-studio/dots-3-note-preview:free shows high latency and large token usage, necessitating dynamic token budgeting.
 - The frequent HTTP 429 errors from google/gemma models indicate rate limiting and require a circuit-breaker mechanism.
-- The self-diagnosis reporting zero organ issues while external API calls fail indicates that system health checks must incorporate external dependency 
-- Large token outputs (e.g., 2697 tokens) paired with high latency suggest that complex generation tasks should be broken down to prevent API rate-limit
-- The initial hand action failure followed by a successful execution highlights the importance of retry logic and state verification for transient exter
-- The successful resolution of the stale swarm goals update via a dedicated reflex script shows that bypassing LLM planning with targeted automation is 
-- Recurrent HTTP 429 rate-limit errors on Google's Gemma models demonstrate that relying on specific free-tier endpoints without a fallback mechanism is
 
 ---
 
