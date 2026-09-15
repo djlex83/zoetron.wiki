@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 20:00 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 20:13 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -26,8 +26,8 @@
 - Modellfehler reduzieren *(wieder aufgegriffen: 20×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 10×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 9×)*
+- Modelle stabiler machen *(wieder aufgegriffen: 8×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 8×)*
-- Modelle stabiler machen *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- The self-diagnosis reporting zero organ issues while external API calls fail indicates that system health checks must incorporate external dependency 
+- Large token outputs (e.g., 2697 tokens) paired with high latency suggest that complex generation tasks should be broken down to prevent API rate-limit
+- The initial hand action failure followed by a successful execution highlights the importance of retry logic and state verification for transient exter
+- The successful resolution of the stale swarm goals update via a dedicated reflex script shows that bypassing LLM planning with targeted automation is 
+- Recurrent HTTP 429 rate-limit errors on Google's Gemma models demonstrate that relying on specific free-tier endpoints without a fallback mechanism is
 - The successful `dots-studio` model exhibited latencies up to 91.8 seconds with 10,000 output tokens, proving that long-running generation tasks must b
 - The calibration prediction was off by 3 points (predicted 5, actual 8), suggesting that the predictive heuristic underestimates the output quality whe
 - The swarm achieved a high score of 8 and converged in a single cycle, showing that the predefined planner-builder-critic architecture is highly effect
@@ -51,11 +56,6 @@
 - Hand actions fail when file paths are invalid or empty, so pre-execution filesystem validation is essential.
 - High metabolism stress (1.0) triggers a conserve state with limited task budget, indicating the need for adaptive load shedding.
 - Model API calls frequently fail with 429/502 errors and timeouts, requiring robust retry and fallback mechanisms.
-- Combining reflex-based error analysis with dream consolidation creates a self-healing feedback loop.
-- Many skill proposals are never built; a proposal-to-tool conversion pipeline with schema validation would close this gap.
-- Stale swarm knowledge hinders learning, so a scheduled refresh pipeline using reflex tools is essential.
-- Repeated model failures indicate a need for a circuit-breaker that automatically disables endpoints after multiple errors.
-- Model latency and token usage fluctuate widely, requiring adaptive token budgets and timeout handling.
 
 ---
 
