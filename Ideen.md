@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 21:19 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 21:37 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -24,23 +24,28 @@
 ## 🔥 Eigene Ziele
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 19×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 9×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 6×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
+- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 5×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
+- Veraltete Fakten auffrischen *(wieder aufgegriffen: 3×)*
 - Ferngedächtnisse verbinden *(wieder aufgegriffen: 3×)*
 - Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning facts and events improves memory efficiency and reduces clutter.
+- Pairing distant memories can reveal patterns but may introduce noise if not filtered.
+- Stale swarm information can lead to outdated goals, so periodic refresh is necessary.
+- The dots-studio model consistently succeeds with moderate latency, making it a reliable fallback option.
+- Repeated 429 errors from Google Gemma models indicate rate limiting that requires backoff and fallback.
 - The volume of pruned events suggests that the event generation process may be creating excessive noise, requiring better filtering at the source.
 - Automated reflexes for updating outdated goals are effective for self-maintenance and should be extended to other stale data sources.
 - The system's reliance on a single successful model (dots-studio) indicates a vulnerability that should be mitigated with diverse provider options.
@@ -51,11 +56,6 @@
 - The swarm achieved a high convergence score of 8 on the combined dream-swarm goal in a single cycle, proving that tightly coupled planning and executi
 - The system generated five actionable skill proposals but has not yet implemented them, creating a bottleneck where planning outpaces execution capabil
 - The frequent timeouts and HTTP 429 rate-limit errors from nvidia and google/gemma endpoints contrast with the stable performance of dots-studio, highl
-- Despite 6 model failures, the swarm completed the task because the fallback chain automatically routed to a working model.
-- Calibration predicted score 8 and actual was 8 with zero error, confirming the scoring model's accuracy for this task type.
-- The simulation-revision loop caught 4 risks and prompted 5 revisions before execution, validating its risk-detection value.
-- The dots-studio/dots-3-note-preview:free model succeeded on all attempts despite latency spikes up to 89.6 seconds.
-- Free Google Gemma models consistently fail with HTTP 429 rate-limit errors, making them unreliable for production swarm tasks.
 
 ---
 
