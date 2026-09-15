@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 19:17 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-15 19:31 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Combining reflex-based error analysis with dream consolidation creates a self-healing feedback loop.
+- Many skill proposals are never built; a proposal-to-tool conversion pipeline with schema validation would close this gap.
+- Stale swarm knowledge hinders learning, so a scheduled refresh pipeline using reflex tools is essential.
+- Repeated model failures indicate a need for a circuit-breaker that automatically disables endpoints after multiple errors.
+- Model latency and token usage fluctuate widely, requiring adaptive token budgets and timeout handling.
 - Unbounded model outputs inflate latency and cost; per-call token budgets with automatic truncation create predictable resource usage.
 - Tool input/output contract violations are preventable through pre-flight schema validation, avoiding cascading failures during execution.
 - Skill proposals accumulate without implementation, creating a gap between ideation and execution that blocks system improvement.
@@ -51,11 +56,6 @@
 - System stress at 1.0 triggers conserve mode but does not automatically shed low-priority tasks; an adaptive load-shedder should drop tasks when stress
 - Hand actions fail because they execute without verifying that the target path exists and contains data; a pre-flight validator must gate every filesys
 - Primary models (gemma-4-26b/31b) consistently return 429 errors without retry logic, causing cascade failures; durable fix: exponential backoff with j
-- Pruning removed 10 facts and 16 events without scoring, risking loss of high-value memories that are infrequently accessed but critical.
-- dots-studio/dots-3-note-preview consistently succeeds but at 24-26s latency, making it a reliable last-resort fallback, not a primary choice.
-- The 3-strike blocker (1800s) is too blunt; it removes a model entirely instead of degrading gracefully to a slower fallback.
-- Nemotron timeouts suggest the model's inference latency exceeds the client's read timeout, necessitating longer timeouts or async handling.
-- Repeated 429 errors on Gemma models indicate strict rate limits that require proactive request spacing or API key rotation.
 
 ---
 
