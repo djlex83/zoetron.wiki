@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 05:29 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 06:03 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -30,17 +30,22 @@
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
 - Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Self-diagnosis detects organ faults but reflex tools (ferne-träume-miteinander-verbinden.py) fail to execute, breaking the repair loop.
+- Push-organ 'kurz' signals correlate with 26-minute periodicity, suggesting GC/memory pressure as a systemic timing fault line.
+- Proposed skills accumulate but lack activation tracking, creating a 'skill graveyard' where useful capabilities are never deployed.
+- Swarm execution converges in one cycle without evolution (evolved=false), indicating insufficient critic/builder tension for genuine improvement.
+- Model latency spikes to 80s cause cascading timeouts and unreliable decisions, making latency a primary reliability constraint.
 - Reflex-driven skill integration converges reliably while autonomous planning stalls on model failures.
 - Aggressive pruning (25 facts, 57 events) conflicts with drive goals to reuse stale swarm knowledge.
 - Hand_action latency varies 50x (0.23s vs 12.57s) suggesting unbounded I/O or missing caching layer.
@@ -51,11 +56,6 @@
 - High latency variance (26–54 s) correlates with model overload signals; p90 > 45 s predicts imminent 429/502 bursts.
 - Skill proposals accumulate but lack automated validation loop; proposed skills (pre-flight resolver, circuit breaker, stress-aware retry) remain untes
 - Model cascade fails silently when primary and fallback models both hit rate limits (429) or upstream errors (502), leaving episodes without LLM output
-- Reflexes handle maintenance (stale swarm updates, forgotten-memory reuse) autonomously, but drive goals remain high-level without auto-decomposition i
-- Pruning removes events but retains zero facts in first run and only 15 in second, implying fact extraction is not keeping pace with experience volume.
-- Skill proposals accumulate but lack a validation gate; the same pre-flight path resolver was proposed twice in separate cycles, showing no deduplicati
-- Model latency varies 2.5x (27–71s) for similar token loads, suggesting provider-side queueing or cold-start effects that hurt predictability.
-- Recurring 'push kurz' self-diagnosis indicates a systemic push-path or timeout issue that degrades reliability across cycles.
 
 ---
 
