@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 15:07 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 16:11 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -31,16 +31,21 @@
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
+- Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
-- Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Swarm templates (planner-builder-critic) lack convergence criteria, leading to open-ended cycles that stall without measurable progress.
+- Proposed skills accumulate but rarely graduate to implemented capabilities; the reflex test script validates only syntax, not runtime behavior.
+- Pruning discards 20-26 facts and 50+ events per cycle without protecting recently referenced knowledge, eroding long-term context.
+- Model reliability degrades under load: latency varies 10-35s, consecutive failures trigger no automatic fallback, and 429 rate-limits lack exponential
+- Path resolution failures recur across cycles because sys.argv[1] and ZOETRON_DATA are not canonically bound at process start, causing downstream hand_
 - Skill proposals accumulate (5 generated) but implementation lags; no mechanism auto-promotes validated proposals to production.
 - Aggressive pruning (21 facts, 56 events) may discard context needed for iterative skill refinement across cycles.
 - Model latency variance (10-70s) for identical model calls indicates missing adaptive timeout and fallback logic.
@@ -51,11 +56,6 @@
 - Calibration consistently overpredicts by ~3 points (predicted 8 vs actual 5), revealing systematic optimism bias in estimators.
 - Swarm convergence stalls at 5/10 after 2 cycles while evolution variants reach 9-10/10, indicating single-pass swarm is insufficient.
 - Model latency varies 9-70s unpredictably, making fixed timeouts unreliable and requiring per-call adaptive budgets.
-- Simulation verdict 'go' with 5 risks/4 revisions produced no recorded application, confirming the simulation-to-practice gap.
-- Pruning removed 22 facts/52 events without impact tracking; a later re-request would be invisible, risking knowledge loss.
-- Five skill proposals from prior dream remain unbuilt; the builder reflex failed and swarm started but no completion observed, exposing an execution ga
-- Model latency spikes (9.6s→69.9s) and timeouts cascade into reflex failures and hand_action timeouts, revealing no circuit-breaker protection.
-- Recurring drive goals (Schwarm-Wissen aktualisieren, Modell-Fehler reduzieren) appear 2x each without resolution, indicating systemic issues lack root
 
 ---
 
