@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 09:05 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 09:42 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -28,9 +28,9 @@
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 5×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning runs remove facts/events regularly but lack impact audits, risking loss of context needed for diagnosing recurring failures like push kurz.
+- Swarm knowledge freshness repeatedly triggers 'stale' signals, yet reflex-based refreshes (alte-gruppen-entscheidungen-überprüfen.py) only address sym
+- 70+ skill proposals exist without a visible lifecycle tracker, causing the 'gap' signal where proposals don't translate to deployed capabilities.
+- Model latency (27-50s) and error rates (9/61, 9/51) correlate with drive_goal failure signals, suggesting latency SLO breaches directly cause task fai
+- Recurring 'push kurz' diagnoses indicate the push mechanism is a systemic reliability bottleneck that diagnostics detect but don't automatically remed
 - Fixed pruning thresholds discard facts still referenced in recent cycles, so retaining facts referenced in the last three swarm cycles preserves criti
 - The simulation step identified five risks and produced five revisions, proving that pre‑execution simulation is an effective safety mechanism.
 - Model latencies varied from 8 s to 91 s, indicating that adaptive timeouts or batching are needed to prevent stalls.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate without conversion to drive goals, creating a gap between capability ideas and execution.
 - Model reliability degrades under latency spikes (up to 30s) and 502/429/timeouts, requiring tiered routing with automatic fallback.
 - Hand actions fail when sys.argv[1] and ZOETRON_DATA are not resolved to canonical absolute paths before execution.
-- Push organ short-push failures indicate a systemic reliability issue in the git-sync pathway that undermines durability.
-- Swarm knowledge staleness recurs because no automated refresh mechanism ties drive goals to swarm re-query.
-- Pruning discards potentially useful facts without tracking re-access, risking premature loss of cross-episode insights.
-- Skill proposals accumulate untested because no validation harness exists to verify error-reduction before promotion.
-- Model errors persist without automated health monitoring and demotion, causing repeated failures across episodes.
 
 ---
 
