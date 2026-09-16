@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 08:26 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 09:05 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Fixed pruning thresholds discard facts still referenced in recent cycles, so retaining facts referenced in the last three swarm cycles preserves criti
+- The simulation step identified five risks and produced five revisions, proving that pre‑execution simulation is an effective safety mechanism.
+- Model latencies varied from 8 s to 91 s, indicating that adaptive timeouts or batching are needed to prevent stalls.
+- The swarm converged in a single cycle with a score of 8, showing that the planner‑builder‑critic triad can reach consensus quickly when goals are clea
+- Hand actions fail when the data path is not resolved to an absolute location, so binding sys.argv[1] and ZOETRON_DATA to a canonical root is essential
 - Reflex tools for cross-organ connections (e.g., dreams↔models) fail silently, needing circuit breakers and cached fallbacks.
 - Aggressive pruning (54 events) risks discarding context needed for swarm cycles; reference-count protection preserves recently used facts.
 - Skill proposals accumulate without conversion to drive goals, creating a gap between capability ideas and execution.
@@ -51,11 +56,6 @@
 - Pruning discards potentially useful facts without tracking re-access, risking premature loss of cross-episode insights.
 - Skill proposals accumulate untested because no validation harness exists to verify error-reduction before promotion.
 - Model errors persist without automated health monitoring and demotion, causing repeated failures across episodes.
-- Swarm knowledge refresh runs as ad-hoc reflexes instead of scheduled, verified updates, leaving stale critiques in the loop.
-- Pruning discards 70 events/facts per run without preserving failure-linked context, erasing diagnostic breadcrumbs.
-- 65 skill proposals accumulate without a promotion pipeline, so validated capabilities never reach production.
-- Model latency varies 2.5x (8–20s) on the same provider, causing unpredictable decision loops and timeout cascades.
-- Recurring 'push kurz' failures indicate a systemic push reliability problem, not transient network glitches.
 
 ---
 
