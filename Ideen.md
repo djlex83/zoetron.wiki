@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 06:37 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 07:14 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -27,7 +27,7 @@
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Swarm knowledge refresh runs as ad-hoc reflexes instead of scheduled, verified updates, leaving stale critiques in the loop.
+- Pruning discards 70 events/facts per run without preserving failure-linked context, erasing diagnostic breadcrumbs.
+- 65 skill proposals accumulate without a promotion pipeline, so validated capabilities never reach production.
+- Model latency varies 2.5x (8–20s) on the same provider, causing unpredictable decision loops and timeout cascades.
+- Recurring 'push kurz' failures indicate a systemic push reliability problem, not transient network glitches.
 - Aggressive pruning (91→55 events) risks discarding failure-context; tag-based retention preserves diagnostic value for recurring errors.
 - Skill proposals accumulate from failure patterns but lack an automated promotion pipeline to executable code with tests.
 - Swarm knowledge decays silently; a single reflex-driven refresh restored convergence, indicating missing automated freshness validation.
@@ -51,11 +56,6 @@
 - Proposed skills accumulate but lack activation tracking, creating a 'skill graveyard' where useful capabilities are never deployed.
 - Swarm execution converges in one cycle without evolution (evolved=false), indicating insufficient critic/builder tension for genuine improvement.
 - Model latency spikes to 80s cause cascading timeouts and unreliable decisions, making latency a primary reliability constraint.
-- Reflex-driven skill integration converges reliably while autonomous planning stalls on model failures.
-- Aggressive pruning (25 facts, 57 events) conflicts with drive goals to reuse stale swarm knowledge.
-- Hand_action latency varies 50x (0.23s vs 12.57s) suggesting unbounded I/O or missing caching layer.
-- Skill proposals accumulate but remain unimplemented (gap signal), indicating missing promotion pipeline from proposal to production.
-- Model endpoints fail unpredictably (502 upstream overload, 429 rate limits) requiring tiered fallback with latency budgets.
 
 ---
 
