@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 14:24 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 15:07 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -30,17 +30,22 @@
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
-- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
+- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Skill proposals accumulate (5 generated) but implementation lags; no mechanism auto-promotes validated proposals to production.
+- Aggressive pruning (21 facts, 56 events) may discard context needed for iterative skill refinement across cycles.
+- Model latency variance (10-70s) for identical model calls indicates missing adaptive timeout and fallback logic.
+- Swarm convergence criteria are misaligned: evolution improves variant scores (5→9-10) but swarm still reports converged=false after 2 cycles.
+- Calibration consistently overestimates capability (predicted 8 vs actual 5), causing premature 'go' verdicts despite unresolved critic issues.
 - Hand actions intermittently timeout at 20s with 0 reads, wasting iteration budget on transient failures.
 - Simulation 'go' verdicts (risks 4-5) correlate poorly with actual outcomes (score 5), suggesting simulator precision is unmeasured.
 - Calibration consistently overpredicts by ~3 points (predicted 8 vs actual 5), revealing systematic optimism bias in estimators.
@@ -51,11 +56,6 @@
 - Five skill proposals from prior dream remain unbuilt; the builder reflex failed and swarm started but no completion observed, exposing an execution ga
 - Model latency spikes (9.6s→69.9s) and timeouts cascade into reflex failures and hand_action timeouts, revealing no circuit-breaker protection.
 - Recurring drive goals (Schwarm-Wissen aktualisieren, Modell-Fehler reduzieren) appear 2x each without resolution, indicating systemic issues lack root
-- Drive goals explicitly flag stale swarm knowledge, recurring model errors, and disconnected dream insights as top signals — all three point to broken 
-- Pruning removes 15-22 facts and 50+ events per sleep without tracking whether pruned items were cited in recent failures or diagnoses.
-- Model latency (32-49s) exceeds usable thresholds for interactive loops, yet no fallback routing activates automatically.
-- Push organ fails repeatedly with 'kurz' diagnosis every ~35 minutes, indicating a systemic transport-layer instability not fixed by reflexes.
-- Swarm converges in 1 cycle with high scores but produces placeholder implementations (empty run()) that fail tool validation.
 
 ---
 
