@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 03:51 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 04:20 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -27,20 +27,25 @@
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 8×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
+- Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
 - Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
-- Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Reflexes handle maintenance (stale swarm updates, forgotten-memory reuse) autonomously, but drive goals remain high-level without auto-decomposition i
+- Pruning removes events but retains zero facts in first run and only 15 in second, implying fact extraction is not keeping pace with experience volume.
+- Skill proposals accumulate but lack a validation gate; the same pre-flight path resolver was proposed twice in separate cycles, showing no deduplicati
+- Model latency varies 2.5x (27–71s) for similar token loads, suggesting provider-side queueing or cold-start effects that hurt predictability.
+- Recurring 'push kurz' self-diagnosis indicates a systemic push-path or timeout issue that degrades reliability across cycles.
 - Pruning shifted from facts+events to events-only (0 facts pruned second run), suggesting fact salience tagging is missing or decay thresholds are misc
 - Skill proposals accumulate (10+ across two dreams) but a drive goal explicitly demands implementation, revealing a proposal-to-execution gap.
 - Swarm knowledge refresh runs via reflex but drive goals reappear with 'stale' signal, meaning the refresh updates metadata without validating content 
@@ -51,11 +56,6 @@
 - Aggressive pruning (39 events, 12 facts per cycle) risks deleting context needed for debugging recurring failures like push-organ errors.
 - The system generates high-quality skill proposals (fallback chains, circuit breakers, tiered pruning) but lacks an autonomous mechanism to implement a
 - Model reliability is the primary systemic bottleneck: 3/4 model calls failed (502, 429, 429) while the only success (dots-studio) took 80s, causing ca
-- Self-diagnosis detected push failure but system recovered via reflex and simulation, showing organ-level monitoring can trigger corrective loops witho
-- Calibration error of 2 (predicted 7 vs actual 9) reveals systematic underestimation of swarm output quality after simulation revisions.
-- Simulation revision loop (3 revisions, 5 risks) successfully de-risked the artifact before swarm execution, enabling first-cycle convergence with scor
-- Model latency variance (8.5–71.9s) pushes metabolism stress to 0.991, triggering conserve mode that caps iterations and forces aggressive pruning of 3
-- Relative path resolution fails when ZOETRON_DATA and sys.argv[1] point to different roots, causing hand_action to read zero bytes until absolute paths
 
 ---
 
