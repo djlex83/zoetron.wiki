@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 01:30 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 01:55 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -30,17 +30,22 @@
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
 - Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Self-diagnose push errors indicate monitoring gaps where transient organ faults are not correlated with model performance degradation.
+- Pruning discards facts indiscriminately instead of scoring by recency, frequency, and goal relevance, losing high-value memory.
+- Path resolution failures recur because scripts assume absolute paths without validating against ZOETRON_DATA before invocation.
+- Valuable knowledge (swarm critiques, old dreams, skill proposals) accumulates but lacks an automated pipeline to convert stale signals into executable
+- Model failures cascade due to missing per-provider circuit breakers and exponential backoff, causing repeated 429s and timeouts on high-token requests
 - Memory pruning runs aggressively (10 facts, ~50 events per cycle) which may discard context needed for long-term pattern recognition.
 - Reflex mode converges rapidly for skill-management goals, suggesting high-confidence procedural knowledge for meta-cognitive tasks.
 - Push subsystem consistently reports 'kurz' (short) diagnostics across cycles, indicating a persistent structural issue rather than transient noise.
@@ -51,11 +56,6 @@
 - dots-studio/dots-3-note-preview:free has established itself as a highly reliable primary or fallback model, maintaining a steady ~20s latency and zero
 - The persistent 429 Too Many Requests errors from Google Gemma models on OpenRouter highlight strict rate limits that require client-side throttling or
 - Consecutive model failures trigger automatic 1800-second blocks, which prevents redundant load on overloaded endpoints but demands robust fallback rou
-- Pruning removes 25 facts and 97 events per run, showing aggressive memory hygiene but risking loss of context for long-running tasks.
-- Hand actions timeout at 20s with zero bytes read, suggesting external tool calls lack proper timeout handling or retry logic.
-- Evolutionary swarm (3 variants, 2 cycles) improves scores (7→9) but fails to converge, indicating insufficient iteration budget or weak critic signal.
-- Automatic model locking after 3 consecutive failures (1800s for Nemotron) prevents cascade failures but reduces available capacity mid-session.
-- Free-tier models (Gemma, Nemotron) fail reliably under load with 429 rate limits and 502 upstream errors, while dots-studio/dots-3-note-preview:free s
 
 ---
 

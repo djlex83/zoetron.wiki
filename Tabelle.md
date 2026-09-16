@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 7801 Neuronen · 796373 bewertete Synapsen
+Stand: 7809 Neuronen · 797532 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -12,7 +12,7 @@ Stand: 7801 Neuronen · 796373 bewertete Synapsen
 |---|---|---|---|---|
 | 1 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 910 | 0.24 |
 | 2 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 884 | 0.23 |
-| 3 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 831 | 0.23 |
+| 3 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 832 | 0.23 |
 | 4 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 804 | 0.23 |
 | 5 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 831 | 0.22 |
 | 6 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 770 | 0.24 |
