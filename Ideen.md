@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 12:58 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 13:40 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -28,9 +28,9 @@
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Simulation verdict 'go' with 5 risks/4 revisions produced no recorded application, confirming the simulation-to-practice gap.
+- Pruning removed 22 facts/52 events without impact tracking; a later re-request would be invisible, risking knowledge loss.
+- Five skill proposals from prior dream remain unbuilt; the builder reflex failed and swarm started but no completion observed, exposing an execution ga
+- Model latency spikes (9.6s→69.9s) and timeouts cascade into reflex failures and hand_action timeouts, revealing no circuit-breaker protection.
+- Recurring drive goals (Schwarm-Wissen aktualisieren, Modell-Fehler reduzieren) appear 2x each without resolution, indicating systemic issues lack root
 - Drive goals explicitly flag stale swarm knowledge, recurring model errors, and disconnected dream insights as top signals — all three point to broken 
 - Pruning removes 15-22 facts and 50+ events per sleep without tracking whether pruned items were cited in recent failures or diagnoses.
 - Model latency (32-49s) exceeds usable thresholds for interactive loops, yet no fallback routing activates automatically.
@@ -51,11 +56,6 @@
 - Tool artifacts with placeholder implementations (run() containing only pass) are automatically rejected; generated code must include executable logic.
 - dots-studio/dots-3-note-preview:free is the only reliably available free model but shows high latency variance (3.9–49s), requiring timeout-aware fall
 - Gemma models on OpenRouter consistently return 429 rate-limit errors and should be deprioritized in model routing.
-- Simulation-based revision (3 risks → 3 revisions applied) is the only quality gate that fired successfully in this episode.
-- Hand actions fail when they don't resolve sys.argv[1] and ZOETRON_DATA into absolute paths before touching the filesystem.
-- High metabolic stress (0.88) triggers conserve mode with max_iterations=1, which prevents retry loops needed to survive transient model failures.
-- Model fallback chain must be explicit and ordered by observed reliability, not capability claims – the only working model is a small fast one, not the
-- Only dots-studio/dots-3-note-preview:free reliably succeeds; all Google Gemma models return 429 rate limits and Nemotron times out then gets blocked f
 
 ---
 
