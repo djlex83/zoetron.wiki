@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 00:43 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 01:05 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -24,23 +24,28 @@
 ## 🔥 Eigene Ziele
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 10×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 8×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
-- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 5×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
+- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
-- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
+- Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Shifting from reactive failure handling to proactive health-checking and weighted round-robin routing can significantly reduce task execution disrupti
+- Regular memory pruning (e.g., removing outdated facts and events) is crucial for maintaining system agility and preventing context window saturation f
+- dots-studio/dots-3-note-preview:free has established itself as a highly reliable primary or fallback model, maintaining a steady ~20s latency and zero
+- The persistent 429 Too Many Requests errors from Google Gemma models on OpenRouter highlight strict rate limits that require client-side throttling or
+- Consecutive model failures trigger automatic 1800-second blocks, which prevents redundant load on overloaded endpoints but demands robust fallback rou
 - Pruning removes 25 facts and 97 events per run, showing aggressive memory hygiene but risking loss of context for long-running tasks.
 - Hand actions timeout at 20s with zero bytes read, suggesting external tool calls lack proper timeout handling or retry logic.
 - Evolutionary swarm (3 variants, 2 cycles) improves scores (7→9) but fails to converge, indicating insufficient iteration budget or weak critic signal.
@@ -51,11 +56,6 @@
 - High stress (1.0) triggers conserve mode that caps iterations to 1, preventing retry loops that could recover from transient failures.
 - The dream-combination script fails on path resolution because it treats sys.argv[1] as a literal path instead of resolving it against ZOETRON_DATA.
 - Rate-limited primary models (gemma) silently cascade to fallback (dots) without circuit-breaker logic, wasting latency budget on repeated 429s.
-- High stress (1.0) and conserve mode trigger aggressive pruning, risking loss of goal-relevant memories; importance scoring must protect critical facts
-- Reflex tools fail when invoked from incorrect paths; a reflex action library must enforce absolute path execution contexts.
-- The sole working model (dots-studio) exhibits 20+ second latency, requiring token-budget-aware request splitting to prevent timeouts.
-- Relative path resolution in hand actions fails under changing working directories; all file operations must use absolute paths anchored to ZOETRON_DAT
-- Rate-limited providers (Google Gemma) cause cascading failures; a provider health monitor with circuit breakers is essential for reliability.
 
 ---
 
