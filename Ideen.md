@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 07:14 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 07:51 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -30,9 +30,9 @@
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 5×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Push organ short-push failures indicate a systemic reliability issue in the git-sync pathway that undermines durability.
+- Swarm knowledge staleness recurs because no automated refresh mechanism ties drive goals to swarm re-query.
+- Pruning discards potentially useful facts without tracking re-access, risking premature loss of cross-episode insights.
+- Skill proposals accumulate untested because no validation harness exists to verify error-reduction before promotion.
+- Model errors persist without automated health monitoring and demotion, causing repeated failures across episodes.
 - Swarm knowledge refresh runs as ad-hoc reflexes instead of scheduled, verified updates, leaving stale critiques in the loop.
 - Pruning discards 70 events/facts per run without preserving failure-linked context, erasing diagnostic breadcrumbs.
 - 65 skill proposals accumulate without a promotion pipeline, so validated capabilities never reach production.
@@ -51,11 +56,6 @@
 - Swarm knowledge decays silently; a single reflex-driven refresh restored convergence, indicating missing automated freshness validation.
 - Model latency varies 17–21s without triggering fallbacks, causing throughput degradation despite maintained task quality (score 8).
 - Push subsystem emits "kurz" failures on a ~26-minute periodicity correlating with GC cycles or scheduled tasks, requiring correlated telemetry to isol
-- Self-diagnosis detects organ faults but reflex tools (ferne-träume-miteinander-verbinden.py) fail to execute, breaking the repair loop.
-- Push-organ 'kurz' signals correlate with 26-minute periodicity, suggesting GC/memory pressure as a systemic timing fault line.
-- Proposed skills accumulate but lack activation tracking, creating a 'skill graveyard' where useful capabilities are never deployed.
-- Swarm execution converges in one cycle without evolution (evolved=false), indicating insufficient critic/builder tension for genuine improvement.
-- Model latency spikes to 80s cause cascading timeouts and unreliable decisions, making latency a primary reliability constraint.
 
 ---
 
