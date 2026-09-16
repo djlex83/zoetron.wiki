@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 01:05 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 01:30 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -26,8 +26,8 @@
 - Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 10×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 8×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Memory pruning runs aggressively (10 facts, ~50 events per cycle) which may discard context needed for long-term pattern recognition.
+- Reflex mode converges rapidly for skill-management goals, suggesting high-confidence procedural knowledge for meta-cognitive tasks.
+- Push subsystem consistently reports 'kurz' (short) diagnostics across cycles, indicating a persistent structural issue rather than transient noise.
+- The system autonomously generates remediation skill proposals when failure patterns repeat, but lacks a validation loop to ensure proposals address ro
+- Free-tier model rate limits (429 errors) cascade into systemic failures unless automatic fallback routing with health-aware selection is implemented.
 - Shifting from reactive failure handling to proactive health-checking and weighted round-robin routing can significantly reduce task execution disrupti
 - Regular memory pruning (e.g., removing outdated facts and events) is crucial for maintaining system agility and preventing context window saturation f
 - dots-studio/dots-3-note-preview:free has established itself as a highly reliable primary or fallback model, maintaining a steady ~20s latency and zero
@@ -51,11 +56,6 @@
 - Evolutionary swarm (3 variants, 2 cycles) improves scores (7→9) but fails to converge, indicating insufficient iteration budget or weak critic signal.
 - Automatic model locking after 3 consecutive failures (1800s for Nemotron) prevents cascade failures but reduces available capacity mid-session.
 - Free-tier models (Gemma, Nemotron) fail reliably under load with 429 rate limits and 502 upstream errors, while dots-studio/dots-3-note-preview:free s
-- Fallback model (dots) succeeds but with high variance (15–52 s), making latency unpredictable for time-bounded consolidation.
-- Simulation verdict "go" with zero risks is misleading when the underlying tool has known I/O contract violations.
-- High stress (1.0) triggers conserve mode that caps iterations to 1, preventing retry loops that could recover from transient failures.
-- The dream-combination script fails on path resolution because it treats sys.argv[1] as a literal path instead of resolving it against ZOETRON_DATA.
-- Rate-limited primary models (gemma) silently cascade to fallback (dots) without circuit-breaker logic, wasting latency budget on repeated 429s.
 
 ---
 
