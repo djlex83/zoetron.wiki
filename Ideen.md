@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 02:22 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 02:48 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -9,24 +9,24 @@
 - stale_facts_reflex_scheduler(): triggers domain-specific refresh reflexes based on fact age and access frequen *(hatte die Idee 4×)*
 - model_health_router_with_fallback(): tracks latency/429 rates per endpoint; fails over within 2s to next-healt *(hatte die Idee 3×)*
 - hand_action_preflight_with_dependency_graph(): checks paths, permissions, and transitive deps; returns structu *(hatte die Idee 3×)*
-- Implement model router with health checks that auto-fails over to dots-studio when Nvidia/Google endpoints ret *(hatte die Idee 2×)*
-- Create path resolver utility that expands all file operations to absolute paths using ZOETRON_DATA and sys.arg *(hatte die Idee 2×)*
-- Build simulation harness that automatically applies revisions, runs TOR verification, and only commits on grün *(hatte die Idee 2×)*
-- Add metabolic budget guard that queues non-critical tasks when stress > 0.8 and max_iterations < 2. *(hatte die Idee 2×)*
-- Reactivate swarm feedback loop with scheduled polls and staleness detection to replace drive_goal signal:stale *(hatte die Idee 2×)*
 - Create a staleness detector that monitors swarm data age against freshness thresholds and triggers automated r *(hatte die Idee 2×)*
 - Add a warm-up routine that sends low-priority probe requests to each provider at startup and after cooldown to *(hatte die Idee 2×)*
 - Build simulation-revision pipeline as reusable skill: ingest stale facts → simulate risks → generate revisions *(hatte die Idee 2×)*
 - Implement a path resolver that normalizes all inputs to absolute paths under ZOETRON_DATA, verifies existence, *(hatte die Idee 2×)*
 - Build a model client with per-provider circuit breakers, exponential backoff, jitter, and automatic failover a *(hatte die Idee 2×)*
 - Add a tool health checker that validates script presence, executable bit, shebang, and required env vars befor *(hatte die Idee 2×)*
+- Create a memory janitor skill that triggers pruning on stale-count thresholds and logs pruned keys for audit. *(hatte die Idee 2×)*
+- Deploy a swarm sync daemon that pulls goal/critique deltas every N seconds, merges with vector clocks, and sur *(hatte die Idee 2×)*
+- Implement a model router that tracks per-model 429 frequency, latency percentiles, and success rates to dynami *(hatte die Idee 2×)*
+- Add a hand-action preflight that verifies paths, permissions, and dependencies before execution, returning a s *(hatte die Idee 2×)*
+- Calibrate effort estimation using historical actuals: apply a 1.25× multiplier to planner predictions for swar *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 8×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Self-diagnosis detected push failure but system recovered via reflex and simulation, showing organ-level monitoring can trigger corrective loops witho
+- Calibration error of 2 (predicted 7 vs actual 9) reveals systematic underestimation of swarm output quality after simulation revisions.
+- Simulation revision loop (3 revisions, 5 risks) successfully de-risked the artifact before swarm execution, enabling first-cycle convergence with scor
+- Model latency variance (8.5–71.9s) pushes metabolism stress to 0.991, triggering conserve mode that caps iterations and forces aggressive pruning of 3
+- Relative path resolution fails when ZOETRON_DATA and sys.argv[1] point to different roots, causing hand_action to read zero bytes until absolute paths
 - Swarm knowledge goes stale because no automated refresh loop pulls new critiques/goals into active context.
 - Skill proposals accumulate but lack validation pipeline; simulation catches contract mismatches only after proposal.
 - High metabolic stress (0.99) triggers conserve mode which blocks retries, turning transient failures into permanent ones.
@@ -51,11 +56,6 @@
 - Path resolution failures recur because scripts assume absolute paths without validating against ZOETRON_DATA before invocation.
 - Valuable knowledge (swarm critiques, old dreams, skill proposals) accumulates but lacks an automated pipeline to convert stale signals into executable
 - Model failures cascade due to missing per-provider circuit breakers and exponential backoff, causing repeated 429s and timeouts on high-token requests
-- Memory pruning runs aggressively (10 facts, ~50 events per cycle) which may discard context needed for long-term pattern recognition.
-- Reflex mode converges rapidly for skill-management goals, suggesting high-confidence procedural knowledge for meta-cognitive tasks.
-- Push subsystem consistently reports 'kurz' (short) diagnostics across cycles, indicating a persistent structural issue rather than transient noise.
-- The system autonomously generates remediation skill proposals when failure patterns repeat, but lacks a validation loop to ensure proposals address ro
-- Free-tier model rate limits (429 errors) cascade into systemic failures unless automatic fallback routing with health-aware selection is implemented.
 
 ---
 
