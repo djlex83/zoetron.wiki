@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 11:00 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 11:37 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,10 +25,10 @@
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 16×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Simulation-based revision (3 risks → 3 revisions applied) is the only quality gate that fired successfully in this episode.
+- Hand actions fail when they don't resolve sys.argv[1] and ZOETRON_DATA into absolute paths before touching the filesystem.
+- High metabolic stress (0.88) triggers conserve mode with max_iterations=1, which prevents retry loops needed to survive transient model failures.
+- Model fallback chain must be explicit and ordered by observed reliability, not capability claims – the only working model is a small fast one, not the
+- Only dots-studio/dots-3-note-preview:free reliably succeeds; all Google Gemma models return 429 rate limits and Nemotron times out then gets blocked f
 - Calibration events and distant-dream combination are recognized as high-value but remain unused due to lack of automated scheduling and cross-dream pa
 - Proposed skills (path resolver, reference-count pruning, adaptive timeouts, pre-execution simulation, swarm templates) remain unimplemented because th
 - High metabolic stress (0.88) triggers conserve mode that caps swarm iterations to 1, preventing multi-step skill verification loops from completing.
@@ -51,11 +56,6 @@
 - Organ 'push' fails with 'kurz' error at near-identical timestamps (07:43, 08:18) suggesting deterministic scheduling/resource contention rather than r
 - Model latency varies 3x (15-50s) with 9/60 error rate despite reflex convergence, revealing reflex tools mask rather than fix model unreliability.
 - Recurring identical drive goals (stale swarm knowledge, model errors, organ errors) indicate reflexes converge symptomatically while root causes persi
-- Pruning runs remove facts/events regularly but lack impact audits, risking loss of context needed for diagnosing recurring failures like push kurz.
-- Swarm knowledge freshness repeatedly triggers 'stale' signals, yet reflex-based refreshes (alte-gruppen-entscheidungen-überprüfen.py) only address sym
-- 70+ skill proposals exist without a visible lifecycle tracker, causing the 'gap' signal where proposals don't translate to deployed capabilities.
-- Model latency (27-50s) and error rates (9/61, 9/51) correlate with drive_goal failure signals, suggesting latency SLO breaches directly cause task fai
-- Recurring 'push kurz' diagnoses indicate the push mechanism is a systemic reliability bottleneck that diagnostics detect but don't automatically remed
 
 ---
 
