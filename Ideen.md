@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 04:51 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 05:29 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -26,21 +26,26 @@
 - Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 8×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
-- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
-- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
+- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
+- Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
+- Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Reflex-driven skill integration converges reliably while autonomous planning stalls on model failures.
+- Aggressive pruning (25 facts, 57 events) conflicts with drive goals to reuse stale swarm knowledge.
+- Hand_action latency varies 50x (0.23s vs 12.57s) suggesting unbounded I/O or missing caching layer.
+- Skill proposals accumulate but remain unimplemented (gap signal), indicating missing promotion pipeline from proposal to production.
+- Model endpoints fail unpredictably (502 upstream overload, 429 rate limits) requiring tiered fallback with latency budgets.
 - Distant-memory reflexes succeed (converged=true) yet their outputs never feed back into skill-proposal prioritization, creating a learning loop gap.
 - Pruning removes 15 facts/45 events per cycle but no metric tracks whether pruned items were later needed, risking catastrophic forgetting.
 - High latency variance (26–54 s) correlates with model overload signals; p90 > 45 s predicts imminent 429/502 bursts.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate but lack a validation gate; the same pre-flight path resolver was proposed twice in separate cycles, showing no deduplicati
 - Model latency varies 2.5x (27–71s) for similar token loads, suggesting provider-side queueing or cold-start effects that hurt predictability.
 - Recurring 'push kurz' self-diagnosis indicates a systemic push-path or timeout issue that degrades reliability across cycles.
-- Pruning shifted from facts+events to events-only (0 facts pruned second run), suggesting fact salience tagging is missing or decay thresholds are misc
-- Skill proposals accumulate (10+ across two dreams) but a drive goal explicitly demands implementation, revealing a proposal-to-execution gap.
-- Swarm knowledge refresh runs via reflex but drive goals reappear with 'stale' signal, meaning the refresh updates metadata without validating content 
-- Model latency varies 5x (13s to 71s) on the same provider, suggesting missing request-level circuit-breaking and timeout enforcement.
-- The 'push kurz' error recurs at regular intervals (26 minutes apart) indicating a systemic timing or resource exhaustion issue rather than transient f
 
 ---
 
