@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 12:17 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 12:58 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,22 +25,27 @@
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 16×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
+- Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
-- Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Drive goals explicitly flag stale swarm knowledge, recurring model errors, and disconnected dream insights as top signals — all three point to broken 
+- Pruning removes 15-22 facts and 50+ events per sleep without tracking whether pruned items were cited in recent failures or diagnoses.
+- Model latency (32-49s) exceeds usable thresholds for interactive loops, yet no fallback routing activates automatically.
+- Push organ fails repeatedly with 'kurz' diagnosis every ~35 minutes, indicating a systemic transport-layer instability not fixed by reflexes.
+- Swarm converges in 1 cycle with high scores but produces placeholder implementations (empty run()) that fail tool validation.
 - Calibration predictions match actual scores when swarm converges in a single cycle; cycle count serves as a confidence proxy.
 - Self-diagnosis detects push failures promptly; diagnostic hooks should be embedded in all critical I/O paths.
 - Tool artifacts with placeholder implementations (run() containing only pass) are automatically rejected; generated code must include executable logic.
@@ -51,11 +56,6 @@
 - High metabolic stress (0.88) triggers conserve mode with max_iterations=1, which prevents retry loops needed to survive transient model failures.
 - Model fallback chain must be explicit and ordered by observed reliability, not capability claims – the only working model is a small fast one, not the
 - Only dots-studio/dots-3-note-preview:free reliably succeeds; all Google Gemma models return 429 rate limits and Nemotron times out then gets blocked f
-- Calibration events and distant-dream combination are recognized as high-value but remain unused due to lack of automated scheduling and cross-dream pa
-- Proposed skills (path resolver, reference-count pruning, adaptive timeouts, pre-execution simulation, swarm templates) remain unimplemented because th
-- High metabolic stress (0.88) triggers conserve mode that caps swarm iterations to 1, preventing multi-step skill verification loops from completing.
-- Relative path handling causes silent data-access failures: hand_action reports 'nothing read' because sys.argv[1] and ZOETRON_DATA are not canonically
-- Free-tier models on OpenRouter exhibit systematic unreliability: nemotron-3-ultra suffers repeated read timeouts leading to 30-minute blocks, while ge
 
 ---
 
