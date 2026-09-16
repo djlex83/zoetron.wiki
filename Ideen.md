@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 16:11 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 16:55 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -30,17 +30,22 @@
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Skill proposals accumulate (8 in log) but a dedicated goal 'Vorgeschlagene Skills wirklich nutzen' is required to act on them, revealing a broken prom
+- Pruning removes 23-26 facts and 42-62 events per cycle without tracking whether pruned items are later cited in diagnostics.
+- Swarm-knowledge freshness drives recurrent goals (two stale signals in one cycle) but no automated refresh mechanism exists.
+- Model latency spikes to 90s (p95 >> 15s SLO) degrade all downstream reasoning and trigger fallback proposals.
+- Push organ fails repeatedly at short intervals (12:48, 13:30) indicating transient network issues are not mitigated by retry logic.
 - Swarm templates (planner-builder-critic) lack convergence criteria, leading to open-ended cycles that stall without measurable progress.
 - Proposed skills accumulate but rarely graduate to implemented capabilities; the reflex test script validates only syntax, not runtime behavior.
 - Pruning discards 20-26 facts and 50+ events per cycle without protecting recently referenced knowledge, eroding long-term context.
@@ -51,11 +56,6 @@
 - Model latency variance (10-70s) for identical model calls indicates missing adaptive timeout and fallback logic.
 - Swarm convergence criteria are misaligned: evolution improves variant scores (5→9-10) but swarm still reports converged=false after 2 cycles.
 - Calibration consistently overestimates capability (predicted 8 vs actual 5), causing premature 'go' verdicts despite unresolved critic issues.
-- Hand actions intermittently timeout at 20s with 0 reads, wasting iteration budget on transient failures.
-- Simulation 'go' verdicts (risks 4-5) correlate poorly with actual outcomes (score 5), suggesting simulator precision is unmeasured.
-- Calibration consistently overpredicts by ~3 points (predicted 8 vs actual 5), revealing systematic optimism bias in estimators.
-- Swarm convergence stalls at 5/10 after 2 cycles while evolution variants reach 9-10/10, indicating single-pass swarm is insufficient.
-- Model latency varies 9-70s unpredictably, making fixed timeouts unreliable and requiring per-call adaptive budgets.
 
 ---
 
