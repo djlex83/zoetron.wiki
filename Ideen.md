@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 04:20 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 04:51 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -9,8 +9,6 @@
 - stale_facts_reflex_scheduler(): triggers domain-specific refresh reflexes based on fact age and access frequen *(hatte die Idee 4×)*
 - model_health_router_with_fallback(): tracks latency/429 rates per endpoint; fails over within 2s to next-healt *(hatte die Idee 3×)*
 - hand_action_preflight_with_dependency_graph(): checks paths, permissions, and transitive deps; returns structu *(hatte die Idee 3×)*
-- Create a staleness detector that monitors swarm data age against freshness thresholds and triggers automated r *(hatte die Idee 2×)*
-- Add a warm-up routine that sends low-priority probe requests to each provider at startup and after cooldown to *(hatte die Idee 2×)*
 - Build simulation-revision pipeline as reusable skill: ingest stale facts → simulate risks → generate revisions *(hatte die Idee 2×)*
 - Implement a path resolver that normalizes all inputs to absolute paths under ZOETRON_DATA, verifies existence, *(hatte die Idee 2×)*
 - Build a model client with per-provider circuit breakers, exponential backoff, jitter, and automatic failover a *(hatte die Idee 2×)*
@@ -20,6 +18,8 @@
 - Implement a model router that tracks per-model 429 frequency, latency percentiles, and success rates to dynami *(hatte die Idee 2×)*
 - Add a hand-action preflight that verifies paths, permissions, and dependencies before execution, returning a s *(hatte die Idee 2×)*
 - Calibrate effort estimation using historical actuals: apply a 1.25× multiplier to planner predictions for swar *(hatte die Idee 2×)*
+- Create a circuit-breaker that quarantines any model after 3 consecutive 429s for a 10-minute cooldown, with au *(hatte die Idee 2×)*
+- Build a swarm-role balancer that ensures at least one critic and one planner per cycle, auto-invoking role rea *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
@@ -36,11 +36,16 @@
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
+- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
-- Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Distant-memory reflexes succeed (converged=true) yet their outputs never feed back into skill-proposal prioritization, creating a learning loop gap.
+- Pruning removes 15 facts/45 events per cycle but no metric tracks whether pruned items were later needed, risking catastrophic forgetting.
+- High latency variance (26–54 s) correlates with model overload signals; p90 > 45 s predicts imminent 429/502 bursts.
+- Skill proposals accumulate but lack automated validation loop; proposed skills (pre-flight resolver, circuit breaker, stress-aware retry) remain untes
+- Model cascade fails silently when primary and fallback models both hit rate limits (429) or upstream errors (502), leaving episodes without LLM output
 - Reflexes handle maintenance (stale swarm updates, forgotten-memory reuse) autonomously, but drive goals remain high-level without auto-decomposition i
 - Pruning removes events but retains zero facts in first run and only 15 in second, implying fact extraction is not keeping pace with experience volume.
 - Skill proposals accumulate but lack a validation gate; the same pre-flight path resolver was proposed twice in separate cycles, showing no deduplicati
@@ -51,11 +56,6 @@
 - Swarm knowledge refresh runs via reflex but drive goals reappear with 'stale' signal, meaning the refresh updates metadata without validating content 
 - Model latency varies 5x (13s to 71s) on the same provider, suggesting missing request-level circuit-breaking and timeout enforcement.
 - The 'push kurz' error recurs at regular intervals (26 minutes apart) indicating a systemic timing or resource exhaustion issue rather than transient f
-- Push subsystem shows repeated 'kurz' failures across cycles, indicating a persistent infrastructure issue not addressed by current self-diagnosis.
-- Swarm convergence in 1 cycle with score 9 suggests either trivial tasks or premature convergence; the proposed <1 score diff criterion would prevent f
-- Aggressive pruning (39 events, 12 facts per cycle) risks deleting context needed for debugging recurring failures like push-organ errors.
-- The system generates high-quality skill proposals (fallback chains, circuit breakers, tiered pruning) but lacks an autonomous mechanism to implement a
-- Model reliability is the primary systemic bottleneck: 3/4 model calls failed (502, 429, 429) while the only success (dots-studio) took 80s, causing ca
 
 ---
 
