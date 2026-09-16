@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 00:20 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 00:43 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,9 +25,9 @@
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 8×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 8×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning removes 25 facts and 97 events per run, showing aggressive memory hygiene but risking loss of context for long-running tasks.
+- Hand actions timeout at 20s with zero bytes read, suggesting external tool calls lack proper timeout handling or retry logic.
+- Evolutionary swarm (3 variants, 2 cycles) improves scores (7→9) but fails to converge, indicating insufficient iteration budget or weak critic signal.
+- Automatic model locking after 3 consecutive failures (1800s for Nemotron) prevents cascade failures but reduces available capacity mid-session.
+- Free-tier models (Gemma, Nemotron) fail reliably under load with 429 rate limits and 502 upstream errors, while dots-studio/dots-3-note-preview:free s
 - Fallback model (dots) succeeds but with high variance (15–52 s), making latency unpredictable for time-bounded consolidation.
 - Simulation verdict "go" with zero risks is misleading when the underlying tool has known I/O contract violations.
 - High stress (1.0) triggers conserve mode that caps iterations to 1, preventing retry loops that could recover from transient failures.
@@ -51,11 +56,6 @@
 - The sole working model (dots-studio) exhibits 20+ second latency, requiring token-budget-aware request splitting to prevent timeouts.
 - Relative path resolution in hand actions fails under changing working directories; all file operations must use absolute paths anchored to ZOETRON_DAT
 - Rate-limited providers (Google Gemma) cause cascading failures; a provider health monitor with circuit breakers is essential for reliability.
-- Destructive tool calls (os.remove, subprocess) are correctly rejected pending human approval, but this can halt progress if non-destructive alternativ
-- Evolution generated a variant scoring 9/10, but the final swarm score stayed at 5/10, revealing a gap between evolved plans and execution constraints.
-- Google Gemma free models repeatedly return 429 Too Many Requests, indicating a shared rate limit that requires request spacing.
-- The circuit breaker blocks a model for 1800 seconds after 3 consecutive failures, preventing repeated attempts but also removing fallback options.
-- The model dots-studio/dots-3-note-preview:free is the only consistently successful model; all others fail with timeouts or 429 errors.
 
 ---
 
