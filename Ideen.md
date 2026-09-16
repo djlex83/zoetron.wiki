@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 06:03 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 06:37 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -32,15 +32,20 @@
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
 - Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Aggressive pruning (91→55 events) risks discarding failure-context; tag-based retention preserves diagnostic value for recurring errors.
+- Skill proposals accumulate from failure patterns but lack an automated promotion pipeline to executable code with tests.
+- Swarm knowledge decays silently; a single reflex-driven refresh restored convergence, indicating missing automated freshness validation.
+- Model latency varies 17–21s without triggering fallbacks, causing throughput degradation despite maintained task quality (score 8).
+- Push subsystem emits "kurz" failures on a ~26-minute periodicity correlating with GC cycles or scheduled tasks, requiring correlated telemetry to isol
 - Self-diagnosis detects organ faults but reflex tools (ferne-träume-miteinander-verbinden.py) fail to execute, breaking the repair loop.
 - Push-organ 'kurz' signals correlate with 26-minute periodicity, suggesting GC/memory pressure as a systemic timing fault line.
 - Proposed skills accumulate but lack activation tracking, creating a 'skill graveyard' where useful capabilities are never deployed.
@@ -51,11 +56,6 @@
 - Hand_action latency varies 50x (0.23s vs 12.57s) suggesting unbounded I/O or missing caching layer.
 - Skill proposals accumulate but remain unimplemented (gap signal), indicating missing promotion pipeline from proposal to production.
 - Model endpoints fail unpredictably (502 upstream overload, 429 rate limits) requiring tiered fallback with latency budgets.
-- Distant-memory reflexes succeed (converged=true) yet their outputs never feed back into skill-proposal prioritization, creating a learning loop gap.
-- Pruning removes 15 facts/45 events per cycle but no metric tracks whether pruned items were later needed, risking catastrophic forgetting.
-- High latency variance (26–54 s) correlates with model overload signals; p90 > 45 s predicts imminent 429/502 bursts.
-- Skill proposals accumulate but lack automated validation loop; proposed skills (pre-flight resolver, circuit breaker, stress-aware retry) remain untes
-- Model cascade fails silently when primary and fallback models both hit rate limits (429) or upstream errors (502), leaving episodes without LLM output
 
 ---
 
