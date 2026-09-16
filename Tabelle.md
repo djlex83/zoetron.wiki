@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 7787 Neuronen · 793134 bewertete Synapsen
+Stand: 7790 Neuronen · 794109 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -11,7 +11,7 @@ Stand: 7787 Neuronen · 793134 bewertete Synapsen
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
 | 1 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 905 | 0.24 |
-| 2 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 878 | 0.23 |
+| 2 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 877 | 0.23 |
 | 3 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 827 | 0.23 |
 | 4 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 803 | 0.23 |
 | 5 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 827 | 0.22 |
@@ -21,8 +21,8 @@ Stand: 7787 Neuronen · 793134 bewertete Synapsen
 | 9 | 💭 | Model failures cascade: nemotron-3-ultra returns 502 upstream er… | 736 | 0.23 |
 | 10 | 💭 | Model provider z-ai/glm-5.2:free consistently fails with 429 rat… | 758 | 0.23 |
 | 11 | 💭 | Free-tier models (z-ai/glm-5.2) consistently hit 429 rate limits… | 691 | 0.25 |
-| 12 | 💭 | Model failures cascade from primary providers (502, 429, 99s lat… | 751 | 0.23 |
-| 13 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 730 | 0.23 |
+| 12 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 731 | 0.23 |
+| 13 | 💭 | Model failures cascade from primary providers (502, 429, 99s lat… | 750 | 0.23 |
 | 14 | 💭 | Skill proposals accumulate without a validation pipeline, creati… | 598 | 0.28 |
 | 15 | 💭 | Repeated 429 errors across multiple Google and Poolside models i… | 722 | 0.24 |
 

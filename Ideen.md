@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 02:48 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 03:23 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -26,8 +26,8 @@
 - Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 7×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 8×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Push subsystem shows repeated 'kurz' failures across cycles, indicating a persistent infrastructure issue not addressed by current self-diagnosis.
+- Swarm convergence in 1 cycle with score 9 suggests either trivial tasks or premature convergence; the proposed <1 score diff criterion would prevent f
+- Aggressive pruning (39 events, 12 facts per cycle) risks deleting context needed for debugging recurring failures like push-organ errors.
+- The system generates high-quality skill proposals (fallback chains, circuit breakers, tiered pruning) but lacks an autonomous mechanism to implement a
+- Model reliability is the primary systemic bottleneck: 3/4 model calls failed (502, 429, 429) while the only success (dots-studio) took 80s, causing ca
 - Self-diagnosis detected push failure but system recovered via reflex and simulation, showing organ-level monitoring can trigger corrective loops witho
 - Calibration error of 2 (predicted 7 vs actual 9) reveals systematic underestimation of swarm output quality after simulation revisions.
 - Simulation revision loop (3 revisions, 5 risks) successfully de-risked the artifact before swarm execution, enabling first-cycle convergence with scor
@@ -51,11 +56,6 @@
 - High metabolic stress (0.99) triggers conserve mode which blocks retries, turning transient failures into permanent ones.
 - Model latency varies 10x (8s–72s) on same model, causing unpredictable episode durations and timeouts.
 - Path resolution fails because scripts treat sys.argv[1] as literal path instead of expanding against ZOETRON_DATA first.
-- Self-diagnose push errors indicate monitoring gaps where transient organ faults are not correlated with model performance degradation.
-- Pruning discards facts indiscriminately instead of scoring by recency, frequency, and goal relevance, losing high-value memory.
-- Path resolution failures recur because scripts assume absolute paths without validating against ZOETRON_DATA before invocation.
-- Valuable knowledge (swarm critiques, old dreams, skill proposals) accumulates but lacks an automated pipeline to convert stale signals into executable
-- Model failures cascade due to missing per-provider circuit breakers and exponential backoff, causing repeated 429s and timeouts on high-token requests
 
 ---
 
