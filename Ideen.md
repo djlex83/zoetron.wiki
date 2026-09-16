@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 10:24 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 11:00 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -27,8 +27,8 @@
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 4×)*
@@ -37,10 +37,15 @@
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
-- Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Calibration events and distant-dream combination are recognized as high-value but remain unused due to lack of automated scheduling and cross-dream pa
+- Proposed skills (path resolver, reference-count pruning, adaptive timeouts, pre-execution simulation, swarm templates) remain unimplemented because th
+- High metabolic stress (0.88) triggers conserve mode that caps swarm iterations to 1, preventing multi-step skill verification loops from completing.
+- Relative path handling causes silent data-access failures: hand_action reports 'nothing read' because sys.argv[1] and ZOETRON_DATA are not canonically
+- Free-tier models on OpenRouter exhibit systematic unreliability: nemotron-3-ultra suffers repeated read timeouts leading to 30-minute blocks, while ge
 - Five skill-proposal batches accumulate without validation gates, creating proposal debt where untested ideas crowd out proven improvements.
 - Pruning removes 47-64 items per run with zero impact tracking, creating blind spots where re-requested pruned data triggers redundant work.
 - Organ 'push' fails with 'kurz' error at near-identical timestamps (07:43, 08:18) suggesting deterministic scheduling/resource contention rather than r
@@ -51,11 +56,6 @@
 - 70+ skill proposals exist without a visible lifecycle tracker, causing the 'gap' signal where proposals don't translate to deployed capabilities.
 - Model latency (27-50s) and error rates (9/61, 9/51) correlate with drive_goal failure signals, suggesting latency SLO breaches directly cause task fai
 - Recurring 'push kurz' diagnoses indicate the push mechanism is a systemic reliability bottleneck that diagnostics detect but don't automatically remed
-- Fixed pruning thresholds discard facts still referenced in recent cycles, so retaining facts referenced in the last three swarm cycles preserves criti
-- The simulation step identified five risks and produced five revisions, proving that pre‑execution simulation is an effective safety mechanism.
-- Model latencies varied from 8 s to 91 s, indicating that adaptive timeouts or batching are needed to prevent stalls.
-- The swarm converged in a single cycle with a score of 8, showing that the planner‑builder‑critic triad can reach consensus quickly when goals are clea
-- Hand actions fail when the data path is not resolved to an absolute location, so binding sys.argv[1] and ZOETRON_DATA to a canonical root is essential
 
 ---
 

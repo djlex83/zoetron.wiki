@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 7689 Neuronen · 768810 bewertete Synapsen
+Stand: 7678 Neuronen · 765490 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -11,20 +11,20 @@ Stand: 7689 Neuronen · 768810 bewertete Synapsen
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
 | 1 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 884 | 0.24 |
-| 2 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 848 | 0.23 |
-| 3 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 805 | 0.23 |
-| 4 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 806 | 0.23 |
-| 5 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 806 | 0.22 |
-| 6 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 751 | 0.24 |
+| 2 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 846 | 0.23 |
+| 3 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 804 | 0.23 |
+| 4 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 805 | 0.23 |
+| 5 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 803 | 0.22 |
+| 6 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 748 | 0.24 |
 | 7 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 735 | 0.23 |
-| 8 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 721 | 0.23 |
-| 9 | 💭 | Model failures cascade: nemotron-3-ultra returns 502 upstream er… | 717 | 0.24 |
-| 10 | 💭 | Skill proposals accumulate without implementation tracking, crea… | 592 | 0.28 |
-| 11 | 💭 | Rate-limited models (glm-5.2) repeatedly fail with 429 errors wh… | 719 | 0.23 |
-| 12 | 💭 | Model provider z-ai/glm-5.2:free consistently fails with 429 rat… | 736 | 0.23 |
-| 13 | 💭 | Model failures cascade from primary providers (502, 429, 99s lat… | 732 | 0.23 |
-| 14 | 💭 | Free-tier models (z-ai/glm-5.2) consistently hit 429 rate limits… | 661 | 0.25 |
-| 15 | 💭 | Free-tier models from Google (Gemma) and Poolside consistently h… | 657 | 0.25 |
+| 8 | 💭 | Model failures cascade: nemotron-3-ultra returns 502 upstream er… | 717 | 0.24 |
+| 9 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 720 | 0.23 |
+| 10 | 💭 | Skill proposals accumulate without implementation tracking, crea… | 591 | 0.28 |
+| 11 | 💭 | Rate-limited models (glm-5.2) repeatedly fail with 429 errors wh… | 717 | 0.23 |
+| 12 | 💭 | Model failures cascade from primary providers (502, 429, 99s lat… | 731 | 0.23 |
+| 13 | 💭 | Model provider z-ai/glm-5.2:free consistently fails with 429 rat… | 733 | 0.23 |
+| 14 | 💭 | Free-tier models (z-ai/glm-5.2) consistently hit 429 rate limits… | 659 | 0.25 |
+| 15 | 💭 | Free-tier models from Google (Gemma) and Poolside consistently h… | 656 | 0.25 |
 
 ## Die 15 stärksten Synapsen
 
