@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 18:49 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 19:38 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,22 +25,27 @@
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 16×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
 - Modellfehler analysieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Recurring drive goals about model errors and stale swarm knowledge signal persistent gaps in self‑improvement loops.
+- Code generation produces artifacts but bahnen records zero new edges, revealing a disconnect between execution and knowledge integration.
+- Calibration consistently overestimates performance (predicted 8 vs actual 4), causing misaligned expectations.
+- Simulation verdicts with high risk counts proceed without mitigation, leading to repeated failures.
+- Model latency spikes above 80s often precede hand action timeouts, indicating a need for latency-aware action scheduling.
 - The system's drive goals indicate that swarm knowledge becomes stale quickly, necessitating periodic re-evaluation and linking to current errors.
 - Automated sandbox testing of skill proposals before promotion ensures they are safe and effective, improving convergence speed.
 - Swarm convergence requires explicit stopping criteria to prevent infinite loops; combining no-new-insights with score thresholds works well.
@@ -51,11 +56,6 @@
 - Swarm knowledge decays silently; stale goals resurface weekly without automatic freshness checks.
 - Model failures correlate with high latency (>50s) and trigger cascading reflex retries that waste cycles.
 - Simulation goals repeatedly converge without real-world application, creating a false sense of progress.
-- Skill proposals accumulate (8 in log) but a dedicated goal 'Vorgeschlagene Skills wirklich nutzen' is required to act on them, revealing a broken prom
-- Pruning removes 23-26 facts and 42-62 events per cycle without tracking whether pruned items are later cited in diagnostics.
-- Swarm-knowledge freshness drives recurrent goals (two stale signals in one cycle) but no automated refresh mechanism exists.
-- Model latency spikes to 90s (p95 >> 15s SLO) degrade all downstream reasoning and trigger fallback proposals.
-- Push organ fails repeatedly at short intervals (12:48, 13:30) indicating transient network issues are not mitigated by retry logic.
 
 ---
 
