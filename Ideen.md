@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 13:40 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 14:24 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Hand actions intermittently timeout at 20s with 0 reads, wasting iteration budget on transient failures.
+- Simulation 'go' verdicts (risks 4-5) correlate poorly with actual outcomes (score 5), suggesting simulator precision is unmeasured.
+- Calibration consistently overpredicts by ~3 points (predicted 8 vs actual 5), revealing systematic optimism bias in estimators.
+- Swarm convergence stalls at 5/10 after 2 cycles while evolution variants reach 9-10/10, indicating single-pass swarm is insufficient.
+- Model latency varies 9-70s unpredictably, making fixed timeouts unreliable and requiring per-call adaptive budgets.
 - Simulation verdict 'go' with 5 risks/4 revisions produced no recorded application, confirming the simulation-to-practice gap.
 - Pruning removed 22 facts/52 events without impact tracking; a later re-request would be invisible, risking knowledge loss.
 - Five skill proposals from prior dream remain unbuilt; the builder reflex failed and swarm started but no completion observed, exposing an execution ga
@@ -51,11 +56,6 @@
 - Model latency (32-49s) exceeds usable thresholds for interactive loops, yet no fallback routing activates automatically.
 - Push organ fails repeatedly with 'kurz' diagnosis every ~35 minutes, indicating a systemic transport-layer instability not fixed by reflexes.
 - Swarm converges in 1 cycle with high scores but produces placeholder implementations (empty run()) that fail tool validation.
-- Calibration predictions match actual scores when swarm converges in a single cycle; cycle count serves as a confidence proxy.
-- Self-diagnosis detects push failures promptly; diagnostic hooks should be embedded in all critical I/O paths.
-- Tool artifacts with placeholder implementations (run() containing only pass) are automatically rejected; generated code must include executable logic.
-- dots-studio/dots-3-note-preview:free is the only reliably available free model but shows high latency variance (3.9–49s), requiring timeout-aware fall
-- Gemma models on OpenRouter consistently return 429 rate-limit errors and should be deprioritized in model routing.
 
 ---
 
