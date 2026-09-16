@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 7521 Neuronen · 729197 bewertete Synapsen
+Stand: 7514 Neuronen · 727069 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -10,21 +10,21 @@ Stand: 7521 Neuronen · 729197 bewertete Synapsen
 
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
-| 1 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 846 | 0.24 |
-| 2 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 800 | 0.23 |
-| 3 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 798 | 0.23 |
-| 4 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 772 | 0.23 |
-| 5 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 724 | 0.24 |
-| 6 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 770 | 0.22 |
-| 7 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 727 | 0.23 |
-| 8 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 711 | 0.23 |
-| 9 | 💭 | Skill proposals accumulate without implementation tracking, crea… | 571 | 0.28 |
-| 10 | 💭 | Model failures cascade: nemotron-3-ultra returns 502 upstream er… | 689 | 0.23 |
-| 11 | 💭 | Model failures cascade from primary providers (502, 429, 99s lat… | 701 | 0.23 |
-| 12 | 💭 | Model provider z-ai/glm-5.2:free consistently fails with 429 rat… | 703 | 0.23 |
+| 1 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 844 | 0.24 |
+| 2 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 802 | 0.23 |
+| 3 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 796 | 0.23 |
+| 4 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 767 | 0.23 |
+| 5 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 722 | 0.24 |
+| 6 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 766 | 0.22 |
+| 7 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 726 | 0.23 |
+| 8 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 710 | 0.23 |
+| 9 | 💭 | Model failures cascade: nemotron-3-ultra returns 502 upstream er… | 688 | 0.23 |
+| 10 | 💭 | Skill proposals accumulate without an automated validation-to-de… | 570 | 0.28 |
+| 11 | 💭 | Model provider z-ai/glm-5.2:free consistently fails with 429 rat… | 703 | 0.23 |
+| 12 | 💭 | Model failures cascade from primary providers (502, 429, 99s lat… | 700 | 0.23 |
 | 13 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 697 | 0.23 |
-| 14 | 💭 | Free-tier models (z-ai/glm-5.2) consistently hit 429 rate limits… | 632 | 0.25 |
-| 15 | 💭 | Skill proposals accumulate (5 in last dream) but only one reflex… | 602 | 0.26 |
+| 14 | 💭 | Free-tier models (z-ai/glm-5.2) consistently hit 429 rate limits… | 631 | 0.25 |
+| 15 | 💭 | Skill proposals accumulate (5 in last dream) but only one reflex… | 601 | 0.26 |
 
 ## Die 15 stärksten Synapsen
 
@@ -36,7 +36,7 @@ Stand: 7521 Neuronen · 729197 bewertete Synapsen
 | 2 | **0.62** | 🚫 🚫 Gescheiterter Versuch für „Fähigkeiten in st… | 🚫 🚫 Gescheiterter Versuch für „Fähigkeiten in st… |
 | 3 | **0.55** | 🚫 🚫 Gescheiterter Versuch für „Schwarm-Wissen re… | 🚫 🚫 Gescheiterter Versuch für „Schwarm-Wissen re… |
 | 4 | **0.55** | 💭 nvidia/nemotron-3-ultra succeeds consistently … | 💭 The inclusionai/ling-3.0-flash-fin:free model … |
-| 5 | **0.55** | 💭 Free-tier models exhibit cascading 429 rate-li… | 💭 Free-tier model endpoints exhibit bursty avail… |
+| 5 | **0.55** | 💭 Free-tier models (glm-5.2, nemotron, gemma) ex… | 💭 Free-tier model endpoints exhibit bursty avail… |
 | 6 | **0.55** | 💭 Self-diagnosis reports zero organ errors despi… | 💭 Self-diagnosis consistently reports zero organ… |
 | 7 | **0.55** | 💭 Hand actions fail when using relative paths in… | 💭 Hand actions fail silently when using relative… |
 | 8 | **0.55** | 💭 File operations fail when using relative paths… | 💭 Hand actions fail on relative paths because th… |

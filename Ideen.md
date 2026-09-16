@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 19:38 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-16 20:25 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,9 +25,9 @@
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 16×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 8×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
@@ -36,11 +36,16 @@
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Swarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
+- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Hand actions and basic operations succeed reliably, but higher-level goal achievement is blocked by model and evaluation bottlenecks.
+- Pruning removes a large portion of memory (26 facts, 91 events) which may discard useful context for future cycles.
+- The swarm evolves high-scoring variants but fails to converge without explicit stopping rules and complete critic feedback.
+- Calibration predictions are consistently overoptimistic (e.g., 8 vs 4), indicating a need for better performance estimation.
+- Model timeouts and 429 errors are the dominant failure modes, causing cascading delays and low task scores.
 - Recurring drive goals about model errors and stale swarm knowledge signal persistent gaps in self‑improvement loops.
 - Code generation produces artifacts but bahnen records zero new edges, revealing a disconnect between execution and knowledge integration.
 - Calibration consistently overestimates performance (predicted 8 vs actual 4), causing misaligned expectations.
@@ -51,11 +56,6 @@
 - Swarm convergence requires explicit stopping criteria to prevent infinite loops; combining no-new-insights with score thresholds works well.
 - Static pruning without reference-count protection risks deleting facts that are still relevant to recent swarm cycles, leading to knowledge loss.
 - Free models are unreliable under load, causing 429/502 errors that disrupt swarm operations; a router with demotion and fallback is essential for stab
-- Skill proposals accumulate faster than validation; promotion pipeline exists only as proposals, not running code.
-- Pruning removes 20-60 items per run but lacks feedback loops to detect premature eviction.
-- Swarm knowledge decays silently; stale goals resurface weekly without automatic freshness checks.
-- Model failures correlate with high latency (>50s) and trigger cascading reflex retries that waste cycles.
-- Simulation goals repeatedly converge without real-world application, creating a false sense of progress.
 
 ---
 
