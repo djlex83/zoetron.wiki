@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 12:48 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 13:51 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,8 +23,8 @@
 
 ## 🔥 Eigene Ziele
 
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 15×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 14×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Swarm knowledge goes stale because no periodic refresh mechanism re-validates or re-derives facts from current goals and outcomes.
+- Pruning discards facts by raw age and count rather than utility (reuse frequency, downstream skill success), erasing potentially high-value knowledge.
+- Convergence is declared on a binary reflex flag instead of quantifiable gates (sandbox verdict, risk count, revision count), allowing incomplete work 
+- Skill proposals accumulate but rarely become executable because the pipeline lacks an incubator that scaffolds, sandbox-tests, and registers them auto
+- Model reliability degrades system-wide capability because every skill depends on successful LLM calls, yet no circuit-breaker or health-based routing 
 - Reflex tools execute without pre-flight validation of paths, env vars, and model availability, causing avoidable runtime failures.
 - Pruning discards error-pattern history, preventing cross-session correlation of model failures, diagnosis signals, and dream insights.
 - Skill proposals accumulate but remain unimplemented because no "dream-to-drive" pipeline converts recurring insights into measurable goals.
@@ -51,11 +56,6 @@
 - Simulation convergence is declared on binary reflex success without verifying sandbox execution, creating false confidence in artifacts.
 - Model provider rate limits (429) and missing models (404) stall the entire pipeline because no automated fallback or circuit-breaker exists.
 - Push failures recur intermittently across sleep cycles, indicating a systemic transport reliability issue rather than transient glitches.
-- Simulation artifacts are declared 'converged' based on internal metrics rather than verified sandbox execution, allowing broken code to propagate.
-- Swarm coordination degrades when shared data goes stale; no automated refresh or versioning mechanism is in place.
-- Free models exhibit highly variable latency (20–42 s) and frequent 429s, making them unreliable for time-critical paths without timeouts and fallbacks
-- A single model accumulating three consecutive errors triggers a 30-minute block, turning transient failures into prolonged outages.
-- Rate limits (HTTP 429) on free-tier models cascade into full pipeline stalls because no exponential backoff or multi-provider fallback exists.
 
 ---
 
