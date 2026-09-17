@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 20:18 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 21:35 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,8 +25,8 @@
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 14×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
-- Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
+- Modelle stabiler machen *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 5×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Calibration error of 1 point is acceptable but could improve by feeding model health scores and latency percentiles into the predictor.
+- Age-based pruning removed 41 facts and 147 events ignoring reuse value; utility-threshold pruning with reuse tags prevents high-value knowledge loss.
+- Swarm evolution raises artifact scores (7→8/9) but convergence stays false, showing single-score gates are insufficient; multi-gate criteria needed.
+- Nemotron-3-Ultra latency varies wildly (10–218 s), requiring per-request timeouts and health-scorecard routing to meet SLAs.
+- Free-tier Gemma models consistently return 429 rate-limit errors, making them unreliable without circuit-breaker fallbacks.
 - Calibration error of 1 point (predicted 6 vs actual 7) suggests prediction heuristic is usable but needs tightening for high-stakes decisions.
 - Latency variance >10× (13 s–218 s) on primary model makes it unsuitable for time-bounded tasks without timeout guards.
 - Simulation-driven revision cycles (5 risks → 5 revisions) successfully produced a working 125-line Python artifact.
@@ -51,11 +56,6 @@
 - Drive goals generated from dream insights (stale goals, validation gap, simulation-action gap) accumulate without an automated mechanism to translate 
 - Swarm cycles consistently stall at 4/10 with converged=false because goal validation is simulated but not enforced against real filesystem constraints
 - Despite previous dream proposals for a pre-flight validator and model registry, the latest hand_action failed due to unresolved relative paths and the
-- The swarm used 2 cycles (matching max_iterations) but still did not converge, implying that the problem may need more cycles or different parameters.
-- The calibration predicted 5 but actual was 4, suggesting a consistent overprediction bias that should be corrected.
-- An outdated tool caused a reflex failure, indicating that tool version checks are essential before execution.
-- The swarm process evolved from a score of 4/10 to higher variant scores (7-9), demonstrating that iterative evolution can overcome initial non-converg
-- Model endpoints frequently fail with transient errors (503) or rate limits (429), requiring fallback models to maintain progress.
 
 ---
 
