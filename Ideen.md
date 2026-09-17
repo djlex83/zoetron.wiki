@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 03:40 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 04:35 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Hand actions fail (exit=1) after simulation revisions, suggesting the deployment pipeline lacks pre-flight validation against the sandbox environment.
+- Swarm execution converges (evolved=true) yet yields score 0, meaning the convergence metric measures internal consistency not goal achievement.
+- Evolution improves artifact scores (0→8) but the sandbox rejects the final artifact anyway, revealing a disconnect between the critic's scoring rubric
+- Calibration for simulation usage is catastrophically miscalibrated (predicted 8, actual 0), indicating the planning module lacks a feedback loop from 
+- Rate limits on primary models (gemma-4 variants) cause systematic fallback to a single slow model (dots-3-note-preview), creating a 24-70s latency bot
 - The stealth/union-alpha model took 225 seconds, showing variable latency; timeouts and fallback to faster models should be enforced.
 - The simulation goal 'Simulationen häufiger anwenden' was revised but the artifact failed to run, so isolated testing of simulation scripts is essentia
 - Hand action failures with exit code 1 and no error message suggest script crashes; syntax checking and stderr capture are needed.
@@ -51,11 +56,6 @@
 - Consecutive model failures trigger an automatic lockout (sperre_s), which can stall tasks if the failover mechanism doesn't account for the block dura
 - File operations fail when relative paths are not resolved against the ZOETRON_DATA environment variable, causing the system to look in non-existent di
 - Free-tier models on OpenRouter are highly susceptible to 429 rate-limit errors, requiring a dynamic routing system that monitors error rates in real-t
-- Drive goals to reduce model errors and update stale swarm targets point to a need for proactive model health monitoring.
-- Successful calls to dots-studio/dots-3-note-preview:free demonstrate that at least one model remains stable despite high latency.
-- Failures cluster around specific free models, revealing they are unreliable under current load.
-- 404 Not Found errors occur for certain model identifiers, suggesting they are invalid or deprecated.
-- The system repeatedly receives 429 Too Many Requests errors, indicating that the API rate limit is being exceeded.
 
 ---
 
