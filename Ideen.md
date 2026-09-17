@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 09:25 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 10:25 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -27,20 +27,25 @@
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 15×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
 - Schwarmdaten aktualisieren *(wieder aufgegriffen: 4×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
 - Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
-- Veraltete Schwarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Simulation artifacts are declared 'converged' based on internal metrics rather than verified sandbox execution, allowing broken code to propagate.
+- Swarm coordination degrades when shared data goes stale; no automated refresh or versioning mechanism is in place.
+- Free models exhibit highly variable latency (20–42 s) and frequent 429s, making them unreliable for time-critical paths without timeouts and fallbacks
+- A single model accumulating three consecutive errors triggers a 30-minute block, turning transient failures into prolonged outages.
+- Rate limits (HTTP 429) on free-tier models cascade into full pipeline stalls because no exponential backoff or multi-provider fallback exists.
 - Pruning stale facts and events maintains system responsiveness while preserving critical failure signatures.
 - Skill proposals emerge from failure patterns but require sandbox validation before integration to avoid regressions.
 - Reflex-driven diagnosis tools can autonomously detect and repair model-organ failures without planner involvement.
@@ -51,11 +56,6 @@
 - Pruning removed 35 facts and 101 events in one pass, risking loss of error-correlation context needed for root-cause analysis.
 - The reflex 'träume-besser-nutzen-lernen.py' executed successfully despite model instability, proving reflexes can bypass model failures for determinis
 - Free tier models on OpenRouter exhibit chronic 404/429 failures, making them unreliable for critical paths without hardened fallback chains.
-- Regular pruning (30-35 facts, 100-118 events per cycle) suggests memory pressure but the drive goal "connect errors with dreams" implies discarded con
-- Reflex-mode convergence on "find and fix model errors" and "learn to use experiences better" shows the system recognizes its meta-learning gap but lac
-- Persistent push-organ self-diagnosis signals indicate a systemic monitoring blind spot where the same symptom recurs without root-cause resolution.
-- Absence of pre-flight model validation and exponential backoff turns transient rate limits into 30-minute model bans, wasting the fallback chain.
-- Model endpoint volatility (404/429) causes cascading failures that only resolve through multi-layer fallback to a single reliable provider (dots-studi
 
 ---
 
