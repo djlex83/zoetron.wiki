@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 06:28 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 07:26 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,13 +23,13 @@
 
 ## 🔥 Eigene Ziele
 
-- Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 16×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Regular pruning (30-35 facts, 100-118 events per cycle) suggests memory pressure but the drive goal "connect errors with dreams" implies discarded con
+- Reflex-mode convergence on "find and fix model errors" and "learn to use experiences better" shows the system recognizes its meta-learning gap but lac
+- Persistent push-organ self-diagnosis signals indicate a systemic monitoring blind spot where the same symptom recurs without root-cause resolution.
+- Absence of pre-flight model validation and exponential backoff turns transient rate limits into 30-minute model bans, wasting the fallback chain.
+- Model endpoint volatility (404/429) causes cascading failures that only resolve through multi-layer fallback to a single reliable provider (dots-studi
 - Repeated caching proposals across cycles signal that API call reduction is a systemic leverage point.
 - Observed latency (~23s) on the working model is high enough to warrant latency-aware routing.
 - Automatic 3-strike model blocking prevents cascade failures but requires a pre-configured fallback chain.
@@ -51,11 +56,6 @@
 - Swarm simulations evolve (evolved=true) but fail to converge (score=0, converged=false) on the goal "apply simulations more often", revealing a mismat
 - The sole functioning model (dots-studio/dots-3-note-preview) incurs 18-41s latency, creating a serial bottleneck that stalls all downstream reasoning 
 - Free-tier models on OpenRouter exhibit systemic unreliability: Google models hit 429 rate limits repeatedly while Nvidia models return 404, indicating
-- Hand actions fail (exit=1) after simulation revisions, suggesting the deployment pipeline lacks pre-flight validation against the sandbox environment.
-- Swarm execution converges (evolved=true) yet yields score 0, meaning the convergence metric measures internal consistency not goal achievement.
-- Evolution improves artifact scores (0→8) but the sandbox rejects the final artifact anyway, revealing a disconnect between the critic's scoring rubric
-- Calibration for simulation usage is catastrophically miscalibrated (predicted 8, actual 0), indicating the planning module lacks a feedback loop from 
-- Rate limits on primary models (gemma-4 variants) cause systematic fallback to a single slow model (dots-3-note-preview), creating a 24-70s latency bot
 
 ---
 
