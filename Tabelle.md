@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 7450 Neuronen · 711822 bewertete Synapsen
+Stand: 7422 Neuronen · 708248 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -10,21 +10,21 @@ Stand: 7450 Neuronen · 711822 bewertete Synapsen
 
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
-| 1 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 826 | 0.24 |
-| 2 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 800 | 0.23 |
-| 3 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 780 | 0.23 |
-| 4 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 752 | 0.23 |
-| 5 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 711 | 0.24 |
-| 6 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 722 | 0.23 |
-| 7 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 753 | 0.22 |
-| 8 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 709 | 0.23 |
-| 9 | 💭 | Skill proposals accumulate without an automated validation-to-de… | 562 | 0.28 |
-| 10 | 💭 | Model failures cascade: nemotron-3-ultra returns 502 upstream er… | 674 | 0.23 |
-| 11 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 694 | 0.23 |
-| 12 | 💭 | Model failures cascade from primary providers (502, 429, 99s lat… | 683 | 0.23 |
-| 13 | 💭 | Model provider z-ai/glm-5.2:free consistently fails with 429 rat… | 688 | 0.23 |
-| 14 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 671 | 0.23 |
-| 15 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 636 | 0.24 |
+| 1 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 823 | 0.24 |
+| 2 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 802 | 0.23 |
+| 3 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 776 | 0.23 |
+| 4 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 747 | 0.23 |
+| 5 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 724 | 0.23 |
+| 6 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 711 | 0.24 |
+| 7 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 710 | 0.23 |
+| 8 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 749 | 0.22 |
+| 9 | 💭 | Skill proposals accumulate without an automated validation-to-de… | 560 | 0.28 |
+| 10 | 💭 | Model failures cascade: nemotron-3-ultra returns 502 upstream er… | 671 | 0.24 |
+| 11 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 692 | 0.23 |
+| 12 | 💭 | Model provider z-ai/glm-5.2:free consistently fails with 429 rat… | 688 | 0.23 |
+| 13 | 💭 | Model failures cascade from primary providers (502, 429, 99s lat… | 679 | 0.23 |
+| 14 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 637 | 0.24 |
+| 15 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 668 | 0.23 |
 
 ## Die 15 stärksten Synapsen
 
