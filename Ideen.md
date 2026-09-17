@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 14:56 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 17:32 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -29,33 +29,33 @@
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
-- Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 6×)*
+- Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 5×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
-- Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
 - Schwarmdaten aktualisieren *(wieder aufgegriffen: 4×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Veraltete Schwarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
+- Ferne Träume kombinieren *(wieder aufgegriffen: 3×)*
 - Entfernte Erinnerungen verbinden *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning (31 facts, 145 events) occurs but does not target the recurring failure patterns (path resolution, model latency, validation gap), leaving the
+- Self-diagnosis (push kurz) and swarm critic feedback (artifact fix tool int) remain isolated events, unlinked to a persistent error-pattern store that
+- Drive goals generated from dream insights (stale goals, validation gap, simulation-action gap) accumulate without an automated mechanism to translate 
+- Swarm cycles consistently stall at 4/10 with converged=false because goal validation is simulated but not enforced against real filesystem constraints
+- Despite previous dream proposals for a pre-flight validator and model registry, the latest hand_action failed due to unresolved relative paths and the
+- The swarm used 2 cycles (matching max_iterations) but still did not converge, implying that the problem may need more cycles or different parameters.
+- The calibration predicted 5 but actual was 4, suggesting a consistent overprediction bias that should be corrected.
+- An outdated tool caused a reflex failure, indicating that tool version checks are essential before execution.
+- The swarm process evolved from a score of 4/10 to higher variant scores (7-9), demonstrating that iterative evolution can overcome initial non-converg
+- Model endpoints frequently fail with transient errors (503) or rate limits (429), requiring fallback models to maintain progress.
 - Hand actions fail with path errors because tools use relative paths instead of the canonical ZOETRON_DATA root.
 - Pruning discards 39 facts and 130 events by raw age rather than measured utility, likely removing reusable knowledge.
 - Simulation convergence uses a binary 'go' verdict despite high risk (4) and revision (2) counts, allowing risky actions to proceed.
 - Skill proposals accumulate in logs but never become executable modules; there is no promotion pipeline from proposal to registered skill.
 - Model provider failures (503, 429) cascade into action failures because no circuit-breaker or automatic fallback exists.
-- Swarm knowledge goes stale because no periodic refresh mechanism re-validates or re-derives facts from current goals and outcomes.
-- Pruning discards facts by raw age and count rather than utility (reuse frequency, downstream skill success), erasing potentially high-value knowledge.
-- Convergence is declared on a binary reflex flag instead of quantifiable gates (sandbox verdict, risk count, revision count), allowing incomplete work 
-- Skill proposals accumulate but rarely become executable because the pipeline lacks an incubator that scaffolds, sandbox-tests, and registers them auto
-- Model reliability degrades system-wide capability because every skill depends on successful LLM calls, yet no circuit-breaker or health-based routing 
-- Reflex tools execute without pre-flight validation of paths, env vars, and model availability, causing avoidable runtime failures.
-- Pruning discards error-pattern history, preventing cross-session correlation of model failures, diagnosis signals, and dream insights.
-- Skill proposals accumulate but remain unimplemented because no "dream-to-drive" pipeline converts recurring insights into measurable goals.
-- Self-diagnosis repeatedly flags the same organs (drive, push) with generic signals, indicating missing structured root-cause tagging for automated rem
-- Model reliability failures (timeouts, 404/429) cascade across drive and push organs because no centralized health-aware router exists.
 
 ---
 
