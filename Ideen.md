@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 07:26 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 08:24 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -9,10 +9,6 @@
 - Replace fixed pruning thresholds with reference-count protection: retain facts referenced in last 3 swarm cycl *(hatte die Idee 3×)*
 - Wrap external command execution in try/except blocks with detailed error logging. *(hatte die Idee 3×)*
 - Cache frequent prompts to reduce API load and improve response times. *(hatte die Idee 3×)*
-- adaptive_retry_policy(): Implements exponential backoff and circuit breaker for API calls to prevent cascading *(hatte die Idee 2×)*
-- stale_goal_detector(): Automatically flags and retires goals that have not been updated or achieved within a c *(hatte die Idee 2×)*
-- skill_deployment_pipeline(): Converts validated skill proposals into executable modules with automated testing *(hatte die Idee 2×)*
-- model_health_monitor(): Continuously probes model endpoints and updates routing tables based on real-time late *(hatte die Idee 2×)*
 - stale_facts_reflex_scheduler(): triggers domain-specific refresh reflexes based on fact age and access frequen *(hatte die Idee 2×)*
 - metabolic_budget_aligner(): adjusts skill proposal complexity based on current stress state and budget constra *(hatte die Idee 2×)*
 - Implement adaptive_retry_with_backoff that exponentially delays retries after 429 or timeout errors. *(hatte die Idee 2×)*
@@ -20,6 +16,10 @@
 - model_failover_chain(): maintains an ordered list of free models with health checks and automatic switchover o *(hatte die Idee 2×)*
 - Develop a self-correcting code evolution skill that parses critic feedback on missing imports or unused variab *(hatte die Idee 2×)*
 - Create a dynamic calibration adjustment skill that applies a correction factor to predicted scores based on th *(hatte die Idee 2×)*
+- Design a script pre-validation skill that statically analyzes generated Python code for missing imports and sy *(hatte die Idee 2×)*
+- Establish a model cooling-off management skill that tracks error types (timeouts vs. rate limits) and manages  *(hatte die Idee 2×)*
+- Implement a persistent model health tracker that records success rates and latencies, automatically banning mo *(hatte die Idee 2×)*
+- Create an automatic proposal-to-action pipeline that converts skill proposals into implemented tools with veri *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Latency for the sole working model (dots-studio/dots-3-note-preview) grew from 24.5s to 47.5s across calls, indicating queueing contention under load.
+- Drive goals consistently target error reduction, freshness, and error-dream linkage, revealing reliability decay as the system's primary evolutionary 
+- Pruning removed 35 facts and 101 events in one pass, risking loss of error-correlation context needed for root-cause analysis.
+- The reflex 'träume-besser-nutzen-lernen.py' executed successfully despite model instability, proving reflexes can bypass model failures for determinis
+- Free tier models on OpenRouter exhibit chronic 404/429 failures, making them unreliable for critical paths without hardened fallback chains.
 - Regular pruning (30-35 facts, 100-118 events per cycle) suggests memory pressure but the drive goal "connect errors with dreams" implies discarded con
 - Reflex-mode convergence on "find and fix model errors" and "learn to use experiences better" shows the system recognizes its meta-learning gap but lac
 - Persistent push-organ self-diagnosis signals indicate a systemic monitoring blind spot where the same symptom recurs without root-cause resolution.
@@ -51,11 +56,6 @@
 - Automatic 3-strike model blocking prevents cascade failures but requires a pre-configured fallback chain.
 - Rate limit (429) errors recur because retry logic lacks exponential backoff with jitter.
 - Model 404 errors indicate unvalidated model identifiers being used in production requests.
-- Self-diagnosis only surfaces "kurz" (short) push alerts without root-cause classification, leaving transient vs. structural failures indistinguishable
-- Automatic pruning removed 30 facts and 90 events in one run, suggesting aggressive memory decay that may erase reusable procedures before they are dis
-- Swarm simulations evolve (evolved=true) but fail to converge (score=0, converged=false) on the goal "apply simulations more often", revealing a mismat
-- The sole functioning model (dots-studio/dots-3-note-preview) incurs 18-41s latency, creating a serial bottleneck that stalls all downstream reasoning 
-- Free-tier models on OpenRouter exhibit systemic unreliability: Google models hit 429 rate limits repeatedly while Nvidia models return 404, indicating
 
 ---
 
