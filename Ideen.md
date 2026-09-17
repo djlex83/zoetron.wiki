@@ -1,29 +1,29 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 01:54 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 02:47 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
 
 - Implement exponential backoff with jitter for API calls to handle 429 rate limiting. *(hatte die Idee 4×)*
-- stale_facts_reflex_scheduler(): triggers domain-specific refresh reflexes based on fact age and access frequen *(hatte die Idee 3×)*
 - Replace fixed pruning thresholds with reference-count protection: retain facts referenced in last 3 swarm cycl *(hatte die Idee 3×)*
 - Wrap external command execution in try/except blocks with detailed error logging. *(hatte die Idee 3×)*
 - Cache frequent prompts to reduce API load and improve response times. *(hatte die Idee 3×)*
-- model_health_router_with_fallback(): tracks latency/429 rates per endpoint; fails over within 2s to next-healt *(hatte die Idee 2×)*
-- hand_action_preflight_with_dependency_graph(): checks paths, permissions, and transitive deps; returns structu *(hatte die Idee 2×)*
-- swarm_role_enforcer(min_critics=1, min_planners=1): blocks cycle start until roles filled; auto-spawns missing *(hatte die Idee 2×)*
 - adaptive_retry_policy(): Implements exponential backoff and circuit breaker for API calls to prevent cascading *(hatte die Idee 2×)*
 - stale_goal_detector(): Automatically flags and retires goals that have not been updated or achieved within a c *(hatte die Idee 2×)*
 - skill_deployment_pipeline(): Converts validated skill proposals into executable modules with automated testing *(hatte die Idee 2×)*
 - model_health_monitor(): Continuously probes model endpoints and updates routing tables based on real-time late *(hatte die Idee 2×)*
+- stale_facts_reflex_scheduler(): triggers domain-specific refresh reflexes based on fact age and access frequen *(hatte die Idee 2×)*
 - metabolic_budget_aligner(): adjusts skill proposal complexity based on current stress state and budget constra *(hatte die Idee 2×)*
 - Implement adaptive_retry_with_backoff that exponentially delays retries after 429 or timeout errors. *(hatte die Idee 2×)*
 - Add self_diagnosis_trigger that logs failure root causes and updates health metrics automatically. *(hatte die Idee 2×)*
+- model_failover_chain(): maintains an ordered list of free models with health checks and automatic switchover o *(hatte die Idee 2×)*
+- Develop a self-correcting code evolution skill that parses critic feedback on missing imports or unused variab *(hatte die Idee 2×)*
+- Create a dynamic calibration adjustment skill that applies a correction factor to predicted scores based on th *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
-- Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 16×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Under high stress (conserve mode), the compounding effect of model rate limits and tool errors significantly reduces the effective task budget.
+- Tool and reflex execution failures (ok:false) often go unnoticed because the system doesn't validate preconditions like file existence or environment 
+- Consecutive model failures trigger an automatic lockout (sperre_s), which can stall tasks if the failover mechanism doesn't account for the block dura
+- File operations fail when relative paths are not resolved against the ZOETRON_DATA environment variable, causing the system to look in non-existent di
+- Free-tier models on OpenRouter are highly susceptible to 429 rate-limit errors, requiring a dynamic routing system that monitors error rates in real-t
 - Drive goals to reduce model errors and update stale swarm targets point to a need for proactive model health monitoring.
 - Successful calls to dots-studio/dots-3-note-preview:free demonstrate that at least one model remains stable despite high latency.
 - Failures cluster around specific free models, revealing they are unreliable under current load.
@@ -51,11 +56,6 @@
 - Calibration prediction matched actual exactly, showing high accuracy for that model.
 - dots-studio/dots-3-note-preview:free consistently succeeded with variable latency, serving as reliable fallback.
 - Repeated 429 errors from google/gemma models indicate rate limiting requiring throttling.
-- Metabolism is at stress level 1.0 in conserve mode with only 3 max tasks and 1 max iteration, severely limiting concurrent work.
-- The simulation loop revised the swarm goal 3 times before applying it, successfully mitigating 3 identified risks.
-- The reflex tool "organfehler-mit-träumen-verbinden.py" returned ok:false, indicating the tool binary or its execution path is broken or missing.
-- The hand action failed because relative paths under ZOETRON_DATA did not resolve to an existing file or directory, leaving nothing to read.
-- Two Google Gemma models (gemma-4-26b-a4b-it:free, gemma-4-31b-it:free) consistently fail with HTTP 429 rate-limit errors while dots-studio/dots-3-note
 
 ---
 
