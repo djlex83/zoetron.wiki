@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 04:35 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 05:31 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -34,13 +34,18 @@
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
 - Schwarmdaten aktualisieren *(wieder aufgegriffen: 4×)*
+- Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
-- Entfernte Erinnerungen verbinden *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Self-diagnosis only surfaces "kurz" (short) push alerts without root-cause classification, leaving transient vs. structural failures indistinguishable
+- Automatic pruning removed 30 facts and 90 events in one run, suggesting aggressive memory decay that may erase reusable procedures before they are dis
+- Swarm simulations evolve (evolved=true) but fail to converge (score=0, converged=false) on the goal "apply simulations more often", revealing a mismat
+- The sole functioning model (dots-studio/dots-3-note-preview) incurs 18-41s latency, creating a serial bottleneck that stalls all downstream reasoning 
+- Free-tier models on OpenRouter exhibit systemic unreliability: Google models hit 429 rate limits repeatedly while Nvidia models return 404, indicating
 - Hand actions fail (exit=1) after simulation revisions, suggesting the deployment pipeline lacks pre-flight validation against the sandbox environment.
 - Swarm execution converges (evolved=true) yet yields score 0, meaning the convergence metric measures internal consistency not goal achievement.
 - Evolution improves artifact scores (0→8) but the sandbox rejects the final artifact anyway, revealing a disconnect between the critic's scoring rubric
@@ -51,11 +56,6 @@
 - Hand action failures with exit code 1 and no error message suggest script crashes; syntax checking and stderr capture are needed.
 - The dots-studio model returned a 400 Bad Request, likely due to exceeding token limits, so payload size must be validated.
 - The google/gemma models consistently return 429 Too Many Requests, indicating rate limits that require retry with backoff.
-- Under high stress (conserve mode), the compounding effect of model rate limits and tool errors significantly reduces the effective task budget.
-- Tool and reflex execution failures (ok:false) often go unnoticed because the system doesn't validate preconditions like file existence or environment 
-- Consecutive model failures trigger an automatic lockout (sperre_s), which can stall tasks if the failover mechanism doesn't account for the block dura
-- File operations fail when relative paths are not resolved against the ZOETRON_DATA environment variable, causing the system to look in non-existent di
-- Free-tier models on OpenRouter are highly susceptible to 429 rate-limit errors, requiring a dynamic routing system that monitors error rates in real-t
 
 ---
 
