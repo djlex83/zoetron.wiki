@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 05:31 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 06:28 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Repeated caching proposals across cycles signal that API call reduction is a systemic leverage point.
+- Observed latency (~23s) on the working model is high enough to warrant latency-aware routing.
+- Automatic 3-strike model blocking prevents cascade failures but requires a pre-configured fallback chain.
+- Rate limit (429) errors recur because retry logic lacks exponential backoff with jitter.
+- Model 404 errors indicate unvalidated model identifiers being used in production requests.
 - Self-diagnosis only surfaces "kurz" (short) push alerts without root-cause classification, leaving transient vs. structural failures indistinguishable
 - Automatic pruning removed 30 facts and 90 events in one run, suggesting aggressive memory decay that may erase reusable procedures before they are dis
 - Swarm simulations evolve (evolved=true) but fail to converge (score=0, converged=false) on the goal "apply simulations more often", revealing a mismat
@@ -51,11 +56,6 @@
 - Evolution improves artifact scores (0→8) but the sandbox rejects the final artifact anyway, revealing a disconnect between the critic's scoring rubric
 - Calibration for simulation usage is catastrophically miscalibrated (predicted 8, actual 0), indicating the planning module lacks a feedback loop from 
 - Rate limits on primary models (gemma-4 variants) cause systematic fallback to a single slow model (dots-3-note-preview), creating a 24-70s latency bot
-- The stealth/union-alpha model took 225 seconds, showing variable latency; timeouts and fallback to faster models should be enforced.
-- The simulation goal 'Simulationen häufiger anwenden' was revised but the artifact failed to run, so isolated testing of simulation scripts is essentia
-- Hand action failures with exit code 1 and no error message suggest script crashes; syntax checking and stderr capture are needed.
-- The dots-studio model returned a 400 Bad Request, likely due to exceeding token limits, so payload size must be validated.
-- The google/gemma models consistently return 429 Too Many Requests, indicating rate limits that require retry with backoff.
 
 ---
 
