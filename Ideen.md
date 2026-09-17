@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 02:47 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 03:40 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,7 +23,7 @@
 
 ## 🔥 Eigene Ziele
 
-- Modellfehler reduzieren *(wieder aufgegriffen: 16×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 17×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
@@ -33,14 +33,19 @@
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 4×)*
+- Schwarmdaten aktualisieren *(wieder aufgegriffen: 4×)*
 - Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
-- Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
 - Entfernte Erinnerungen verbinden *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- The stealth/union-alpha model took 225 seconds, showing variable latency; timeouts and fallback to faster models should be enforced.
+- The simulation goal 'Simulationen häufiger anwenden' was revised but the artifact failed to run, so isolated testing of simulation scripts is essentia
+- Hand action failures with exit code 1 and no error message suggest script crashes; syntax checking and stderr capture are needed.
+- The dots-studio model returned a 400 Bad Request, likely due to exceeding token limits, so payload size must be validated.
+- The google/gemma models consistently return 429 Too Many Requests, indicating rate limits that require retry with backoff.
 - Under high stress (conserve mode), the compounding effect of model rate limits and tool errors significantly reduces the effective task budget.
 - Tool and reflex execution failures (ok:false) often go unnoticed because the system doesn't validate preconditions like file existence or environment 
 - Consecutive model failures trigger an automatic lockout (sperre_s), which can stall tasks if the failover mechanism doesn't account for the block dura
@@ -51,11 +56,6 @@
 - Failures cluster around specific free models, revealing they are unreliable under current load.
 - 404 Not Found errors occur for certain model identifiers, suggesting they are invalid or deprecated.
 - The system repeatedly receives 429 Too Many Requests errors, indicating that the API rate limit is being exceeded.
-- Swarm finished without convergence but evolved, demonstrating iterative improvement.
-- Pruning removed 40 facts and 135 events, confirming effective memory consolidation.
-- Calibration prediction matched actual exactly, showing high accuracy for that model.
-- dots-studio/dots-3-note-preview:free consistently succeeded with variable latency, serving as reliable fallback.
-- Repeated 429 errors from google/gemma models indicate rate limiting requiring throttling.
 
 ---
 
