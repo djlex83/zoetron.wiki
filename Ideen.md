@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 11:32 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-17 12:48 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,8 +23,8 @@
 
 ## 🔥 Eigene Ziele
 
-- Modellfehler reduzieren *(wieder aufgegriffen: 15×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 15×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 14×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
@@ -36,11 +36,16 @@
 - Schwarmdaten aktualisieren *(wieder aufgegriffen: 4×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 4×)*
-- Fehler in Modellen reduzieren *(wieder aufgegriffen: 3×)*
-- Veraltete Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
+- Veraltete Schwarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
+- Entfernte Erinnerungen verbinden *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Reflex tools execute without pre-flight validation of paths, env vars, and model availability, causing avoidable runtime failures.
+- Pruning discards error-pattern history, preventing cross-session correlation of model failures, diagnosis signals, and dream insights.
+- Skill proposals accumulate but remain unimplemented because no "dream-to-drive" pipeline converts recurring insights into measurable goals.
+- Self-diagnosis repeatedly flags the same organs (drive, push) with generic signals, indicating missing structured root-cause tagging for automated rem
+- Model reliability failures (timeouts, 404/429) cascade across drive and push organs because no centralized health-aware router exists.
 - Proposed skills accumulate in logs but are rarely instantiated as runnable code, creating an idea-execution gap that stalls capability growth.
 - Pruning discards facts purely by age while high-utility knowledge (reused in successful skills) is lost, degrading long-term competence.
 - Simulation convergence is declared on binary reflex success without verifying sandbox execution, creating false confidence in artifacts.
@@ -51,11 +56,6 @@
 - Free models exhibit highly variable latency (20–42 s) and frequent 429s, making them unreliable for time-critical paths without timeouts and fallbacks
 - A single model accumulating three consecutive errors triggers a 30-minute block, turning transient failures into prolonged outages.
 - Rate limits (HTTP 429) on free-tier models cascade into full pipeline stalls because no exponential backoff or multi-provider fallback exists.
-- Pruning stale facts and events maintains system responsiveness while preserving critical failure signatures.
-- Skill proposals emerge from failure patterns but require sandbox validation before integration to avoid regressions.
-- Reflex-driven diagnosis tools can autonomously detect and repair model-organ failures without planner involvement.
-- Consecutive failure tracking with temporary blocking prevents hammering broken endpoints and preserves quota.
-- Model endpoint failures (404/429) cascade into task failures unless automatic fallback with exponential backoff exists.
 
 ---
 
