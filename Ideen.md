@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 00:07 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 01:30 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,13 +25,13 @@
 
 - Modellfehler reduzieren *(wieder aufgegriffen: 14×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 9×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 10×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
+- Modell-Fehler reduzieren *(wieder aufgegriffen: 6×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 5×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
-- Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarmdaten aktualisieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 3×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Missing pre-flight validation of paths, model endpoints, and environment variables leads to avoidable execution failures.
+- Reflex-based automation reliably handles known maintenance tasks (goal updates, skill implementation) when triggered by explicit signals.
+- Error patterns repeat across sessions (model failures, push errors); a persistent error-pattern store linking failures, self-diagnosis tags, and dream
+- Stale swarm goals and tools cause silent degradation; proactive freshness validation before execution prevents wasted cycles.
+- Model endpoint instability (503/429 errors across multiple providers) requires a multi-provider fallback chain with health tracking and jittered backo
 - Skill proposals accumulate as logs (five proposals in this cycle alone) but lack an incubator to scaffold, test, and register them as executable modul
 - Push subsystem errors recur under load (two selbstdiagnose entries show 'push kurz' failures); external I/O paths require circuit-breaker wrappers wit
 - Reflex convergence works reliably for atomic goals (two reflexes converged), but simulation convergence needs quantifiable gate vectors (risk<2, revis
@@ -51,11 +56,6 @@
 - Convergence is incorrectly treated as a binary reflex flag instead of a vector of quantifiable gates (sandbox verdict, risk/revision counts, verified 
 - Age-based pruning discards potentially reusable facts (41→14 facts pruned) while utility-tagged facts with downstream skill success are not tracked, c
 - Model unreliability (score 7/10, high latency variance 17-38s) and repeated push failures are the primary failure causes degrading decision quality ac
-- Calibration error of 1 point is acceptable but could improve by feeding model health scores and latency percentiles into the predictor.
-- Age-based pruning removed 41 facts and 147 events ignoring reuse value; utility-threshold pruning with reuse tags prevents high-value knowledge loss.
-- Swarm evolution raises artifact scores (7→8/9) but convergence stays false, showing single-score gates are insufficient; multi-gate criteria needed.
-- Nemotron-3-Ultra latency varies wildly (10–218 s), requiring per-request timeouts and health-scorecard routing to meet SLAs.
-- Free-tier Gemma models consistently return 429 rate-limit errors, making them unreliable without circuit-breaker fallbacks.
 
 ---
 
