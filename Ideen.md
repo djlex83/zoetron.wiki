@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 07:36 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 09:00 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -15,11 +15,11 @@
 - Redefine simulation convergence as a vector of quantifiable gates (risk count < 2, revision count < 2, sandbox *(hatte die Idee 3×)*
 - Tag facts with utility scores (reuse count, downstream skill success) during wake phase; prune only facts belo *(hatte die Idee 3×)*
 - Build a skill incubator that promotes logged proposals to executable modules: auto-generate scaffold, run sand *(hatte die Idee 3×)*
+- Deploy a model registry with health scores, per-model rate limits, and automatic fallback with jittered expone *(hatte die Idee 3×)*
+- Create a dream-to-drive compiler that converts recurring insights into instrumented drive goals with success m *(hatte die Idee 3×)*
 - Develop a self-correcting code evolution skill that parses critic feedback on missing imports or unused variab *(hatte die Idee 2×)*
 - Create a dynamic calibration adjustment skill that applies a correction factor to predicted scores based on th *(hatte die Idee 2×)*
 - Design a script pre-validation skill that statically analyzes generated Python code for missing imports and sy *(hatte die Idee 2×)*
-- Establish a model cooling-off management skill that tracks error types (timeouts vs. rate limits) and manages  *(hatte die Idee 2×)*
-- Implement a persistent model health tracker that records success rates and latencies, automatically banning mo *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Drive goals signal stale knowledge, model failures, and proposal gaps, yet no automatic process refreshes swarm knowledge or triggers model-failure re
+- Sixty-seven skill proposals exist but only fourteen dreams complete, revealing a broken proposal-to-skill pipeline that the failed "fähigkeitsvorschlä
+- The simulation gate catches an average of 5 risks per proposal and drives 5 revisions before deployment, proving its value as a mandatory quality filt
+- Model endpoints frequently return 503 overload and 429 rate-limit errors, requiring a registry with health scores, per-model rate limits, and automati
+- Hand actions consistently fail when using relative paths instead of the absolute ZOETRON_DATA environment variable, causing "nothing read" and artifac
 - Self-diagnosis detects organ errors (push) but produces no automated remediation or quarantine.
 - Model errors (12 observed) lack systematic fallback, retry, and health-tracking, causing silent degradation.
 - Hand actions fail on relative paths because the runtime environment expects absolute paths under ZOETRON_DATA.
@@ -51,11 +56,6 @@
 - Swarm knowledge staleness triggers new drive goals every cycle, but no automated refresh mechanism exists, causing repeated manual interventions.
 - Model error rate of ~18% (12/53) correlates with missing pre-flight validation of endpoints and environment variables before hand actions.
 - Push organ repeatedly fails with 'kurz' errors across multiple sleep cycles, indicating a persistent hardware or connectivity issue rather than transi
-- Swarm knowledge goes stale between refreshes, and dream-organ error linkage remains ad-hoc rather than systematic.
-- Age-based pruning discards 35-45 facts and 127-138 events per cycle without measuring reuse, risking loss of high-utility knowledge.
-- Skill proposals repeat across sleep cycles without implementation, showing a broken proposal-to-production pipeline.
-- Reflex tools successfully converge but produce null scores, revealing that convergence detection lacks quantitative validation gates.
-- Recurring model errors (12+) and push organ 'kurz' failures indicate systemic reliability gaps in external dependencies and internal messaging.
 
 ---
 
