@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 17:11 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 18:34 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,14 +23,14 @@
 
 ## 🔥 Eigene Ziele
 
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 12×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 12×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 11×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 11×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
-- Modellfehler reduzieren *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 5×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Path resolution failures recur because hand actions rely on relative paths instead of enforced ZOETRON_DATA absolute paths.
+- Swarm knowledge becomes stale quickly requiring explicit refresh signals, suggesting TTL-based invalidation would be more proactive.
+- Skill proposals accumulate but lack automated validation-to-deployment pipeline, creating backlog of untested capabilities.
+- Drive organ suffers silent 180s timeouts without progress checkpoints, causing wasted cycles and missed failure detection.
+- Model latency varies 5x (106s vs 20s) indicating cold-start penalty that should be mitigated with warm-up or persistent connections.
 - Pruning removes hundreds of events per cycle yet stale-knowledge drive goals still fire, meaning freshness signals are decoupled from actual knowledge
 - Self-diagnosis repeatedly flags 'push kurz' and 'drive timeout' as co-occurring failures, suggesting push instability cascades into drive deadline mis
 - Identical skill proposals reappear across multiple dream cycles without deployment, proving the proposal-to-execution pipeline is broken at the valida
@@ -51,11 +56,6 @@
 - Multiple independent proposals for cross-session error-pattern stores and freshness monitors show convergent need for persistent, structured memory li
 - Model latency variance (14s–101s) for the same model reveals missing health-aware routing and fallback logic, causing unpredictable drive-goal executi
 - Recurring 'push kurz' failures across sessions indicate a systemic organ health issue requiring automated monitoring with escalating alerts after 3 co
-- Model latency variance (10-63s) correlates with token volume, suggesting batching or model selection could stabilize pipeline timing.
-- Swarm knowledge staleness is now a recognized drive signal, but no automated freshness validation exists before reuse.
-- Push organ "kurz" failures recur across cycles without automatic recovery, causing silent degradation of hand actions.
-- Simulation verdict "revise" with 4 risks and 4 revisions fails to drive swarm convergence, showing simulation feedback isn't actionable enough.
-- Evolution scores (9/10) diverge from actual swarm outcomes (6/10), indicating the evolution fitness function doesn't predict real-world performance.
 
 ---
 
