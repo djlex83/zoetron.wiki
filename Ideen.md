@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 01:30 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 03:14 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -34,13 +34,18 @@
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarmdaten aktualisieren *(wieder aufgegriffen: 4×)*
+- Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 3×)*
-- Entfernte Erinnerungen verbinden *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning removes volume but not staleness—46 facts and 187 events pruned yet stale swarm goals reappear, indicating survival of outdated signals.
+- Model latency varies 6x (19–114s) with no health-aware routing, causing unpredictable performance and silent degradation.
+- Skill proposals accumulate without a mandatory testing gate, decoupling 'propose' from 'validate' and leaving capabilities unproven.
+- Model errors persist across sessions because failures lack a structured taxonomy linking symptoms to root causes and dream insights.
+- Swarm knowledge decays because refresh is triggered only by manual drive goals, not by automated freshness checks or TTL enforcement.
 - Missing pre-flight validation of paths, model endpoints, and environment variables leads to avoidable execution failures.
 - Reflex-based automation reliably handles known maintenance tasks (goal updates, skill implementation) when triggered by explicit signals.
 - Error patterns repeat across sessions (model failures, push errors); a persistent error-pattern store linking failures, self-diagnosis tags, and dream
@@ -51,11 +56,6 @@
 - Reflex convergence works reliably for atomic goals (two reflexes converged), but simulation convergence needs quantifiable gate vectors (risk<2, revis
 - Pruning by raw age discards high-utility facts; the second prune run removed 39 facts vs 14 initially, indicating accumulating low-utility retention w
 - Model fallback chains must be health-scored and dynamically reordered across sleep cycles, not static, because provider reliability shifts hourly (503
-- Swarm knowledge decays without a refresh cycle that re-validates facts against current goals, re-derives stale entries, and tags confidence decay over
-- Skill proposals accumulate (10+ logged) but lack an incubator with sandbox contract tests requiring 'accept' verdicts, leaving the system incapable of
-- Convergence is incorrectly treated as a binary reflex flag instead of a vector of quantifiable gates (sandbox verdict, risk/revision counts, verified 
-- Age-based pruning discards potentially reusable facts (41→14 facts pruned) while utility-tagged facts with downstream skill success are not tracked, c
-- Model unreliability (score 7/10, high latency variance 17-38s) and repeated push failures are the primary failure causes degrading decision quality ac
 
 ---
 
