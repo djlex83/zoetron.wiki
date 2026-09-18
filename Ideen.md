@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 06:13 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 07:36 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -26,7 +26,7 @@
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 13×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 10×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 6×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Self-diagnosis detects organ errors (push) but produces no automated remediation or quarantine.
+- Model errors (12 observed) lack systematic fallback, retry, and health-tracking, causing silent degradation.
+- Hand actions fail on relative paths because the runtime environment expects absolute paths under ZOETRON_DATA.
+- Skill proposals accumulate (67) but rarely become executable drive goals (14 dreams) due to a broken proposal-to-execution pipeline.
+- Stale swarm knowledge and tool definitions repeatedly cause execution failures because no automatic freshness mechanism exists.
 - Age-based pruning discards high-utility facts; utility scores (reuse count, downstream success) would preserve cross-session learning value.
 - Binary convergence flags cause premature simulation exits; vector-based gates (risk<2, revisions<2, verdict=accept) would prevent false convergence.
 - Swarm knowledge staleness triggers new drive goals every cycle, but no automated refresh mechanism exists, causing repeated manual interventions.
@@ -51,11 +56,6 @@
 - Skill proposals repeat across sleep cycles without implementation, showing a broken proposal-to-production pipeline.
 - Reflex tools successfully converge but produce null scores, revealing that convergence detection lacks quantitative validation gates.
 - Recurring model errors (12+) and push organ 'kurz' failures indicate systemic reliability gaps in external dependencies and internal messaging.
-- Pruning removes volume but not staleness—46 facts and 187 events pruned yet stale swarm goals reappear, indicating survival of outdated signals.
-- Model latency varies 6x (19–114s) with no health-aware routing, causing unpredictable performance and silent degradation.
-- Skill proposals accumulate without a mandatory testing gate, decoupling 'propose' from 'validate' and leaving capabilities unproven.
-- Model errors persist across sessions because failures lack a structured taxonomy linking symptoms to root causes and dream insights.
-- Swarm knowledge decays because refresh is triggered only by manual drive goals, not by automated freshness checks or TTL enforcement.
 
 ---
 
