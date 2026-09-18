@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 04:49 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 06:13 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,8 +23,8 @@
 
 ## 🔥 Eigene Ziele
 
-- Modellfehler reduzieren *(wieder aufgegriffen: 14×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 13×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 10×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 7×)*
@@ -34,13 +34,18 @@
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
-- Schwarmdaten aktualisieren *(wieder aufgegriffen: 4×)*
 - Veraltete Fakten aktualisieren *(wieder aufgegriffen: 3×)*
 - Veraltete Schwarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
 - Ferne Träume kombinieren *(wieder aufgegriffen: 3×)*
+- Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Age-based pruning discards high-utility facts; utility scores (reuse count, downstream success) would preserve cross-session learning value.
+- Binary convergence flags cause premature simulation exits; vector-based gates (risk<2, revisions<2, verdict=accept) would prevent false convergence.
+- Swarm knowledge staleness triggers new drive goals every cycle, but no automated refresh mechanism exists, causing repeated manual interventions.
+- Model error rate of ~18% (12/53) correlates with missing pre-flight validation of endpoints and environment variables before hand actions.
+- Push organ repeatedly fails with 'kurz' errors across multiple sleep cycles, indicating a persistent hardware or connectivity issue rather than transi
 - Swarm knowledge goes stale between refreshes, and dream-organ error linkage remains ad-hoc rather than systematic.
 - Age-based pruning discards 35-45 facts and 127-138 events per cycle without measuring reuse, risking loss of high-utility knowledge.
 - Skill proposals repeat across sleep cycles without implementation, showing a broken proposal-to-production pipeline.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate without a mandatory testing gate, decoupling 'propose' from 'validate' and leaving capabilities unproven.
 - Model errors persist across sessions because failures lack a structured taxonomy linking symptoms to root causes and dream insights.
 - Swarm knowledge decays because refresh is triggered only by manual drive goals, not by automated freshness checks or TTL enforcement.
-- Missing pre-flight validation of paths, model endpoints, and environment variables leads to avoidable execution failures.
-- Reflex-based automation reliably handles known maintenance tasks (goal updates, skill implementation) when triggered by explicit signals.
-- Error patterns repeat across sessions (model failures, push errors); a persistent error-pattern store linking failures, self-diagnosis tags, and dream
-- Stale swarm goals and tools cause silent degradation; proactive freshness validation before execution prevents wasted cycles.
-- Model endpoint instability (503/429 errors across multiple providers) requires a multi-provider fallback chain with health tracking and jittered backo
 
 ---
 

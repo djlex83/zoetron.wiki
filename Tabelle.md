@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 6930 Neuronen · 603155 bewertete Synapsen
+Stand: 6895 Neuronen · 595044 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -10,21 +10,21 @@ Stand: 6930 Neuronen · 603155 bewertete Synapsen
 
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
-| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 776 | 0.23 |
-| 2 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 713 | 0.24 |
-| 3 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 681 | 0.23 |
-| 4 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 672 | 0.23 |
-| 5 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 679 | 0.23 |
-| 6 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 669 | 0.23 |
-| 7 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 654 | 0.23 |
-| 8 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 649 | 0.23 |
-| 9 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 642 | 0.23 |
-| 10 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 605 | 0.24 |
-| 11 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 618 | 0.24 |
-| 12 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 610 | 0.24 |
-| 13 | 💭 | Timeouts on large models suggest that model size correlates with… | 666 | 0.22 |
-| 14 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 630 | 0.23 |
-| 15 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 641 | 0.22 |
+| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 773 | 0.23 |
+| 2 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 704 | 0.24 |
+| 3 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 679 | 0.23 |
+| 4 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 668 | 0.24 |
+| 5 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 669 | 0.23 |
+| 6 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 668 | 0.23 |
+| 7 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 651 | 0.23 |
+| 8 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 647 | 0.23 |
+| 9 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 639 | 0.23 |
+| 10 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 602 | 0.24 |
+| 11 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 616 | 0.24 |
+| 12 | 💭 | Timeouts on large models suggest that model size correlates with… | 666 | 0.22 |
+| 13 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 603 | 0.24 |
+| 14 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 628 | 0.23 |
+| 15 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 635 | 0.22 |
 
 ## Die 15 stärksten Synapsen
 
