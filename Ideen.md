@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 09:00 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 10:22 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,11 +25,11 @@
 
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 14×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 13×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 10×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 11×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
-- Modell-Fehler reduzieren *(wieder aufgegriffen: 6×)*
+- Modell-Fehler reduzieren *(wieder aufgegriffen: 7×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 5×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Act organ timeouts (1500s) suggest missing heartbeat/progress reporting for long-running operations.
+- Evolutionary iteration with multiple variants rapidly improves artifact scores from 1 to 9.
+- Calibration error of 4x (predicted 5 vs actual 1) reveals systematic overestimation of task feasibility.
+- Hand actions consistently fail with exit code 1 and zero output, indicating sandbox/environment misconfiguration.
+- Model providers exhibit unreliable availability (503/429 errors) requiring circuit-breaker fallback logic.
 - Drive goals signal stale knowledge, model failures, and proposal gaps, yet no automatic process refreshes swarm knowledge or triggers model-failure re
 - Sixty-seven skill proposals exist but only fourteen dreams complete, revealing a broken proposal-to-skill pipeline that the failed "fähigkeitsvorschlä
 - The simulation gate catches an average of 5 risks per proposal and drives 5 revisions before deployment, proving its value as a mandatory quality filt
@@ -51,11 +56,6 @@
 - Hand actions fail on relative paths because the runtime environment expects absolute paths under ZOETRON_DATA.
 - Skill proposals accumulate (67) but rarely become executable drive goals (14 dreams) due to a broken proposal-to-execution pipeline.
 - Stale swarm knowledge and tool definitions repeatedly cause execution failures because no automatic freshness mechanism exists.
-- Age-based pruning discards high-utility facts; utility scores (reuse count, downstream success) would preserve cross-session learning value.
-- Binary convergence flags cause premature simulation exits; vector-based gates (risk<2, revisions<2, verdict=accept) would prevent false convergence.
-- Swarm knowledge staleness triggers new drive goals every cycle, but no automated refresh mechanism exists, causing repeated manual interventions.
-- Model error rate of ~18% (12/53) correlates with missing pre-flight validation of endpoints and environment variables before hand actions.
-- Push organ repeatedly fails with 'kurz' errors across multiple sleep cycles, indicating a persistent hardware or connectivity issue rather than transi
 
 ---
 
