@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 15:51 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 17:11 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -17,30 +17,35 @@
 - Build a skill incubator that promotes logged proposals to executable modules: auto-generate scaffold, run sand *(hatte die Idee 3×)*
 - Deploy a model registry with health scores, per-model rate limits, and automatic fallback with jittered expone *(hatte die Idee 3×)*
 - Create a dream-to-drive compiler that converts recurring insights into instrumented drive goals with success m *(hatte die Idee 3×)*
-- Add exponential backoff with jitter for HTTP 429 responses before retrying or switching models. *(hatte die Idee 2×)*
-- Develop a selective pruning algorithm that scores facts by access frequency and recency before pruning. *(hatte die Idee 2×)*
-- Integrate dream and swarm analysis into a joint reasoning cycle to leverage combined insights. *(hatte die Idee 2×)*
+- Implement a universal HTTP retry wrapper with exponential backoff, jitter, and circuit-breaker for all model e *(hatte die Idee 2×)*
+- Build a pre-execution filesystem validator that checks path existence, readability, and non-empty content befo *(hatte die Idee 2×)*
+- Create an adaptive load-shedder that monitors metabolism stress and drops queued tasks when stress exceeds a c *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 12×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 12×)*
-- Modellfehler reduzieren *(wieder aufgegriffen: 10×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 6×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modelle stabiler machen *(wieder aufgegriffen: 4×)*
-- Schwarmdaten aktualisieren *(wieder aufgegriffen: 3×)*
-- Entfernte Erinnerungen verbinden *(wieder aufgegriffen: 3×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 3×)*
 - Veraltete Swarm-Ziele aktualisieren *(wieder aufgegriffen: 3×)*
 - Organfehler mit Träumen verbinden *(wieder aufgegriffen: 3×)*
+- Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
+- Modell-Fehler verringern *(wieder aufgegriffen: 3×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning removes hundreds of events per cycle yet stale-knowledge drive goals still fire, meaning freshness signals are decoupled from actual knowledge
+- Self-diagnosis repeatedly flags 'push kurz' and 'drive timeout' as co-occurring failures, suggesting push instability cascades into drive deadline mis
+- Identical skill proposals reappear across multiple dream cycles without deployment, proving the proposal-to-execution pipeline is broken at the valida
+- Drive goals consistently timeout while reflex actions succeed, revealing a fundamental architecture mismatch: long-horizon planning lacks the guardrai
+- Model latency is degrading across sessions (45s → 101s → 106s) indicating accumulating context overhead or resource contention.
 - Skill proposals accumulate without a mandatory simulation-validation gate, allowing untested capabilities to become drive goals and increasing runtime
 - Swarm knowledge staleness drives repetitive 'refresh' drive goals, but no automated TTL-based freshness checker exists to proactively invalidate and r
 - Multiple independent proposals for cross-session error-pattern stores and freshness monitors show convergent need for persistent, structured memory li
@@ -51,11 +56,6 @@
 - Push organ "kurz" failures recur across cycles without automatic recovery, causing silent degradation of hand actions.
 - Simulation verdict "revise" with 4 risks and 4 revisions fails to drive swarm convergence, showing simulation feedback isn't actionable enough.
 - Evolution scores (9/10) diverge from actual swarm outcomes (6/10), indicating the evolution fitness function doesn't predict real-world performance.
-- The proposal-to-skill gap persists because reflex tools are invoked before simulation validation completes.
-- Calibration systematically underestimates task complexity (predicted 4 vs actual 6), requiring a +2 correction factor.
-- Evolutionary search with 3 variants consistently lifts skill scores from 6 to 9, making it a reliable quality gate.
-- Simulation revision loops (5 risks → 5 revisions) are necessary before artifact execution succeeds.
-- Hand actions fail when using relative paths instead of the canonical data interface (sys.argv[1] and ZOETRON_DATA).
 
 ---
 
