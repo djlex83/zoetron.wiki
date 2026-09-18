@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 7054 Neuronen · 629235 bewertete Synapsen
+Stand: 7029 Neuronen · 624038 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -10,21 +10,21 @@ Stand: 7054 Neuronen · 629235 bewertete Synapsen
 
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
-| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 791 | 0.23 |
-| 2 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 742 | 0.24 |
-| 3 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 693 | 0.23 |
-| 4 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 685 | 0.23 |
-| 5 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 706 | 0.23 |
-| 6 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 681 | 0.23 |
+| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 787 | 0.23 |
+| 2 | 💭 | Primary model (nemotron-3-ultra) exhibits high latency variance … | 735 | 0.24 |
+| 3 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 691 | 0.23 |
+| 4 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 682 | 0.23 |
+| 5 | 💭 | Free-tier model endpoints are unreliable primary dependencies wi… | 700 | 0.23 |
+| 6 | 💭 | Model provider failures (502/429) cascade into pipeline failures… | 679 | 0.23 |
 | 7 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 677 | 0.23 |
-| 8 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 639 | 0.24 |
-| 9 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 677 | 0.22 |
-| 10 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 657 | 0.23 |
-| 11 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 619 | 0.24 |
-| 12 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 646 | 0.23 |
-| 13 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 622 | 0.24 |
+| 8 | 💭 | Fast fallback model (inclusionai/ling-3.0-flash-fin) succeeds co… | 633 | 0.24 |
+| 9 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 653 | 0.23 |
+| 10 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 646 | 0.23 |
+| 11 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 617 | 0.24 |
+| 12 | 💭 | Model failures cascade without automatic fallback, rate-limit de… | 669 | 0.22 |
+| 13 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 619 | 0.24 |
 | 14 | 💭 | Timeouts on large models suggest that model size correlates with… | 665 | 0.22 |
-| 15 | 💭 | Skill proposals accumulate without an automated validation-to-de… | 511 | 0.28 |
+| 15 | 💭 | Skill proposals accumulate without an automated validation-to-de… | 509 | 0.28 |
 
 ## Die 15 stärksten Synapsen
 
@@ -44,6 +44,6 @@ Stand: 7054 Neuronen · 629235 bewertete Synapsen
 | 10 | **0.55** | 💭 Free-tier model endpoints exhibit cascading fa… | 💭 External model providers exhibit cascading fai… |
 | 11 | **0.55** | 💭 Model latency varies 2x (40-86s) for identical… | 💭 Model latency varies 10x (12s to 120s) for ide… |
 | 12 | **0.55** | 💭 Self-diagnosis consistently reports zero organ… | 💭 Self-diagnosis reports zero organ errors while… |
-| 13 | **0.55** | 💭 Free tier model endpoints exhibit cascading 42… | 💭 Model endpoints exhibit cascading failures (50… |
-| 14 | **0.55** | 💭 Repeated 5xx and 429 errors from model provide… | 💭 Model endpoints frequently return 5xx or 429 e… |
-| 15 | **0.55** | 💭 Swarm knowledge becomes stale quickly, leading… | 💭 Stale swarm data leads to outdated decisions; … |
+| 13 | **0.55** | 💭 Recurring 429/502 errors across multiple provi… | 💭 Rate-limit errors (429) and timeouts are the d… |
+| 14 | **0.55** | 💭 Free tier model endpoints exhibit cascading 42… | 💭 Model endpoints exhibit cascading failures (50… |
+| 15 | **0.55** | 💭 Repeated 5xx and 429 errors from model provide… | 💭 Model endpoints frequently return 5xx or 429 e… |
