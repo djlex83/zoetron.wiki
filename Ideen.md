@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 19:56 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 21:27 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,24 +23,29 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 11×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 10×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 12×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 8×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 7×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
-- Modelle stabiler machen *(wieder aufgegriffen: 4×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 4×)*
-- Organfehler mit Träumen verbinden *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
+- Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
+- Entfernte Erinnerungen verbinden *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Swarm goals and reflex invocations lose continuity across sleep cycles because no persistent tracker gates reflex execution or preserves active goals.
+- Age-based pruning discards high-utility skills while retaining stale ones; reuse count, downstream success rate, and recency must be combined into a s
+- Skill proposals accumulate but rarely reach deployment because the incubator lacks a mandatory lint+typecheck+simulation gate before sandbox execution
+- Model provider instability (503/429 errors) cascades into act timeouts and failed skill evaluations, yet no circuit-breaker or fallback routing exists
+- Relative path resolution against ZOETRON_DATA fails repeatedly across hand actions, skill scaffolds, and reflex tools, causing "artif" verdicts and wr
 - Age-based pruning discards high-utility knowledge; reuse count and downstream success rate are better retention signals.
 - Proposed skills accumulate but lack a validation pipeline (lint → typecheck → sandbox → promotion) to become usable.
 - Model prediction errors persist across cycles without a calibration loop feeding actual outcomes back into confidence weighting.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate but lack automated validation-to-deployment pipeline, creating backlog of untested capabilities.
 - Drive organ suffers silent 180s timeouts without progress checkpoints, causing wasted cycles and missed failure detection.
 - Model latency varies 5x (106s vs 20s) indicating cold-start penalty that should be mitigated with warm-up or persistent connections.
-- Pruning removes hundreds of events per cycle yet stale-knowledge drive goals still fire, meaning freshness signals are decoupled from actual knowledge
-- Self-diagnosis repeatedly flags 'push kurz' and 'drive timeout' as co-occurring failures, suggesting push instability cascades into drive deadline mis
-- Identical skill proposals reappear across multiple dream cycles without deployment, proving the proposal-to-execution pipeline is broken at the valida
-- Drive goals consistently timeout while reflex actions succeed, revealing a fundamental architecture mismatch: long-horizon planning lacks the guardrai
-- Model latency is degrading across sessions (45s → 101s → 106s) indicating accumulating context overhead or resource contention.
 
 ---
 
