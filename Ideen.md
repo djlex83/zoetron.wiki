@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 21:27 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 22:49 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -17,16 +17,16 @@
 - Build a skill incubator that promotes logged proposals to executable modules: auto-generate scaffold, run sand *(hatte die Idee 3×)*
 - Deploy a model registry with health scores, per-model rate limits, and automatic fallback with jittered expone *(hatte die Idee 3×)*
 - Create a dream-to-drive compiler that converts recurring insights into instrumented drive goals with success m *(hatte die Idee 3×)*
-- Implement a provider health monitor that tracks per-provider error rates and latency percentiles, triggering c *(hatte die Idee 2×)*
-- Design a token-budget-aware request splitter that breaks large prompts into chunks to avoid timeouts on high-t *(hatte die Idee 2×)*
-- Develop a memory importance scorer that tags facts for retention during pruning based on recency, frequency, a *(hatte die Idee 2×)*
+- Implement model fallback chain with health scoring: prefer dots-studio for reliability, quarantine 429/502 mod *(hatte die Idee 2×)*
+- Add convergence criteria to swarm: stop when top-2 variant scores differ by <1 for 2 consecutive cycles, or ma *(hatte die Idee 2×)*
+- Wrap hand actions in circuit breaker: 3 timeouts → switch to cached result or degrade gracefully instead of ha *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 12×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 8×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 7×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
@@ -37,10 +37,15 @@
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Entfernte Erinnerungen verbinden *(wieder aufgegriffen: 2×)*
+- Schwarm-Wissen endlich nutzen *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning removes facts/events without freshness-weighted refresh triggers, risking stale knowledge in active components.
+- Self-diagnosis detects organ failures but emits no correlated remediation drives, leaving root causes unaddressed.
+- Skill proposals recur across sessions (push monitor, model registry, error store) but never pass a validation gate to become executable.
+- Model latency varies 2.3x (65s vs 28s) for identical model, indicating missing fallback registry and health-based routing.
+- Push organ fails repeatedly with 'kurz' errors but lacks automatic restart or alerting, causing silent degradation.
 - Swarm goals and reflex invocations lose continuity across sleep cycles because no persistent tracker gates reflex execution or preserves active goals.
 - Age-based pruning discards high-utility skills while retaining stale ones; reuse count, downstream success rate, and recency must be combined into a s
 - Skill proposals accumulate but rarely reach deployment because the incubator lacks a mandatory lint+typecheck+simulation gate before sandbox execution
@@ -51,11 +56,6 @@
 - Model prediction errors persist across cycles without a calibration loop feeding actual outcomes back into confidence weighting.
 - Path failures ("artif" verdicts) stem from unresolved relative paths and missing write-permission checks before execution.
 - Silent 1500s timeouts recur because act-organ lacks heartbeat checkpoints and configurable deadlines.
-- Path resolution failures recur because hand actions rely on relative paths instead of enforced ZOETRON_DATA absolute paths.
-- Swarm knowledge becomes stale quickly requiring explicit refresh signals, suggesting TTL-based invalidation would be more proactive.
-- Skill proposals accumulate but lack automated validation-to-deployment pipeline, creating backlog of untested capabilities.
-- Drive organ suffers silent 180s timeouts without progress checkpoints, causing wasted cycles and missed failure detection.
-- Model latency varies 5x (106s vs 20s) indicating cold-start penalty that should be mitigated with warm-up or persistent connections.
 
 ---
 
