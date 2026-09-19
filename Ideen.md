@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 18:15 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 19:47 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -30,17 +30,22 @@
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
-- Modellfehler reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Modelle verbessern, um Fehler zu reduzieren *(wieder aufgegriffen: 2×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 2×)*
 - Veraltete Schwarmziele aktualisieren *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten umsetzen *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning removes facts/events but lacks utility scoring, so high-reuse artifacts risk deletion while low-value clutter persists.
+- Model latency spikes (46s+) during skill-generation dreams indicate missing per-request timeouts and provider fallback.
+- Stale swarm-knowledge signals accumulate because no automated refresher binds dream insights to knowledge-base updates.
+- Skill incubator proposals repeat but never graduate because validation sandbox and promotion gates are absent.
+- Push-organ "kurz" failures recur across cycles and correlate with missing automatic reconnection logic, causing silent data loss.
 - Stale-knowledge drive goals trigger repeatedly but no automatic refresher binds dream insights to knowledge-base updates.
 - Pruning removes facts/events by fixed counts rather than access-frequency or outcome-impact, discarding high-value context.
 - Model latency varies 7x (6.8s–46.8s) with single-provider dependency, creating silent timeout risk during long reflex executions.
@@ -51,11 +56,6 @@
 - Calibration error of 50% (predicted 6 vs actual 9) shows prediction models drift unchecked.
 - Push organ 'kurz' failures recur but only trigger alerts, not automatic remediation.
 - Model latency varies 3.7x (24-88s) without fallback, causing unpredictable task duration.
-- High token consumption (15k+ input tokens) correlates with successful artifact generation but increases latency.
-- Persistent goal tracking across sleep cycles is missing, causing recall failures for "last_swarm_goal".
-- Model calibration drifts by ~3 points, requiring periodic recalibration against ground truth.
-- File system operations fail when relative paths don't resolve to the canonical data root (ZOETRON_DATA).
-- Swarm intelligence achieves high convergence (score 9) but remains underutilized due to lack of automatic triggering.
 
 ---
 
