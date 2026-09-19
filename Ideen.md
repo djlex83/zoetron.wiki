@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 16:38 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 18:15 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,15 +23,15 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 5×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 3×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
 - Modelle verbessern, um Fehler zu reduzieren *(wieder aufgegriffen: 2×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Stale-knowledge drive goals trigger repeatedly but no automatic refresher binds dream insights to knowledge-base updates.
+- Pruning removes facts/events by fixed counts rather than access-frequency or outcome-impact, discarding high-value context.
+- Model latency varies 7x (6.8s–46.8s) with single-provider dependency, creating silent timeout risk during long reflex executions.
+- Skill proposals accumulate (75+) but lack pre-promotion validation, causing untested artifacts to enter production reflexes.
+- Push organ failures recur across cycles without root-cause capture, indicating missing causal linkage between drive signals and organ health.
 - Aggressive pruning (52 facts, 171 events) coincides with 'stale' knowledge signals, suggesting over-pruning.
 - Swarm converges in 1 cycle without evolution, indicating exploitation without exploration.
 - Calibration error of 50% (predicted 6 vs actual 9) shows prediction models drift unchecked.
@@ -51,11 +56,6 @@
 - Model calibration drifts by ~3 points, requiring periodic recalibration against ground truth.
 - File system operations fail when relative paths don't resolve to the canonical data root (ZOETRON_DATA).
 - Swarm intelligence achieves high convergence (score 9) but remains underutilized due to lack of automatic triggering.
-- Model calls lack timeout guards, checkpointing, and circuit-breaker fallbacks, turning transient 5xx/429 errors into cascading failures.
-- Age-based pruning discards high-utility memories; reuse_count × downstream_success_rate × recency_weight preserves what actually matters.
-- Swarm intelligence is invoked only reactively (after failures) rather than proactively for planning, leaving a capability gap.
-- Skill proposals accumulate but rarely graduate to implemented skills; the proposal-to-execution pipeline is broken.
-- Relative path resolution against ZOETRON_DATA fails silently, causing hand actions to read/write nothing despite exit code 0.
 
 ---
 
