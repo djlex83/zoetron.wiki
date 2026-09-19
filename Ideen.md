@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 03:03 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 04:37 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -17,9 +17,9 @@
 - Deploy a model registry with health scores, per-model rate limits, and automatic fallback with jittered expone *(hatte die Idee 3×)*
 - Create a dream-to-drive compiler that converts recurring insights into instrumented drive goals with success m *(hatte die Idee 3×)*
 - Build skill incubator that validates artifact execution in sandbox before promotion, capturing stdout/stderr/e *(hatte die Idee 3×)*
-- Add adaptive pruning with failure-pattern tags: preserve facts/events linked to recurring errors (push kurz, m *(hatte die Idee 2×)*
+- Wrap every act invocation with a 300s deadline, automatic checkpointing, and model-router circuit-breaker fall *(hatte die Idee 3×)*
+- Replace age-based pruning with utility_score = reuse_count × downstream_success_rate × recency_weight; prune o *(hatte die Idee 3×)*
 - Create skill promotion pipeline: proposal → validation test → shadow run → canary → production with automated  *(hatte die Idee 2×)*
-- Wrap hand_action in circuit breaker: 3 consecutive timeouts/zero-reads → serve cached artifact or degraded mod *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
@@ -27,7 +27,7 @@
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 8×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
@@ -36,11 +36,16 @@
 - Modellfehler reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Modellfehler stark reduzieren *(wieder aufgegriffen: 2×)*
 - Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 2×)*
+- Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning removed 41 facts and 141 events in one cycle without utility scoring, risking loss of context needed for dream-error diagnosis.
+- Five skill proposals from previous dream remain unimplemented; drive goals now explicitly target this proposal-to-skill gap.
+- Model latency varies 16x (6s–107s) on same model, making fixed deadlines unreliable and causing cascade timeouts in multi-step swarms.
+- Reflex tool 'traum-erinnerungen-verarbeiten.py' fails on dream-error investigation while 'veraltete-swarm-ziele-auffrischen.py' succeeds, indicating r
+- Relative path resolution against ZOETRON_DATA fails silently in hand_action, causing zero-byte reads despite valid inputs.
 - Age-based pruning discards high-utility facts while retaining stale ones, degrading long-term memory quality.
 - Model latency varies 7x (10-66s) without circuit-breaker fallback, stalling act convergence.
 - Swarm goals evaporate each sleep cycle, causing redundant reflex invocations for the same objectives.
@@ -51,11 +56,6 @@
 - Reflex-mode tool execution consistently converges maintenance goals (swarm refresh, model error fix) without planning overhead.
 - Model latency varies 7x (18s–132s) for identical model calls, making fixed timeouts unreliable.
 - Push organ repeatedly emits "kurz" errors during self-diagnosis, indicating a persistent communication or truncation issue.
-- Previous dream proposals directly anticipate current failures (model watchdog, push correlator, swarm refresher), validating the dream-to-skill pipeli
-- Pruning aggressively removes facts (37) and growing event counts (137→154), but stale swarm knowledge persists until explicit drive triggers refresh.
-- Reflex mode achieves convergence on both error-analysis and swarm-update goals, proving its reliability for well-scoped corrective actions.
-- Push organ exhibits recurring 'kurz' failures every ~82 minutes, indicating a periodic network or resource contention issue.
-- Model latency consistently hovers at 45-57s, nearing the 60s timeout threshold and risking cascade failures under load.
 
 ---
 
