@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 19:47 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 21:21 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Reflex tools execute without a universal wrapper, losing stdout/stderr/exit codes needed for regression tracking and sandbox validation.
+- Pruning uses age-based thresholds instead of utility scores, discarding high-reuse artifacts while retaining stale single-use facts.
+- Organ diagnostics (e.g., push "kurz") are emitted but not automatically parsed, correlated, or acted upon, leaving failures unhandled.
+- Model latency varies 4x (12–47s) across identical models, making fixed deadlines unreliable and causing silent truncation.
+- Skill proposals accumulate but lack a validation-to-promotion pipeline, causing a persistent gap between ideation and deployment.
 - Pruning removes facts/events but lacks utility scoring, so high-reuse artifacts risk deletion while low-value clutter persists.
 - Model latency spikes (46s+) during skill-generation dreams indicate missing per-request timeouts and provider fallback.
 - Stale swarm-knowledge signals accumulate because no automated refresher binds dream insights to knowledge-base updates.
@@ -51,11 +56,6 @@
 - Model latency varies 7x (6.8s–46.8s) with single-provider dependency, creating silent timeout risk during long reflex executions.
 - Skill proposals accumulate (75+) but lack pre-promotion validation, causing untested artifacts to enter production reflexes.
 - Push organ failures recur across cycles without root-cause capture, indicating missing causal linkage between drive signals and organ health.
-- Aggressive pruning (52 facts, 171 events) coincides with 'stale' knowledge signals, suggesting over-pruning.
-- Swarm converges in 1 cycle without evolution, indicating exploitation without exploration.
-- Calibration error of 50% (predicted 6 vs actual 9) shows prediction models drift unchecked.
-- Push organ 'kurz' failures recur but only trigger alerts, not automatic remediation.
-- Model latency varies 3.7x (24-88s) without fallback, causing unpredictable task duration.
 
 ---
 
