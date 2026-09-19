@@ -1,13 +1,12 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 01:38 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 03:03 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
 
 - Redefine convergence as a vector of quantifiable gates: sandbox verdict 'accept', risk count < 2, revision cou *(hatte die Idee 4×)*
 - Replace age-based pruning with utility-threshold pruning: tag facts with reuse count and downstream skill succ *(hatte die Idee 4×)*
-- Replace fixed pruning thresholds with reference-count protection: retain facts referenced in last 3 swarm cycl *(hatte die Idee 3×)*
 - Implement exponential backoff with jitter for API calls to handle 429 rate limiting. *(hatte die Idee 3×)*
 - Wrap external command execution in try/except blocks with detailed error logging. *(hatte die Idee 3×)*
 - Cache frequent prompts to reduce API load and improve response times. *(hatte die Idee 3×)*
@@ -20,16 +19,17 @@
 - Build skill incubator that validates artifact execution in sandbox before promotion, capturing stdout/stderr/e *(hatte die Idee 3×)*
 - Add adaptive pruning with failure-pattern tags: preserve facts/events linked to recurring errors (push kurz, m *(hatte die Idee 2×)*
 - Create skill promotion pipeline: proposal → validation test → shadow run → canary → production with automated  *(hatte die Idee 2×)*
+- Wrap hand_action in circuit breaker: 3 consecutive timeouts/zero-reads → serve cached artifact or degraded mod *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 11×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 8×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 7×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
+- Modelle zuverlässiger machen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Age-based pruning discards high-utility facts while retaining stale ones, degrading long-term memory quality.
+- Model latency varies 7x (10-66s) without circuit-breaker fallback, stalling act convergence.
+- Swarm goals evaporate each sleep cycle, causing redundant reflex invocations for the same objectives.
+- Skill proposals recycle across sleep cycles without promotion, revealing a missing incubation-to-production pipeline.
+- Push organ repeatedly fails with "kurz" errors indicating a systemic communication timeout or buffer issue.
 - Age-based pruning discards potentially high-utility facts; reuse-count and downstream-success weighting would preserve more valuable knowledge.
 - Staleness signals (swarm knowledge, model errors, organ faults) autonomously generate corrective drive goals.
 - Reflex-mode tool execution consistently converges maintenance goals (swarm refresh, model error fix) without planning overhead.
@@ -51,11 +56,6 @@
 - Reflex mode achieves convergence on both error-analysis and swarm-update goals, proving its reliability for well-scoped corrective actions.
 - Push organ exhibits recurring 'kurz' failures every ~82 minutes, indicating a periodic network or resource contention issue.
 - Model latency consistently hovers at 45-57s, nearing the 60s timeout threshold and risking cascade failures under load.
-- Pruning removes facts/events without freshness-weighted refresh triggers, risking stale knowledge in active components.
-- Self-diagnosis detects organ failures but emits no correlated remediation drives, leaving root causes unaddressed.
-- Skill proposals recur across sessions (push monitor, model registry, error store) but never pass a validation gate to become executable.
-- Model latency varies 2.3x (65s vs 28s) for identical model, indicating missing fallback registry and health-based routing.
-- Push organ fails repeatedly with 'kurz' errors but lacks automatic restart or alerting, causing silent degradation.
 
 ---
 
