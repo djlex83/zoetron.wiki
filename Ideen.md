@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 11:58 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 13:28 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,24 +23,29 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
-- Modell-Fehler reduzieren *(wieder aufgegriffen: 6×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 5×)*
+- Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
+- Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 3×)*
 - Modelle verbessern, um Fehler zu reduzieren *(wieder aufgegriffen: 2×)*
 - Veraltete Schwarmziele aktualisieren *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten umsetzen *(wieder aufgegriffen: 2×)*
-- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- High token consumption (15k+ input tokens) correlates with successful artifact generation but increases latency.
+- Persistent goal tracking across sleep cycles is missing, causing recall failures for "last_swarm_goal".
+- Model calibration drifts by ~3 points, requiring periodic recalibration against ground truth.
+- File system operations fail when relative paths don't resolve to the canonical data root (ZOETRON_DATA).
+- Swarm intelligence achieves high convergence (score 9) but remains underutilized due to lack of automatic triggering.
 - Model calls lack timeout guards, checkpointing, and circuit-breaker fallbacks, turning transient 5xx/429 errors into cascading failures.
 - Age-based pruning discards high-utility memories; reuse_count × downstream_success_rate × recency_weight preserves what actually matters.
 - Swarm intelligence is invoked only reactively (after failures) rather than proactively for planning, leaving a capability gap.
@@ -51,11 +56,6 @@
 - Reflex tools lack a uniform contract (stdout/stderr/exit/schema), causing brittle integrations and silent failures.
 - Age-based pruning discards high-utility memories while retaining low-reuse artifacts, degrading long-term competence.
 - Pruning removes facts/events without utility scoring, risking loss of high-reuse knowledge.
-- Model latency variance (9-14.5s) and token spikes suggest missing adaptive timeout and request-sizing controls.
-- Dream cycles generate insights and skill proposals but reflex tools only check organ errors, not convert insights into executable skills.
-- Skill proposals accumulate across cycles but lack a validation-to-promotion pipeline, causing execution gap.
-- Push organ repeatedly fails with "kurz" diagnostics indicating systemic timeout or buffer flush issues rather than transient errors.
-- Long-running reflex executions risk silent 1500s timeouts due to missing heartbeat progress checkpoints.
 
 ---
 
