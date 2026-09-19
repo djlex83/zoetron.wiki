@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 06:03 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 07:30 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,24 +23,29 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 11×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 10×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 8×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 4×)*
-- Modell-Fehler verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 2×)*
 - Modell-Fehler verstehen und vermeiden *(wieder aufgegriffen: 2×)*
 - Aktualisiere veraltete Swarm-Ziele *(wieder aufgegriffen: 2×)*
+- Modelle verbessern, um Fehler zu reduzieren *(wieder aufgegriffen: 2×)*
+- Veraltete Schwarmziele aktualisieren *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Long-running reflex executions risk silent 1500s timeouts due to missing heartbeat progress checkpoints.
+- Model errors persist across sessions suggesting insufficient error categorization and targeted hardening.
+- Swarm knowledge remains stale despite repeated drive signals because no automated refresh mechanism exists.
+- Skill proposals accumulate but lack validation pipeline causing execution gap between ideation and deployment.
+- Push organ repeatedly fails with 'kurz' diagnostics indicating systemic instability in the push pathway.
 - Pruning removes 50+ facts and 150+ events per cycle without freshness/impact weighting, likely discarding context needed for failure correlation.
 - Skill proposals accumulate (5 in this session) but no lifecycle gate enforces simulation validation before deployment, leaving hardening ideas unteste
 - Swarm runs consistently score 7/10 and fail to converge in 2 cycles, revealing that critic feedback loops lack measurable acceptance thresholds and it
@@ -51,11 +56,6 @@
 - Model latency varies 16x (6s–107s) on same model, making fixed deadlines unreliable and causing cascade timeouts in multi-step swarms.
 - Reflex tool 'traum-erinnerungen-verarbeiten.py' fails on dream-error investigation while 'veraltete-swarm-ziele-auffrischen.py' succeeds, indicating r
 - Relative path resolution against ZOETRON_DATA fails silently in hand_action, causing zero-byte reads despite valid inputs.
-- Age-based pruning discards high-utility facts while retaining stale ones, degrading long-term memory quality.
-- Model latency varies 7x (10-66s) without circuit-breaker fallback, stalling act convergence.
-- Swarm goals evaporate each sleep cycle, causing redundant reflex invocations for the same objectives.
-- Skill proposals recycle across sleep cycles without promotion, revealing a missing incubation-to-production pipeline.
-- Push organ repeatedly fails with "kurz" errors indicating a systemic communication timeout or buffer issue.
 
 ---
 
