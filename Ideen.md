@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 04:37 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 06:03 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -19,28 +19,33 @@
 - Build skill incubator that validates artifact execution in sandbox before promotion, capturing stdout/stderr/e *(hatte die Idee 3×)*
 - Wrap every act invocation with a 300s deadline, automatic checkpointing, and model-router circuit-breaker fall *(hatte die Idee 3×)*
 - Replace age-based pruning with utility_score = reuse_count × downstream_success_rate × recency_weight; prune o *(hatte die Idee 3×)*
-- Create skill promotion pipeline: proposal → validation test → shadow run → canary → production with automated  *(hatte die Idee 2×)*
+- Create pruning impact ledger: tag pruned items with last-access, TTL, and re-request callback; alert if re-req *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 11×)*
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 8×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 4×)*
-- Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Modellfehler verstehen und reduzieren *(wieder aufgegriffen: 2×)*
-- Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 2×)*
+- Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 2×)*
+- Modell-Fehler verstehen und vermeiden *(wieder aufgegriffen: 2×)*
+- Aktualisiere veraltete Swarm-Ziele *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning removes 50+ facts and 150+ events per cycle without freshness/impact weighting, likely discarding context needed for failure correlation.
+- Skill proposals accumulate (5 in this session) but no lifecycle gate enforces simulation validation before deployment, leaving hardening ideas unteste
+- Swarm runs consistently score 7/10 and fail to converge in 2 cycles, revealing that critic feedback loops lack measurable acceptance thresholds and it
+- Model latency varies 10x (7s–82s) on the same nemotron-3-ultra endpoint, causing downstream timeouts and forcing fallback overuse across all 5 evoluti
+- Push organ fails repeatedly with 'kurz' errors despite self-diagnosis detection, indicating missing automatic recovery and health-based circuit breaki
 - Pruning removed 41 facts and 141 events in one cycle without utility scoring, risking loss of context needed for dream-error diagnosis.
 - Five skill proposals from previous dream remain unimplemented; drive goals now explicitly target this proposal-to-skill gap.
 - Model latency varies 16x (6s–107s) on same model, making fixed deadlines unreliable and causing cascade timeouts in multi-step swarms.
@@ -51,11 +56,6 @@
 - Swarm goals evaporate each sleep cycle, causing redundant reflex invocations for the same objectives.
 - Skill proposals recycle across sleep cycles without promotion, revealing a missing incubation-to-production pipeline.
 - Push organ repeatedly fails with "kurz" errors indicating a systemic communication timeout or buffer issue.
-- Age-based pruning discards potentially high-utility facts; reuse-count and downstream-success weighting would preserve more valuable knowledge.
-- Staleness signals (swarm knowledge, model errors, organ faults) autonomously generate corrective drive goals.
-- Reflex-mode tool execution consistently converges maintenance goals (swarm refresh, model error fix) without planning overhead.
-- Model latency varies 7x (18s–132s) for identical model calls, making fixed timeouts unreliable.
-- Push organ repeatedly emits "kurz" errors during self-diagnosis, indicating a persistent communication or truncation issue.
 
 ---
 
