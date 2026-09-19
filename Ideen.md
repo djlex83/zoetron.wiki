@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-18 22:49 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-19 00:14 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -17,30 +17,35 @@
 - Build a skill incubator that promotes logged proposals to executable modules: auto-generate scaffold, run sand *(hatte die Idee 3×)*
 - Deploy a model registry with health scores, per-model rate limits, and automatic fallback with jittered expone *(hatte die Idee 3×)*
 - Create a dream-to-drive compiler that converts recurring insights into instrumented drive goals with success m *(hatte die Idee 3×)*
+- Build skill incubator that validates artifact execution in sandbox before promotion, capturing stdout/stderr/e *(hatte die Idee 3×)*
 - Implement model fallback chain with health scoring: prefer dots-studio for reliability, quarantine 429/502 mod *(hatte die Idee 2×)*
 - Add convergence criteria to swarm: stop when top-2 variant scores differ by <1 for 2 consecutive cycles, or ma *(hatte die Idee 2×)*
-- Wrap hand actions in circuit breaker: 3 timeouts → switch to cached result or degrade gracefully instead of ha *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 12×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 11×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 8×)*
 - Modelle zuverlässiger machen *(wieder aufgegriffen: 7×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 7×)*
-- Modellfehler stark reduzieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
-- Modellfehler reduzieren *(wieder aufgegriffen: 4×)*
+- Modellfehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Schwarm-Wissen endlich nutzen *(wieder aufgegriffen: 2×)*
+- Organ-Fehler beheben *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Previous dream proposals directly anticipate current failures (model watchdog, push correlator, swarm refresher), validating the dream-to-skill pipeli
+- Pruning aggressively removes facts (37) and growing event counts (137→154), but stale swarm knowledge persists until explicit drive triggers refresh.
+- Reflex mode achieves convergence on both error-analysis and swarm-update goals, proving its reliability for well-scoped corrective actions.
+- Push organ exhibits recurring 'kurz' failures every ~82 minutes, indicating a periodic network or resource contention issue.
+- Model latency consistently hovers at 45-57s, nearing the 60s timeout threshold and risking cascade failures under load.
 - Pruning removes facts/events without freshness-weighted refresh triggers, risking stale knowledge in active components.
 - Self-diagnosis detects organ failures but emits no correlated remediation drives, leaving root causes unaddressed.
 - Skill proposals recur across sessions (push monitor, model registry, error store) but never pass a validation gate to become executable.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate but rarely reach deployment because the incubator lacks a mandatory lint+typecheck+simulation gate before sandbox execution
 - Model provider instability (503/429 errors) cascades into act timeouts and failed skill evaluations, yet no circuit-breaker or fallback routing exists
 - Relative path resolution against ZOETRON_DATA fails repeatedly across hand actions, skill scaffolds, and reflex tools, causing "artif" verdicts and wr
-- Age-based pruning discards high-utility knowledge; reuse count and downstream success rate are better retention signals.
-- Proposed skills accumulate but lack a validation pipeline (lint → typecheck → sandbox → promotion) to become usable.
-- Model prediction errors persist across cycles without a calibration loop feeding actual outcomes back into confidence weighting.
-- Path failures ("artif" verdicts) stem from unresolved relative paths and missing write-permission checks before execution.
-- Silent 1500s timeouts recur because act-organ lacks heartbeat checkpoints and configurable deadlines.
 
 ---
 
