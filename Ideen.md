@@ -1,12 +1,12 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 02:18 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 03:45 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
 
+- Replace age-based pruning with utility_score = reuse_count × downstream_success_rate × recency_weight; prune o *(hatte die Idee 7×)*
 - Wrap every act invocation with a 300s deadline, automatic checkpointing, and model-router circuit-breaker fall *(hatte die Idee 6×)*
-- Replace age-based pruning with utility_score = reuse_count × downstream_success_rate × recency_weight; prune o *(hatte die Idee 6×)*
 - Redefine convergence as a vector of quantifiable gates: sandbox verdict 'accept', risk count < 2, revision cou *(hatte die Idee 4×)*
 - Replace age-based pruning with utility-threshold pruning: tag facts with reuse count and downstream skill succ *(hatte die Idee 4×)*
 - Build skill incubator that validates artifact execution in sandbox before promotion, capturing stdout/stderr/e *(hatte die Idee 4×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Age-based pruning discards 47 facts and 190 events without considering reuse count or downstream success.
+- Swarm-start goals accumulate (signal=gap) but swarms rarely launch, indicating a missing trigger or gatekeeper.
+- Reflex tools (e.g., simulationen-in-die-praxis-umsetzen.py) fail silently with ok=false, leaving no actionable error trail.
+- Model latency spikes up to 224s cause effective timeouts without circuit-breaker fallback or checkpointing.
+- Relative paths in hand actions fail because they are not resolved against ZOETRON_DATA before file operations.
 - Aggressive pruning (40+ facts, 190+ events per run) risks discarding latent cross-episode patterns without utility-based retention.
 - Reflex tools successfully converge on targeted error-understanding goals, validating the reflex pattern for diagnostic tasks.
 - Model evaluation is absent from the build loop, causing unknown model quality despite high production volume.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate without mandatory simulation gates, creating a backlog of unvalidated capabilities.
 - Model latency varies 2x (40-84s) for same model, suggesting missing request-level timeout and fallback routing.
 - Push organ exhibits recurrent 'kurz' failures across multiple sleep cycles, indicating a systemic instability rather than transient errors.
-- Age-based pruning discards high-utility facts while retaining noise; a reuse×success×recency score with dynamic threshold would preserve signal.
-- Reflex tools succeed but lack standardized I/O capture, schema validation, and incubator logging, making promotion opaque and non-reproducible.
-- Model latency spikes (152s vs 16s) and push failures demand circuit-breaker fallbacks and checkpointing to prevent cascade stalls.
-- Drive goals recycle the same signals (stale swarm data, skill-usage gap) across sleep cycles, revealing broken feedback loops between dreaming and doi
-- Repeated skill proposals for path resolution, act wrappers, and utility-based pruning indicate persistent infrastructure gaps that block reliable exec
 
 ---
 
