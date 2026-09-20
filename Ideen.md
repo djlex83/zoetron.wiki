@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 09:50 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 11:22 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -24,23 +24,28 @@
 ## 🔥 Eigene Ziele
 
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 2×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 2×)*
 - Organ-Fehler aus Traum untersuchen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten wirklich nutzen *(wieder aufgegriffen: 2×)*
 - Fähigkeits-Vorschläge in echte Skills umwandeln *(wieder aufgegriffen: 2×)*
 - Veraltetes Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 2×)*
+- Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Aggressive pruning (218 events, 49 facts) risks discarding combinatorial seeds needed for cross-cycle skill synthesis.
+- Dream-generated drive goals with "stale/combination/gap" signals successfully trigger reflex actions that converge.
+- Model latency varies 3x (5–16s) for the same model, suggesting queueing or resource contention not captured in benchmarks.
+- Swarm tasks evolve but fail to converge when builder-heavy (5 builders) without sufficient critic/planner balance.
+- Recurring "push kurz" diagnostics indicate the push organ lacks auto-recovery, causing repeated manual interventions.
 - Benchmark reveals convergence (5/5) and memory (4/5) as systemic weak points despite high overall score (24/25).
 - Model latency varies 28x (5s–140s) for same model, necessitating timeout budgets and fallback routing.
 - Calibration underestimates actual effort by 133% (predicted 3 vs actual 7), requiring historical error feedback.
@@ -51,11 +56,6 @@
 - Calibration error of +4 (predicted 3 skills, actual 7) indicates the planner underestimates throughput when the simulation gate is active.
 - Simulation-based revision loops (5 risks → 5 revisions) successfully converted a failing skill-conversion artifact into a passing one (218 lines, scor
 - Initial hand actions fail when they rely on relative paths instead of the canonical ZOETRON_DATA environment variable and sys.argv[1] for data access.
-- 75 skill proposals accumulate but the conversion script fails (reflex_used ok:false); a gated lifecycle (simulate → sandbox accept → execute) must be 
-- Push organ "kurz" failures recur without automatic recovery; a watchdog that restarts after 3 consecutive failures and exposes a health metric would p
-- Calibration error of 5 points (predicted 4 vs. actual 9) reveals the estimator lacks feedback from actual swarm outcomes; close the loop by logging pr
-- Hand actions fail on relative-path resolution because the working directory diverges from ZOETRON_DATA; all file ops must resolve absolute paths via t
-- Model latency variance (10–30 s) breaks time-bound operations and requires a health-aware router with fallback.
 
 ---
 

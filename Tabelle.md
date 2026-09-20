@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 5899 Neuronen · 450242 bewertete Synapsen
+Stand: 5875 Neuronen · 447330 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -10,21 +10,21 @@ Stand: 5899 Neuronen · 450242 bewertete Synapsen
 
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
-| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 702 | 0.24 |
-| 2 | 💭 | Timeouts on large models suggest that model size correlates with… | 661 | 0.22 |
-| 3 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 619 | 0.23 |
-| 4 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 603 | 0.23 |
-| 5 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 589 | 0.23 |
-| 6 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 598 | 0.23 |
-| 7 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 580 | 0.24 |
-| 8 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 571 | 0.24 |
+| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 701 | 0.24 |
+| 2 | 💭 | Timeouts on large models suggest that model size correlates with… | 662 | 0.22 |
+| 3 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 617 | 0.23 |
+| 4 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 602 | 0.23 |
+| 5 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 597 | 0.23 |
+| 6 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 587 | 0.23 |
+| 7 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 577 | 0.24 |
+| 8 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 570 | 0.24 |
 | 9 | 💭 | The dots-studio/dots-3-note-preview model provides consistent ~2… | 545 | 0.25 |
-| 10 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 581 | 0.23 |
+| 10 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 580 | 0.23 |
 | 11 | 💭 | Model provider failures cascade (502 overload → 429 rate limits)… | 576 | 0.23 |
-| 12 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 537 | 0.24 |
-| 13 | 💭 | Repeated model failures indicate a need for a circuit-breaker th… | 569 | 0.23 |
-| 14 | 💭 | Model failures cascade silently: 502 upstream errors and 429 rat… | 553 | 0.23 |
-| 15 | 💭 | Model timeouts and 429 rate-limit errors dominate failures, indi… | 555 | 0.23 |
+| 12 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 536 | 0.24 |
+| 13 | 💭 | Repeated model failures indicate a need for a circuit-breaker th… | 568 | 0.23 |
+| 14 | 💭 | Model failures cascade silently: 502 upstream errors and 429 rat… | 552 | 0.23 |
+| 15 | 💭 | Model timeouts and 429 rate-limit errors dominate failures, indi… | 554 | 0.23 |
 
 ## Die 15 stärksten Synapsen
 
@@ -35,15 +35,15 @@ Stand: 5899 Neuronen · 450242 bewertete Synapsen
 | 1 | **0.64** | 🚫 🚫 Gescheiterter Versuch für „Qualitätsprüfung … | 🚫 🚫 Gescheiterter Versuch für „Qualitätsprüfung … |
 | 2 | **0.62** | 🚫 🚫 Gescheiterter Versuch für „Fähigkeiten in st… | 🚫 🚫 Gescheiterter Versuch für „Fähigkeiten in st… |
 | 3 | **0.55** | 🚫 🚫 Gescheiterter Versuch für „Schwarm-Wissen re… | 🚫 🚫 Gescheiterter Versuch für „Schwarm-Wissen re… |
-| 4 | **0.55** | 💭 File operations fail when using relative paths… | 💭 Hand actions fail on relative-path resolution … |
-| 5 | **0.55** | 💭 Free-tier models (Nemotron, Gemma) exhibit hig… | 💭 The inclusionai/ling-3.0-flash-fin:free model … |
-| 6 | **0.55** | 💭 Swarm knowledge staleness is only detected rea… | 💭 Swarm knowledge staleness is detected only aft… |
-| 7 | **0.55** | 💭 Free-tier model endpoints exhibit cascading fa… | 💭 External model providers exhibit cascading fai… |
-| 8 | **0.55** | 💭 Self-diagnosis reports zero organ errors despi… | 💭 Self-diagnosis consistently reports zero organ… |
-| 9 | **0.55** | 💭 Self-diagnosis reports zero organ errors despi… | 💭 Self-diagnosis reports zero organ errors while… |
-| 10 | **0.55** | 💭 Recurring 429/502 errors across multiple provi… | 💭 Rate-limit errors (429) and timeouts are the d… |
-| 11 | **0.55** | 💭 Free tier model endpoints exhibit cascading 42… | 💭 Model endpoints exhibit cascading failures (50… |
-| 12 | **0.55** | 💭 Repeated 5xx and 429 errors from model provide… | 💭 Model endpoints frequently return 5xx or 429 e… |
-| 13 | **0.55** | 💭 Swarm knowledge becomes stale quickly, leading… | 💭 Stale swarm data leads to outdated decisions; … |
-| 14 | **0.54** | 💭 Rate limiting (429) cascades across multiple f… | 💭 Rate limiting (429) cascades across multiple p… |
-| 15 | **0.54** | 🛠 „Implementiere Ensemble-Vorhersage mit Cross-V… | 🛠 „Verstärke Router mit adaptivem Model-Ranking … |
+| 4 | **0.55** | 💭 Free-tier models (Nemotron, Gemma) exhibit hig… | 💭 The inclusionai/ling-3.0-flash-fin:free model … |
+| 5 | **0.55** | 💭 Swarm knowledge staleness is only detected rea… | 💭 Swarm knowledge staleness is detected only aft… |
+| 6 | **0.55** | 💭 Free-tier model endpoints exhibit cascading fa… | 💭 External model providers exhibit cascading fai… |
+| 7 | **0.55** | 💭 Self-diagnosis reports zero organ errors despi… | 💭 Self-diagnosis consistently reports zero organ… |
+| 8 | **0.55** | 💭 Self-diagnosis reports zero organ errors despi… | 💭 Self-diagnosis reports zero organ errors while… |
+| 9 | **0.55** | 💭 Recurring 429/502 errors across multiple provi… | 💭 Rate-limit errors (429) and timeouts are the d… |
+| 10 | **0.55** | 💭 Free tier model endpoints exhibit cascading 42… | 💭 Model endpoints exhibit cascading failures (50… |
+| 11 | **0.55** | 💭 Repeated 5xx and 429 errors from model provide… | 💭 Model endpoints frequently return 5xx or 429 e… |
+| 12 | **0.55** | 💭 Swarm knowledge becomes stale quickly, leading… | 💭 Stale swarm data leads to outdated decisions; … |
+| 13 | **0.54** | 💭 Rate limiting (429) cascades across multiple f… | 💭 Rate limiting (429) cascades across multiple p… |
+| 14 | **0.54** | 🛠 „Implementiere Ensemble-Vorhersage mit Cross-V… | 🛠 „Verstärke Router mit adaptivem Model-Ranking … |
+| 15 | **0.54** | 💭 Nemotron and Gemma models consistently fail un… | 💭 Free-tier models (Gemma, Nemotron) fail reliab… |
