@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 06:48 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 08:18 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,16 +23,16 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 2×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 2×)*
 - Organ-Fehler aus Traum untersuchen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 2×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Stale swarm knowledge explicitly triggered a drive goal, confirming that knowledge freshness decays faster than the current refresh cadence.
+- Model latency varies 7× (21–140 s) for the same model, making fixed timeouts unreliable for pipeline scheduling.
+- Calibration error of +4 (predicted 3 skills, actual 7) indicates the planner underestimates throughput when the simulation gate is active.
+- Simulation-based revision loops (5 risks → 5 revisions) successfully converted a failing skill-conversion artifact into a passing one (218 lines, scor
+- Initial hand actions fail when they rely on relative paths instead of the canonical ZOETRON_DATA environment variable and sys.argv[1] for data access.
 - 75 skill proposals accumulate but the conversion script fails (reflex_used ok:false); a gated lifecycle (simulate → sandbox accept → execute) must be 
 - Push organ "kurz" failures recur without automatic recovery; a watchdog that restarts after 3 consecutive failures and exposes a health metric would p
 - Calibration error of 5 points (predicted 4 vs. actual 9) reveals the estimator lacks feedback from actual swarm outcomes; close the loop by logging pr
@@ -51,11 +56,6 @@
 - A single swarm cycle with builder-heavy roles (5 builders, 1 planner, 1 critic) converged fast but skipped deeper critique.
 - Hand actions fail when relative paths are used instead of the absolute ZOETRON_DATA root, leaving the agent blind to artifacts.
 - Model latency varies wildly (5.8–224.7s) causing unpredictable cycle times and calibration errors.
-- Age-based pruning discards 47 facts and 190 events without considering reuse count or downstream success.
-- Swarm-start goals accumulate (signal=gap) but swarms rarely launch, indicating a missing trigger or gatekeeper.
-- Reflex tools (e.g., simulationen-in-die-praxis-umsetzen.py) fail silently with ok=false, leaving no actionable error trail.
-- Model latency spikes up to 224s cause effective timeouts without circuit-breaker fallback or checkpointing.
-- Relative paths in hand actions fail because they are not resolved against ZOETRON_DATA before file operations.
 
 ---
 
