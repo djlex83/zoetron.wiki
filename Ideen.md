@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 08:18 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 09:50 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,7 +23,7 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 10×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 9×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
@@ -31,16 +31,21 @@
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 2×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 2×)*
 - Organ-Fehler aus Traum untersuchen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten wirklich nutzen *(wieder aufgegriffen: 2×)*
 - Fähigkeits-Vorschläge in echte Skills umwandeln *(wieder aufgegriffen: 2×)*
+- Veraltetes Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Benchmark reveals convergence (5/5) and memory (4/5) as systemic weak points despite high overall score (24/25).
+- Model latency varies 28x (5s–140s) for same model, necessitating timeout budgets and fallback routing.
+- Calibration underestimates actual effort by 133% (predicted 3 vs actual 7), requiring historical error feedback.
+- Code duplication recurs as top critic issue across swarm iterations, indicating missing deduplication in synthesis.
+- Evolution cycles improve skill quality (7→9) but fail to converge due to missing stopping criteria.
 - Stale swarm knowledge explicitly triggered a drive goal, confirming that knowledge freshness decays faster than the current refresh cadence.
 - Model latency varies 7× (21–140 s) for the same model, making fixed timeouts unreliable for pipeline scheduling.
 - Calibration error of +4 (predicted 3 skills, actual 7) indicates the planner underestimates throughput when the simulation gate is active.
@@ -51,11 +56,6 @@
 - Calibration error of 5 points (predicted 4 vs. actual 9) reveals the estimator lacks feedback from actual swarm outcomes; close the loop by logging pr
 - Hand actions fail on relative-path resolution because the working directory diverges from ZOETRON_DATA; all file ops must resolve absolute paths via t
 - Model latency variance (10–30 s) breaks time-bound operations and requires a health-aware router with fallback.
-- Calibration predicted 4 but actual score was 9 (abs error 5), showing the estimator drifts when latency spikes.
-- Push organ emits 'kurz' failures silently; no watchdog restarts it or surfaces health to the pre-flight validator.
-- A single swarm cycle with builder-heavy roles (5 builders, 1 planner, 1 critic) converged fast but skipped deeper critique.
-- Hand actions fail when relative paths are used instead of the absolute ZOETRON_DATA root, leaving the agent blind to artifacts.
-- Model latency varies wildly (5.8–224.7s) causing unpredictable cycle times and calibration errors.
 
 ---
 
