@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 16:23 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 17:59 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -24,7 +24,7 @@
 ## 🔥 Eigene Ziele
 
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
@@ -36,11 +36,16 @@
 - Fähigkeits-Vorschläge in echte Skills umwandeln *(wieder aufgegriffen: 2×)*
 - Veraltetes Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 2×)*
 - Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
-- Fertigkeiten testen statt nur vorschlagen
-- Schwarm-Wissen aktualisieren und wieder nutzen
+- Ziele zu Ende bringen
+- Simulationen öfter nutzen
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Swarm convergence stalls without enforced role ratios (critics, planners), as evidenced by stale-goal drive signals.
+- Pruning runs remove 40+ facts and 160+ events per cycle, risking loss of combinatorial seeds unless utility-weighted retention is applied.
+- Dream-to-reflex pipeline is functional: dream insights successfully triggered automated organ-error checks via reflex tools.
+- Push organ emits recurring "kurz" diagnostics at ~90-minute intervals, indicating a systemic buffer/connection issue that manual handling cannot resol
+- Free-tier models consistently fail under load with 429/503 errors, making them unsuitable for latency-critical paths without a validated fallback chai
 - Pruning discards 40–45 facts and 166–189 events per cycle without weighting reuse_count × downstream_success, losing combinatorial seeds.
 - Convergence detection relies on score deltas without verifying critic issue stability, risking premature termination on noisy metrics.
 - Five drive goals flag stale swarm collaboration, missing evolution benchmarks, and unused skill proposals — indicating a broken insight-to-action pipe
@@ -51,11 +56,6 @@
 - Skill proposals accumulate but swarm validation cycles remain stale, creating idea-execution gap.
 - Model latency spikes to 94s reveal absence of routing/fallback causing unbounded variance.
 - Push organ repeatedly fails with 'kurz' errors indicating systemic reliability issue requiring watchdog.
-- Swarm learning cycles run irregularly, causing stale goals and critiques; a scheduled trigger with automatic skill-test injection would close the prop
-- Age-based pruning discards high-potential combinatorial seeds; utility-weighted scoring (reuse × downstream_success × recency) with dynamic thresholds
-- Simulations and dream insights are generated but rarely applied to actions because no automatic bridge converts them into executable plans or skill up
-- Skill proposals accumulate in a backlog without a promotion pipeline that scaffolds, lint-checks, dry-runs, and benchmarks them before registry merge.
-- Model reliability failures (timeouts, 5xx/429 errors) cascade into stalled goals because calls lack deadline enforcement, checkpointing, and circuit-b
 
 ---
 
