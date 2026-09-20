@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 14:49 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 16:23 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -24,23 +24,28 @@
 ## 🔥 Eigene Ziele
 
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
-- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
-- Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 5×)*
+- Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
+- Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 2×)*
 - Organ-Fehler aus Traum untersuchen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten wirklich nutzen *(wieder aufgegriffen: 2×)*
 - Fähigkeits-Vorschläge in echte Skills umwandeln *(wieder aufgegriffen: 2×)*
 - Veraltetes Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 2×)*
 - Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
-- Viele Skill-Ideen sortieren und testen
+- Fertigkeiten testen statt nur vorschlagen
+- Schwarm-Wissen aktualisieren und wieder nutzen
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pruning discards 40–45 facts and 166–189 events per cycle without weighting reuse_count × downstream_success, losing combinatorial seeds.
+- Convergence detection relies on score deltas without verifying critic issue stability, risking premature termination on noisy metrics.
+- Five drive goals flag stale swarm collaboration, missing evolution benchmarks, and unused skill proposals — indicating a broken insight-to-action pipe
+- Model latency variance (56–87s) culminating in endpoint failure demonstrates absence of circuit-breaker fallbacks and per-model SLO enforcement.
+- Recurring "push kurz" diagnostics reveal a systemic push-organ instability that reflexes treat symptomatically rather than resolving root-cause buffer
 - Calibration error >2 persists without automatic re-weighting, degrading prediction accuracy.
 - Age-based pruning discards potentially high-utility facts; utility-score formula needed.
 - Skill proposals accumulate but swarm validation cycles remain stale, creating idea-execution gap.
@@ -51,11 +56,6 @@
 - Simulations and dream insights are generated but rarely applied to actions because no automatic bridge converts them into executable plans or skill up
 - Skill proposals accumulate in a backlog without a promotion pipeline that scaffolds, lint-checks, dry-runs, and benchmarks them before registry merge.
 - Model reliability failures (timeouts, 5xx/429 errors) cascade into stalled goals because calls lack deadline enforcement, checkpointing, and circuit-b
-- Aggressive pruning (218 events, 49 facts) risks discarding combinatorial seeds needed for cross-cycle skill synthesis.
-- Dream-generated drive goals with "stale/combination/gap" signals successfully trigger reflex actions that converge.
-- Model latency varies 3x (5–16s) for the same model, suggesting queueing or resource contention not captured in benchmarks.
-- Swarm tasks evolve but fail to converge when builder-heavy (5 builders) without sufficient critic/planner balance.
-- Recurring "push kurz" diagnostics indicate the push organ lacks auto-recovery, causing repeated manual interventions.
 
 ---
 
