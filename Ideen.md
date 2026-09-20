@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 00:49 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 02:18 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,7 +23,7 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
@@ -32,15 +32,20 @@
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und verringern *(wieder aufgegriffen: 3×)*
 - Modell-Fehler verstehen und beheben *(wieder aufgegriffen: 3×)*
-- Modelle zuverlässiger machen *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 2×)*
 - Organ-Fehler aus Traum untersuchen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler verringern *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten wirklich nutzen *(wieder aufgegriffen: 2×)*
+- Fähigkeits-Vorschläge in echte Skills umwandeln *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Aggressive pruning (40+ facts, 190+ events per run) risks discarding latent cross-episode patterns without utility-based retention.
+- Reflex tools successfully converge on targeted error-understanding goals, validating the reflex pattern for diagnostic tasks.
+- Model evaluation is absent from the build loop, causing unknown model quality despite high production volume.
+- Swarm-generated results accumulate unused because no automated pipeline integrates them into active knowledge or skill synthesis.
+- Recurring "push kurz" diagnostics indicate a systemic push-organ reliability issue requiring automated remediation, not just logging.
 - Dream-generated insights convert to skill proposals but lack automated transformation into executable, tested skills.
 - Pruning uses fixed counts (42 facts, 150 events) instead of access-frequency and outcome-impact metrics, risking removal of high-value knowledge.
 - Skill proposals accumulate without mandatory simulation gates, creating a backlog of unvalidated capabilities.
@@ -51,11 +56,6 @@
 - Model latency spikes (152s vs 16s) and push failures demand circuit-breaker fallbacks and checkpointing to prevent cascade stalls.
 - Drive goals recycle the same signals (stale swarm data, skill-usage gap) across sleep cycles, revealing broken feedback loops between dreaming and doi
 - Repeated skill proposals for path resolution, act wrappers, and utility-based pruning indicate persistent infrastructure gaps that block reliable exec
-- Reflex tools execute without a universal wrapper, losing stdout/stderr/exit codes needed for regression tracking and sandbox validation.
-- Pruning uses age-based thresholds instead of utility scores, discarding high-reuse artifacts while retaining stale single-use facts.
-- Organ diagnostics (e.g., push "kurz") are emitted but not automatically parsed, correlated, or acted upon, leaving failures unhandled.
-- Model latency varies 4x (12–47s) across identical models, making fixed deadlines unreliable and causing silent truncation.
-- Skill proposals accumulate but lack a validation-to-promotion pipeline, causing a persistent gap between ideation and deployment.
 
 ---
 
