@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 03:45 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 05:18 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,7 +23,7 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
+- Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Calibration predicted 4 but actual score was 9 (abs error 5), showing the estimator drifts when latency spikes.
+- Push organ emits 'kurz' failures silently; no watchdog restarts it or surfaces health to the pre-flight validator.
+- A single swarm cycle with builder-heavy roles (5 builders, 1 planner, 1 critic) converged fast but skipped deeper critique.
+- Hand actions fail when relative paths are used instead of the absolute ZOETRON_DATA root, leaving the agent blind to artifacts.
+- Model latency varies wildly (5.8–224.7s) causing unpredictable cycle times and calibration errors.
 - Age-based pruning discards 47 facts and 190 events without considering reuse count or downstream success.
 - Swarm-start goals accumulate (signal=gap) but swarms rarely launch, indicating a missing trigger or gatekeeper.
 - Reflex tools (e.g., simulationen-in-die-praxis-umsetzen.py) fail silently with ok=false, leaving no actionable error trail.
@@ -51,11 +56,6 @@
 - Model evaluation is absent from the build loop, causing unknown model quality despite high production volume.
 - Swarm-generated results accumulate unused because no automated pipeline integrates them into active knowledge or skill synthesis.
 - Recurring "push kurz" diagnostics indicate a systemic push-organ reliability issue requiring automated remediation, not just logging.
-- Dream-generated insights convert to skill proposals but lack automated transformation into executable, tested skills.
-- Pruning uses fixed counts (42 facts, 150 events) instead of access-frequency and outcome-impact metrics, risking removal of high-value knowledge.
-- Skill proposals accumulate without mandatory simulation gates, creating a backlog of unvalidated capabilities.
-- Model latency varies 2x (40-84s) for same model, suggesting missing request-level timeout and fallback routing.
-- Push organ exhibits recurrent 'kurz' failures across multiple sleep cycles, indicating a systemic instability rather than transient errors.
 
 ---
 
