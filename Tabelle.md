@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 5875 Neuronen · 447330 bewertete Synapsen
+Stand: 5841 Neuronen · 444288 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -10,21 +10,21 @@ Stand: 5875 Neuronen · 447330 bewertete Synapsen
 
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
-| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 701 | 0.24 |
-| 2 | 💭 | Timeouts on large models suggest that model size correlates with… | 662 | 0.22 |
-| 3 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 617 | 0.23 |
-| 4 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 602 | 0.23 |
-| 5 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 597 | 0.23 |
-| 6 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 587 | 0.23 |
-| 7 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 577 | 0.24 |
-| 8 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 570 | 0.24 |
+| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 699 | 0.24 |
+| 2 | 💭 | Timeouts on large models suggest that model size correlates with… | 661 | 0.22 |
+| 3 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 614 | 0.23 |
+| 4 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 598 | 0.23 |
+| 5 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 599 | 0.23 |
+| 6 | 💭 | Primary models (nemotron, gemma) fail consistently with rate lim… | 585 | 0.23 |
+| 7 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 576 | 0.24 |
+| 8 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 568 | 0.24 |
 | 9 | 💭 | The dots-studio/dots-3-note-preview model provides consistent ~2… | 545 | 0.25 |
-| 10 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 580 | 0.23 |
+| 10 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 578 | 0.23 |
 | 11 | 💭 | Model provider failures cascade (502 overload → 429 rate limits)… | 576 | 0.23 |
-| 12 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 536 | 0.24 |
-| 13 | 💭 | Repeated model failures indicate a need for a circuit-breaker th… | 568 | 0.23 |
-| 14 | 💭 | Model failures cascade silently: 502 upstream errors and 429 rat… | 552 | 0.23 |
-| 15 | 💭 | Model timeouts and 429 rate-limit errors dominate failures, indi… | 554 | 0.23 |
+| 12 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 535 | 0.24 |
+| 13 | 💭 | Repeated model failures indicate a need for a circuit-breaker th… | 566 | 0.23 |
+| 14 | 💭 | Model failures cascade silently: 502 upstream errors and 429 rat… | 550 | 0.23 |
+| 15 | 💭 | Model timeouts and 429 rate-limit errors dominate failures, indi… | 552 | 0.23 |
 
 ## Die 15 stärksten Synapsen
 
@@ -44,6 +44,6 @@ Stand: 5875 Neuronen · 447330 bewertete Synapsen
 | 10 | **0.55** | 💭 Free tier model endpoints exhibit cascading 42… | 💭 Model endpoints exhibit cascading failures (50… |
 | 11 | **0.55** | 💭 Repeated 5xx and 429 errors from model provide… | 💭 Model endpoints frequently return 5xx or 429 e… |
 | 12 | **0.55** | 💭 Swarm knowledge becomes stale quickly, leading… | 💭 Stale swarm data leads to outdated decisions; … |
-| 13 | **0.54** | 💭 Rate limiting (429) cascades across multiple f… | 💭 Rate limiting (429) cascades across multiple p… |
-| 14 | **0.54** | 🛠 „Implementiere Ensemble-Vorhersage mit Cross-V… | 🛠 „Verstärke Router mit adaptivem Model-Ranking … |
-| 15 | **0.54** | 💭 Nemotron and Gemma models consistently fail un… | 💭 Free-tier models (Gemma, Nemotron) fail reliab… |
+| 13 | **0.54** | 🛠 „Implementiere Ensemble-Vorhersage mit Cross-V… | 🛠 „Verstärke Router mit adaptivem Model-Ranking … |
+| 14 | **0.54** | 💭 Nemotron and Gemma models consistently fail un… | 💭 Free-tier models (Gemma, Nemotron) fail reliab… |
+| 15 | **0.54** | 💭 Age-based pruning discards high-utility facts;… | 💭 Age-based pruning discards potentially high-ut… |
