@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 06:55 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 08:38 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -19,7 +19,7 @@
 - Deploy model router with per-model health scores, rate limits, and jittered exponential backoff fallback to bo *(hatte die Idee 3×)*
 - Create freshness-weighted knowledge index where pruning and refresh are driven by access-frequency and outcome *(hatte die Idee 3×)*
 - Enforce a universal reflex-tool wrapper capturing stdout/stderr/exit_code, validating JSON schema, and logging *(hatte die Idee 3×)*
-- Deploy a model registry with health scores, per-model rate limits, and automatic fallback with jittered expone *(hatte die Idee 2×)*
+- Implement model router with circuit-breaker registry, exponential backoff, per-request timeouts, and multi-pro *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
@@ -27,20 +27,25 @@
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 5×)*
-- Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
+- Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-System wieder aktivieren *(wieder aufgegriffen: 2×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 2×)*
 - Fähigkeits-Vorschläge in echte Skills umwandeln *(wieder aufgegriffen: 2×)*
 - Veraltetes Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 2×)*
 - Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
-- Modell-Fehler verstehen und beheben
-- Träume und Simulationen besser nutzen
 - Neue Fähigkeiten einbauen
 - Alte Schwarm-Ziele aktualisieren
+- Vorgeschlagene Fähigkeiten besser nutzen
+- Viele Ideen für neue Fähigkeiten prüfen und testen
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Model latency varies widely, suggesting resource contention that could be mitigated by scheduling.
+- Aggressive memory pruning discards many facts, risking loss of context needed for future drives.
+- The gap between skill proposals and implemented actions indicates a need for automated prototyping.
+- Reflex tool failures with 'nichts gelesen' stem from missing input paths; pre-validation would avoid them.
+- Repeated 'push kurz' diagnostics signal a persistent low-level organ fault that should be escalated.
 - Push diagnostics repeatedly flag 'kurz' errors, suggesting the push organ is a chronic bottleneck that degrades overall loop health.
 - Skill proposals repeat across cycles (router, validator, watchdog, calibration) but drive_goal 'Vorgeschlagene Fähigkeiten umsetzen' signals low imple
 - Pruning removes hundreds of events per cycle yet drive goals still report stale swarm knowledge, indicating pruning discards signal with noise.
@@ -51,11 +56,6 @@
 - Swarm knowledge becomes stale within hours, requiring a reflex to update it before each major decision cycle.
 - The push organ repeatedly logs 'kurz' failures, indicating a component that needs automated restart to prevent cascading errors.
 - Model latency varies from 6s to 71s, proving that without a routing layer the system cannot guarantee timely responses.
-- Dream-generated skill proposals accumulate without automated validation, linting, or benchmarking before registry insertion.
-- Reflex-driven goals converge in one step but lack post-execution verification of outcome quality.
-- Age-based pruning removes 45 facts and ~170 events per cycle regardless of utility, risking loss of high-value knowledge.
-- Push organ reports recurring 'kurz' failures at irregular intervals indicating a systemic instability.
-- Model endpoints frequently return 503/429 errors requiring automatic fallback chains with circuit breakers.
 
 ---
 
