@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-20 22:43 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 00:17 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -23,12 +23,11 @@
 
 ## 🔥 Eigene Ziele
 
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 6×)*
+- Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 5×)*
-- Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
-- Modell-Fehler verringern *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und prüfen *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten wirklich nutzen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 2×)*
@@ -36,11 +35,17 @@
 - Veraltetes Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 2×)*
 - Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
-- Simulationen öfter nutzen
-- Organfehler verstehen und beheben
+- Organ-Fehler aus Traum prüfen
+- Modell-Fehler verstehen und verringern
+- Mehr Vorschläge zu Ende bringen
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Evolution improves variant quality (scores 7→9) but swarm integration still scores 0, indicating a gap between component-level fitness and system-leve
+- Calibration error of 400% (predicted 4, actual 0) reveals confidence estimation is uncoupled from observed model/hand reliability.
+- Hand-action timeout (30s) is blind—no progress heartbeat or incremental output capture—so hangs are indistinguishable from slow success.
+- Generated code lacks mandatory syntax validation before execution, producing runtime SyntaxErrors (e.g., incomplete 'determine_' identifier) that cras
+- Model API reliability is the primary bottleneck: 503/429 errors across 4/5 models cause cascading fallback latency and task failure.
 - Reflex 'actually use proposed skills' failed to trigger during repeated model/hand failures, indicating meta-cognitive gap in skill activation.
 - Simulation approved execution despite 5 identified risks and 5 revisions, suggesting risk weighting underestimates infrastructure failures.
 - Generated code reaches runtime with syntax errors (unterminated string at line 195) revealing absent pre-execution validation.
@@ -51,11 +56,6 @@
 - Push organ 'kurz' failures recur without auto-mitigation; watchdog proposal exists but remains unimplemented.
 - Skill proposal generation outpaces implementation: 5 proposals created but 'vorgeschlagene-fähigkeiten-wirklich-fert.py' reflex failed, revealing brok
 - Model endpoint unreliability (503 overload, 429 rate limits) causes cascading timeouts: 20s hand_action timeout triggered reflex failure and swarm fal
-- Cross-referencing insights from different sleep cycles can reveal combinatorial opportunities, as demonstrated by the drive to link old dreams.
-- Numerous skill proposals are generated but few are tested, creating a gap between idea generation and validation.
-- Each pruning cycle removes 40-45 facts and 150-220 events, suggesting that age-based pruning is too aggressive and should be replaced by utility scori
-- Model call latencies range from 18 to 118 seconds, highlighting the need for a timeout and fallback mechanism to ensure reliability.
-- The push organ repeatedly reports 'kurz' failures across multiple self-diagnoses, indicating a persistent fault that requires automated recovery.
 
 ---
 
