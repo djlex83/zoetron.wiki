@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 11:03 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 12:45 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -27,17 +27,17 @@
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 5×)*
-- Modell-Fehler reduzieren *(wieder aufgegriffen: 4×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
+- Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
 - Schwarm-System wieder aktivieren *(wieder aufgegriffen: 2×)*
 - Fähigkeits-Vorschläge in echte Skills umwandeln *(wieder aufgegriffen: 2×)*
 - Veraltetes Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 2×)*
 - Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
-- Alte Schwarm-Ziele aktualisieren
-- Vorgeschlagene Fähigkeiten besser nutzen
+- Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
 - Viele Ideen für neue Fähigkeiten prüfen und testen
 - Modellfehler beheben, die bei Selbstdiagnose auftauchen
+- Mehr Gruppenprojekte starten und fertig abschließen
 
 ## 💭 Nächtliche Erkenntnisse
 
