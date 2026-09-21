@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 12:45 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 14:49 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,8 +25,8 @@
 
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 6×)*
-- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 5×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 5×)*
+- Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
 - Schwarm-System wieder aktivieren *(wieder aufgegriffen: 2×)*
@@ -35,12 +35,17 @@
 - Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
-- Viele Ideen für neue Fähigkeiten prüfen und testen
-- Modellfehler beheben, die bei Selbstdiagnose auftauchen
-- Mehr Gruppenprojekte starten und fertig abschließen
+- Modell-Fehler stark reduzieren
+- Träume in nutzbare Fähigkeiten verwandeln
+- Veraltete Schwarm-Erkenntnisse aktualisieren
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Age-based memory pruning discards high-utility traces; a reuse×success×recency score preserves institutional knowledge while bounding storage.
+- Skill proposals accumulate but rarely graduate to deployed capabilities; a simulation-to-action pipeline with confidence gating closes the idea-to-exe
+- Swarm goals and critic context stale within a single cycle, so scheduled pre-cycle refresh must be a hard reflex, not an optional optimization.
+- The 'push kurz' organ error recurs across cycles, indicating a systemic watchdog gap that allows transient faults to become persistent disruptions.
+- Model latency varies wildly (14s–101s) causing cascade failures, making per-model health scoring and automatic failover essential for reliability.
 - Swarm non-convergence after 2 cycles with 5 builders suggests excessive parallelism without synthesis bottleneck.
 - Evolutionary improvement from 6 to 9 demonstrates that critic-driven variant generation outperforms single-pass generation.
 - Calibration error of 4x (predicted 2 vs actual 6) shows estimation models need retraining on actual execution traces.
@@ -51,11 +56,6 @@
 - Skill conversion from proposal to artifact lacks atomicity; partial writes leave broken skills that pass simulation but fail at runtime.
 - File operations fail when relative paths bypass ZOETRON_DATA; every hand action must resolve paths through a canonical resolver before execution.
 - Model fallback chains collapse under rate limits because all free tiers share quota; a circuit-breaker with per-provider cooldown tracking prevents ca
-- Model latency varies widely, suggesting resource contention that could be mitigated by scheduling.
-- Aggressive memory pruning discards many facts, risking loss of context needed for future drives.
-- The gap between skill proposals and implemented actions indicates a need for automated prototyping.
-- Reflex tool failures with 'nichts gelesen' stem from missing input paths; pre-validation would avoid them.
-- Repeated 'push kurz' diagnostics signal a persistent low-level organ fault that should be escalated.
 
 ---
 
