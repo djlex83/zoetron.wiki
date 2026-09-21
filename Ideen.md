@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 14:49 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-21 16:33 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -19,7 +19,7 @@
 - Deploy model router with per-model health scores, rate limits, and jittered exponential backoff fallback to bo *(hatte die Idee 3×)*
 - Create freshness-weighted knowledge index where pruning and refresh are driven by access-frequency and outcome *(hatte die Idee 3×)*
 - Enforce a universal reflex-tool wrapper capturing stdout/stderr/exit_code, validating JSON schema, and logging *(hatte die Idee 3×)*
-- Implement push organ health monitor with automatic restart and alerting after 3 consecutive 'kurz' failures, e *(hatte die Idee 2×)*
+- Implement push-organ health monitor that parses "kurz" diagnostics and triggers automatic reconnection or buff *(hatte die Idee 2×)*
 
 ## 🔥 Eigene Ziele
 
@@ -29,18 +29,23 @@
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 4×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
-- Schwarm-System wieder aktivieren *(wieder aufgegriffen: 2×)*
 - Fähigkeits-Vorschläge in echte Skills umwandeln *(wieder aufgegriffen: 2×)*
 - Veraltetes Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 2×)*
 - Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
-- Modell-Fehler stark reduzieren
-- Träume in nutzbare Fähigkeiten verwandeln
 - Veraltete Schwarm-Erkenntnisse aktualisieren
+- Modellfehler verstehen und verringern
+- Mehr Schwarm-Zusammenarbeit starten
+- Organ-Fehler aus Träumen verstehen
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Memory pruning triggers reactively (fixed thresholds) instead of adaptively, causing unnecessary fact loss during low-pressure periods.
+- Swarm knowledge staleness recurs every cycle because no automated refresh pulls fresh critic/goal data from peers.
+- Skill proposals accumulate (10+ per cycle) but drive goals repeatedly flag 'gap' – the proposal-to-artifact pipeline lacks atomic validation and rollb
+- Model latency varies 7x (12s–83s) on identical hardware, making fixed timeouts unreliable and requiring health-aware routing with SLOs.
+- Relative path handling consistently fails because skills bypass the ZOETRON_DATA prefix, causing hand actions to read zero bytes despite clean exits.
 - Age-based memory pruning discards high-utility traces; a reuse×success×recency score preserves institutional knowledge while bounding storage.
 - Skill proposals accumulate but rarely graduate to deployed capabilities; a simulation-to-action pipeline with confidence gating closes the idea-to-exe
 - Swarm goals and critic context stale within a single cycle, so scheduled pre-cycle refresh must be a hard reflex, not an optional optimization.
@@ -51,11 +56,6 @@
 - Calibration error of 4x (predicted 2 vs actual 6) shows estimation models need retraining on actual execution traces.
 - Latency variance for identical model (7-79s) indicates need for timeout budgets and async parallel calls.
 - Model provider reliability is inconsistent with frequent 503/429 errors requiring automatic fallback chains.
-- Fixed-count pruning (40 facts, 200 events) ignores actual memory pressure; adaptive thresholds based on working-set size prevent both bloat and over-p
-- Push organ errors surface in dreams before they block waking tasks; a pre-flight health check on all organs before reflex dispatch catches staleness e
-- Skill conversion from proposal to artifact lacks atomicity; partial writes leave broken skills that pass simulation but fail at runtime.
-- File operations fail when relative paths bypass ZOETRON_DATA; every hand action must resolve paths through a canonical resolver before execution.
-- Model fallback chains collapse under rate limits because all free tiers share quota; a circuit-breaker with per-provider cooldown tracking prevents ca
 
 ---
 
