@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 07:10 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 07:35 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -33,14 +33,19 @@
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler reduzieren und Zuverlässigkeit steigern *(wieder aufgegriffen: 2×)*
-- Veraltetes Schwarm-Wissen aktualisieren
-- Organ-Fehler aus Traum-Erinnerung prüfen
-- Viele Skill-Ideen wirklich umsetzen
 - Organfehler aus Traum prüfen
 - Vorschläge in Schwarm-Aktionen wandeln
+- Veraltete Schwarm-Daten aufräumen
+- Vorgeschlagene Fähigkeiten wirklich nutzen
+- Traumerkenntnisse mit Wissen verbinden
 
 ## 💭 Nächtliche Erkenntnisse
 
+- FIFO pruning discards facts that may be useful later, as evidenced by the large number of pruned facts (68) and events (240).
+- Only half of the simulations are converted into actions, revealing a gap in translating simulation outputs to hand actions.
+- The model error rate of ~33% (26/82) is too high for reliable operation and requires routing or fallback strategies.
+- Stale swarm goals accumulate because there is no automatic refresh mechanism, leading to outdated objectives.
+- Hand actions fail when the expected data file is missing, indicating a need for pre-execution existence checks.
 - Simulations are validated but not deployed, wasting compute on planning without execution feedback.
 - Swarm goals persist stale for weeks because no freshness-renewal mechanism exists in the drive system.
 - Skill proposals accumulate but rarely become deployed capabilities, revealing a broken proposal-to-production pipeline.
@@ -51,11 +56,6 @@
 - Swarm knowledge and goals stale rapidly without enforced TTL and forced-refresh triggers tied to risk thresholds.
 - Model errors remain a chronic failure mode despite repeated reduction attempts, suggesting root causes are architectural not parametric.
 - Skill proposals accumulate but rarely graduate to implemented capabilities, creating a persistent proposal-implementation gap.
-- Dream consolidation lacks checkpoint/resume, so long runs lose state and insights fragment across cycles.
-- Skill proposals accumulate untested (6+ new this cycle) while a gating tracker proposal keeps being re-proposed but not built.
-- Swarm goals stale because no TTL-enforced refresh trigger exists; simulations that could update them are rarely applied.
-- Model error rate (26/56) correlates with absent simulation-driven correction and no real-time router with health-based failover.
-- Preflight validation (organ health, path resolution) is repeatedly proposed but not yet enforced at reflex entry points, causing downstream aborts.
 
 ---
 
