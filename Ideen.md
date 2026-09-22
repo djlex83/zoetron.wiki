@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 10:35 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 11:03 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -25,9 +25,9 @@
 
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 8×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 2×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Pre-action validation of file existence, path resolution, and resource availability would have caught the push-organ failure before execution.
+- Reflexes that bind dream insights to organ diagnostics (e.g., traumerkenntnisse-mit-wissen-verknüpfen.py) achieve convergence without planner involvem
+- Atomic cycle-start context fetching (swarm goals + critic feedback + drive signals) prevents stale-plan execution when environment signals shift mid-c
+- Utility-based pruning (reuse_count × downstream_success_rate × recency_weight) outperforms FIFO by preserving high-leverage memories that enable succe
+- Model endpoint reliability is the primary failure mode, with 429 rate limits and 503 overloads causing cascading planning failures across all free-tie
 - Successful task completion correlates with executable code artifacts (252-line Python script) rather than pure analysis.
 - Calibration consistently underestimates actual cycles by ~2 units (predicted 5 vs actual 7), indicating systematic optimism bias.
 - Hand actions exhibit bimodal latency: either immediate success (~0.2s) or 30-second timeouts, suggesting external process hangs.
@@ -51,11 +56,6 @@
 - Metabolism stress >0.6 triggers conserve mode (max_tasks=3, max_iterations=1), starving exploratory swarms and causing goal staleness.
 - Hand actions fail on relative paths because the working directory diverges from ZOETRON_DATA; all file ops must resolve absolute paths via the environ
 - Free-tier model APIs exhibit cascading failures (503 overload → 429 rate limits) requiring multi-model fallback chains with health-aware routing.
-- Prediction errors persist because no calibration loop compares estimated outcomes against actual results per goal type.
-- Drive goals repeatedly flag simulation deficits and stale swarm targets but no automated refresh or simulation-to-action pipeline exists.
-- FIFO pruning discards high-reuse memories while retaining stale swarm goals, degrading long-term competence.
-- Hand actions fail on relative paths because the system lacks a mandatory path-normalization step before execution.
-- Model endpoint failures (503, 429) cascade into planning gaps because no automatic fallback routing exists.
 
 ---
 
