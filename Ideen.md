@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 12:22 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 12:48 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -26,10 +26,10 @@
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 4×)*
 - Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Schwarm-Ziele wieder beleben *(wieder aufgegriffen: 3×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 2×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Skill proposals accumulate without implementation; a tracked pipeline with scoring and automated scaffolding closes the gap.
+- High latency and token usage from large models indicate that offloading simple tasks to smaller models improves efficiency.
+- Aggressive event pruning (90 events) can discard context needed for later recall; retain a bounded recent history with high-signal events.
+- Hand actions fail silently if the specified file or directory does not exist; validating paths before execution avoids empty results.
+- When multiple model endpoints return 503 or 429 errors, a priority-based router with automatic failover prevents prolonged outages.
 - Pruning removes 10–11 facts and 60–90 events per cycle, yet diagnostic logs still show stale context, suggesting prune criteria miss semantically obso
 - Goal staleness is pervasive: drive goals repeat identical titles ("Modell-Fehler reduzieren") without TTL or freshness checks, causing planner thrashi
 - Skill proposals accumulate (10+ in this window) but none are validated in swarm tests, creating a proposal-execution gap that stalls capability growth
@@ -51,11 +56,6 @@
 - FIFO pruning discards 60+ events per cycle without regard for reuse value, likely erasing reusable patterns.
 - Push subsystem reports recurring faults each self-diagnosis cycle, indicating a persistent transport or credential issue.
 - Model endpoints exhibit high and variable latency (27-63s) causing cascading timeouts and blocked actions.
-- Push deployment failures correlate with stale context - cycle-start reflexes must atomically refresh goals, critic feedback, and drive signals before 
-- FIFO memory pruning discards high-utility memories; a scorer combining reuse count, downstream success rate, and 7-day half-life recency preserves ope
-- Reflex-driven simulation-to-action execution succeeds when preceded by atomic context fetch (goals, critic feedback, drive signals) but fails without 
-- Redundant skill proposals across cycles reveal convergent design pressure toward model routing, utility pruning, and simulation validation - suggestin
-- Free model endpoints exhibit correlated failure modes (rate limits, overloads) requiring continuous health scoring and sub-2-second fallback chains.
 
 ---
 
