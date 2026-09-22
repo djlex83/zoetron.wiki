@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 4872 Neuronen · 335800 bewertete Synapsen
+Stand: 4866 Neuronen · 335411 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -15,8 +15,8 @@ Stand: 4872 Neuronen · 335800 bewertete Synapsen
 | 3 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 568 | 0.23 |
 | 4 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 542 | 0.24 |
 | 5 | 💭 | The dots-studio/dots-3-note-preview model provides consistent ~2… | 521 | 0.25 |
-| 6 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 568 | 0.23 |
-| 7 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 553 | 0.23 |
+| 6 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 567 | 0.23 |
+| 7 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 552 | 0.23 |
 | 8 | 💭 | Model timeouts and 429 rate-limit errors dominate failures, indi… | 533 | 0.23 |
 | 9 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 507 | 0.24 |
 | 10 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 523 | 0.23 |
@@ -24,7 +24,7 @@ Stand: 4872 Neuronen · 335800 bewertete Synapsen
 | 12 | 💭 | Repeated HTTP 429 errors from the free-tier model indicate the n… | 521 | 0.23 |
 | 13 | 💭 | Latency variance across models (19–112 s) demands per-model SLO … | 534 | 0.22 |
 | 14 | 💭 | The dots-studio fallback model succeeds but with high latency va… | 489 | 0.24 |
-| 15 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 472 | 0.24 |
+| 15 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 471 | 0.24 |
 
 ## Die 15 stärksten Synapsen
 
