@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 09:31 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 09:58 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Drive goals accumulate stale signals (stale, failure, combin) without TTL or auto-archive, cluttering attention and masking active priorities.
+- The error-understanding reflex (modell-fehler-verstehen-und-senken.py) itself failed, creating a blind spot: diagnostic tooling needs its own fallback
+- Metabolism stress >0.6 triggers conserve mode (max_tasks=3, max_iterations=1), starving exploratory swarms and causing goal staleness.
+- Hand actions fail on relative paths because the working directory diverges from ZOETRON_DATA; all file ops must resolve absolute paths via the environ
+- Free-tier model APIs exhibit cascading failures (503 overload → 429 rate limits) requiring multi-model fallback chains with health-aware routing.
 - Prediction errors persist because no calibration loop compares estimated outcomes against actual results per goal type.
 - Drive goals repeatedly flag simulation deficits and stale swarm targets but no automated refresh or simulation-to-action pipeline exists.
 - FIFO pruning discards high-reuse memories while retaining stale swarm goals, degrading long-term competence.
@@ -51,11 +56,6 @@
 - Reflex-driven model repair succeeds reactively but lacks proactive health monitoring to prevent failures.
 - Duplicate proposals for model routing and utility-based pruning reveal convergent pressure on these two subsystems.
 - Model endpoint failures (429/503) are the dominant error mode, requiring proactive health-aware routing with automatic fallback.
-- Successful skill validation through dream-linking demonstrates that offline simulation can effectively pre-qualify skills before real-world deployment
-- The initial large-scale pruning followed by minimal pruning indicates that memory management may be reactive rather than preventive.
-- The persistent generation of skill proposals without corresponding implementation highlights a critical gap in the system's self-improvement loop.
-- Model latency and token usage fluctuate significantly, undermining deterministic performance and necessitating intelligent request routing.
-- Organ-specific failures, such as the push 'kurz' error, recur despite diagnostics, pointing to the need for automated recovery mechanisms.
 
 ---
 
