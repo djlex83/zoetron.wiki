@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 11:29 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 11:55 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -29,18 +29,23 @@
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
+- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
+- Vorgeschlagene Fähigkeiten umsetzen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler reduzieren und Zuverlässigkeit steigern *(wieder aufgegriffen: 2×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 2×)*
-- Modell-Fehler stark reduzieren *(wieder aufgegriffen: 2×)*
+- Schwarm-Ziele wieder beleben *(wieder aufgegriffen: 2×)*
 - Mehr Simulationen für Skills testen
-- Evolution öfter laufen lassen
-- Vorgeschlagene Fähigkeiten testen und nutzen
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Reflex tools succeed for targeted maintenance (schwarm-wissen update) but lack pre-execution validation for broader hand actions.
+- Drive goals accumulate stale entries (swarm goals, model-error goals) because no TTL or freshness mechanism exists.
+- FIFO pruning discards 60+ events per cycle without regard for reuse value, likely erasing reusable patterns.
+- Push subsystem reports recurring faults each self-diagnosis cycle, indicating a persistent transport or credential issue.
+- Model endpoints exhibit high and variable latency (27-63s) causing cascading timeouts and blocked actions.
 - Push deployment failures correlate with stale context - cycle-start reflexes must atomically refresh goals, critic feedback, and drive signals before 
 - FIFO memory pruning discards high-utility memories; a scorer combining reuse count, downstream success rate, and 7-day half-life recency preserves ope
 - Reflex-driven simulation-to-action execution succeeds when preceded by atomic context fetch (goals, critic feedback, drive signals) but fails without 
@@ -51,11 +56,6 @@
 - Atomic cycle-start context fetching (swarm goals + critic feedback + drive signals) prevents stale-plan execution when environment signals shift mid-c
 - Utility-based pruning (reuse_count × downstream_success_rate × recency_weight) outperforms FIFO by preserving high-leverage memories that enable succe
 - Model endpoint reliability is the primary failure mode, with 429 rate limits and 503 overloads causing cascading planning failures across all free-tie
-- Successful task completion correlates with executable code artifacts (252-line Python script) rather than pure analysis.
-- Calibration consistently underestimates actual cycles by ~2 units (predicted 5 vs actual 7), indicating systematic optimism bias.
-- Hand actions exhibit bimodal latency: either immediate success (~0.2s) or 30-second timeouts, suggesting external process hangs.
-- Nemotron-3-Ultra provides consistent quality but suffers 503 overloads after ~7 successful calls, triggering a 30-minute circuit breaker.
-- Free-tier models on OpenRouter frequently hit 429 rate limits, making them unreliable for sustained workloads.
 
 ---
 
