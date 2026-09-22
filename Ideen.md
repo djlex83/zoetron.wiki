@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 17:42 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 18:16 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -31,16 +31,21 @@
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 3×)*
+- Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 3×)*
 - Modellfehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Organ-Fehler aus Träumen prüfen *(wieder aufgegriffen: 2×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten umsetzen *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen auffrischen und prüfen *(wieder aufgegriffen: 2×)*
-- Vorgeschlagene Fähigkeiten echt nutzbar machen *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Swarm-goal revival succeeds only after artifact (Python script) is verified running—code execution is the true readiness signal.
+- System stress >0.65 triggers conserve mode that caps iterations, starving recovery loops that need retries.
+- Hand actions fail silently when data paths resolve incorrectly; absolute paths via ZOETRON_DATA are mandatory.
+- Nemotron-3-ultra exhibits extreme latency variance (13–122s) even when healthy, breaking fixed timeouts.
+- Free-tier LLM endpoints fail unpredictably under load (503/429), making single-model reliance brittle.
 - Pruning discards volume (facts/events) but ignores semantic relevance to active goals, risking removal of high-value context while retaining noise.
 - Goals persist without TTL or re-validation (evidenced by 'Alte Schwarm-Ziele' drive), causing stale intentions to crowd out fresh, high-signal objecti
 - Skill proposals accumulate (10+ in two cycles) but no validation pipeline exists, so proposed capabilities never get tested, deployed, or retired.
@@ -51,11 +56,6 @@
 - Pruning uses simple FIFO but skill proposals suggest utility-based scoring (reuse × success / age^0.5) would retain higher-value memories.
 - Push organ fails repeatedly across cycles, indicating a systemic integration or configuration issue rather than transient errors.
 - Model latency varies wildly (16-109s) causing reflex delays and timeouts, making latency-aware scheduling critical.
-- Pruning discards 11–12 facts and 38–49 events per cycle blindly; no semantic alignment to active goals risks losing relevant context.
-- Push subsystem fails repeatedly in selbstdiagnose; no circuit-breaker or buffered queue protects downstream consumers.
-- Drive goals recycle identical titles across cycles (model errors, stale swarm goals, skill gap) proving no freshness/TTL mechanism exists.
-- Five skill proposals exist but zero validation pipeline; proposals accumulate while reflexes execute ad-hoc scripts without promotion criteria.
-- Model latency variance (10s–68s) and terminal failure indicate single-model dependency is the primary system reliability bottleneck.
 
 ---
 
