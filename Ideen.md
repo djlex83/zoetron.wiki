@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 14:14 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 14:44 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -31,16 +31,21 @@
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
 - Schwarm-Wissen aktualisieren *(wieder aufgegriffen: 3×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
+- Modellfehler stark reduzieren *(wieder aufgegriffen: 3×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
 - Modellfehler reduzieren *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten umsetzen *(wieder aufgegriffen: 2×)*
 - Vorgeschlagene Fähigkeiten echt nutzbar machen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler reduzieren und Zuverlässigkeit steigern *(wieder aufgegriffen: 2×)*
-- Modell-Fehler verstehen und reduzieren *(wieder aufgegriffen: 2×)*
 
 ## 💭 Nächtliche Erkenntnisse
 
+- FIFO pruning discards 10-56 items per run regardless of reuse value, losing high-utility memories.
+- Reflex tools succeed only when they perform single atomic checks (simulation syntax, swarm completion) not compound workflows.
+- Skill proposals pile up (5+ per cycle) but none enter automated validation, creating a proposal-execution chasm.
+- Drive goals lack expiration, so stale objectives (swarm goals, error reduction) recirculate indefinitely without progress.
+- Model latency fluctuates 6x (14-80s) causing reflex timeouts and unreliable skill validation.
 - FIFO pruning discards 10 facts/56 events per run despite utility-based scorer proposal, wasting reusable context.
 - Guardian conflicts recur because rule precedence isn't codified; conflicts resolve only ad-hoc via combination signals.
 - Swarm goals repeatedly go stale, blocking coordination because no cycle-start reflex fetches fresh goals automatically.
@@ -51,11 +56,6 @@
 - Swarm goals decay into stale drive signals within one cycle, and staleness compounds, requiring atomic refresh before planning begins.
 - Watcher conflicts on hand_result keys create circular deadlocks where the action needed to resolve the conflict is blocked by the conflict itself.
 - Free-tier model endpoints fail with 429 rate-limit errors under load, and retrying the same endpoint is futile—immediate provider fallback is the only
-- Closing issue 562 after one converged cycle suggests the 'check prediction errors more often' goal was operationalized effectively via code artifact g
-- The simulation→revision loop (5 revisions applied) and single-cycle swarm convergence (5 builders, 1 planner, 1 critic) produced a working artifact wi
-- The dots-studio/dots-3-note-preview model consistently succeeds with low latency (4–34s) when larger models fail, validating a small-model fallback st
-- Multiple free-tier models (Gemma-4, Qwen3) simultaneously hit 429 rate limits, indicating shared quota exhaustion across providers on OpenRouter.
-- Nemotron-3-Ultra shows high latency variance (14–160s) and frequent 503 upstream overload errors, making it unreliable as a primary model.
 
 ---
 
