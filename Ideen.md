@@ -1,15 +1,15 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 08:12 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 08:38 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
 
 - Build a skill-promotion pipeline that auto-scaffolds, lint-checks, dry-runs, and benchmarks proposals before m *(hatte die Idee 6×)*
 - Replace age-based pruning with utility_score = reuse_count × downstream_success_rate × recency_weight; prune o *(hatte die Idee 6×)*
+- Create a cycle-start reflex that atomically fetches fresh swarm goals, critic feedback, and open drive signals *(hatte die Idee 5×)*
+- Replace FIFO pruning with a utility scorer (reuse_count × downstream_success_rate × recency_weight) and prune  *(hatte die Idee 5×)*
 - Implement a universal path resolver that expands all paths against ZOETRON_DATA and verifies write permissions *(hatte die Idee 4×)*
-- Create a cycle-start reflex that atomically fetches fresh swarm goals, critic feedback, and open drive signals *(hatte die Idee 4×)*
-- Replace FIFO pruning with a utility scorer (reuse_count × downstream_success_rate × recency_weight) and prune  *(hatte die Idee 4×)*
 - Enforce a universal reflex-tool wrapper capturing stdout/stderr/exit_code, validating JSON schema, and logging *(hatte die Idee 3×)*
 - Wrap every act invocation with a 300s deadline, automatic checkpointing, and model-router circuit-breaker fall *(hatte die Idee 3×)*
 - Enforce skill lifecycle gate: every proposal must pass simulation with risk<2, revisions<2, and sandbox 'accep *(hatte die Idee 3×)*
@@ -31,16 +31,21 @@
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 3×)*
 - Alte Schwarm-Daten aufräumen *(wieder aufgegriffen: 2×)*
 - Simulationen öfter anwenden *(wieder aufgegriffen: 2×)*
+- Modellfehler reduzieren *(wieder aufgegriffen: 2×)*
 - Schwarm-Wissen aktualisieren und nutzen *(wieder aufgegriffen: 2×)*
 - Modell-Fehler reduzieren und Zuverlässigkeit steigern *(wieder aufgegriffen: 2×)*
 - Organfehler aus Traum prüfen
 - Vorschläge in Schwarm-Aktionen wandeln
 - Veraltete Schwarm-Daten aufräumen
 - Vorgeschlagene Fähigkeiten wirklich nutzen
-- Traumerkenntnisse mit Wissen verbinden
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Successful skill validation through dream-linking demonstrates that offline simulation can effectively pre-qualify skills before real-world deployment
+- The initial large-scale pruning followed by minimal pruning indicates that memory management may be reactive rather than preventive.
+- The persistent generation of skill proposals without corresponding implementation highlights a critical gap in the system's self-improvement loop.
+- Model latency and token usage fluctuate significantly, undermining deterministic performance and necessitating intelligent request routing.
+- Organ-specific failures, such as the push 'kurz' error, recur despite diagnostics, pointing to the need for automated recovery mechanisms.
 - Automatic pruning (53 facts, 215 events) and self-diagnosis (caught push failure) maintain system health without manual intervention.
 - Calibration predicted 2 but actual was 9 (error 7), indicating the estimation heuristic severely underestimates complexity.
 - Model latency spikes to 90+ seconds when input tokens exceed 13k, suggesting context window management is critical for responsiveness.
@@ -51,11 +56,6 @@
 - The model error rate of ~33% (26/82) is too high for reliable operation and requires routing or fallback strategies.
 - Stale swarm goals accumulate because there is no automatic refresh mechanism, leading to outdated objectives.
 - Hand actions fail when the expected data file is missing, indicating a need for pre-execution existence checks.
-- Simulations are validated but not deployed, wasting compute on planning without execution feedback.
-- Swarm goals persist stale for weeks because no freshness-renewal mechanism exists in the drive system.
-- Skill proposals accumulate but rarely become deployed capabilities, revealing a broken proposal-to-production pipeline.
-- Model error rate (26 errors / 56 successes) remains high despite reflex fixes, suggesting root causes are architectural not symptomatic.
-- Recurring "push kurz" failures indicate a missing automated recovery loop for critical infrastructure organs.
 
 ---
 

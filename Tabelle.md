@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 4918 Neuronen · 340705 bewertete Synapsen
+Stand: 4919 Neuronen · 340291 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -10,7 +10,7 @@ Stand: 4918 Neuronen · 340705 bewertete Synapsen
 
 | # | Kat | Neuron (Erinnerung) | Synapsen | Ø Stärke |
 |---|---|---|---|---|
-| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 665 | 0.24 |
+| 1 | 💭 | The dots-studio/dots-3-note-preview:free model consistently succ… | 664 | 0.24 |
 | 2 | 💭 | Timeouts on large models suggest that model size correlates with… | 646 | 0.22 |
 | 3 | 💭 | Multiple models returned 429 errors, indicating that rate limiti… | 573 | 0.23 |
 | 4 | 💭 | The repeated HTTP 429 errors from google/gemma-4-26b-a4b-it:free… | 547 | 0.24 |
@@ -18,11 +18,11 @@ Stand: 4918 Neuronen · 340705 bewertete Synapsen
 | 6 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 566 | 0.23 |
 | 7 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 551 | 0.23 |
 | 8 | 💭 | Model timeouts and 429 rate-limit errors dominate failures, indi… | 532 | 0.23 |
-| 9 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 515 | 0.24 |
-| 10 | 💭 | Repeated model failures indicate a need for a circuit-breaker th… | 523 | 0.23 |
-| 11 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 526 | 0.23 |
-| 12 | 💭 | Repeated HTTP 429 errors from the free-tier model indicate the n… | 524 | 0.23 |
-| 13 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 482 | 0.24 |
+| 9 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 514 | 0.24 |
+| 10 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 525 | 0.23 |
+| 11 | 💭 | Repeated model failures indicate a need for a circuit-breaker th… | 522 | 0.23 |
+| 12 | 💭 | Repeated HTTP 429 errors from the free-tier model indicate the n… | 523 | 0.23 |
+| 13 | 💭 | Primary models (gemma-4 variants) consistently fail with 429 rat… | 481 | 0.24 |
 | 14 | 💭 | Latency variance across models (19–112 s) demands per-model SLO … | 533 | 0.22 |
 | 15 | 💭 | The dots-studio fallback model succeeds but with high latency va… | 484 | 0.24 |
 
