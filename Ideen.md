@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 18:16 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 19:07 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -24,8 +24,8 @@
 ## 🔥 Eigene Ziele
 
 - Schwarm-Wissen auffrischen *(wieder aufgegriffen: 7×)*
+- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 5×)*
 - Modell-Fehler reduzieren *(wieder aufgegriffen: 5×)*
-- Modell-Fehler deutlich reduzieren *(wieder aufgegriffen: 4×)*
 - Modell-Fehler stark reduzieren *(wieder aufgegriffen: 4×)*
 - Schwarm-Ziele wieder beleben *(wieder aufgegriffen: 4×)*
 - Schwarm-Wissen auffrischen und nutzen *(wieder aufgegriffen: 3×)*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Aggressive pruning (79 events, 12 facts per run) risks discarding failure traces and critic feedback needed for root-cause analysis; retention should 
+- Calibration consistently underestimates actual performance (predicted 5 vs actual 7, abs_error 2), revealing a systematic negative bias in the predict
+- Hand actions fail silently (exit code 1, empty error field) in 2 of 3 observed executions, indicating missing stderr capture and automatic retry logic
+- Swarm evolution plateaus at score 7 without convergence because the critic detects simulated components (orchestrator heartbeat) but the builder does 
+- Free-tier models exhibit cascading failures: nemotron-3-ultra shows high latency (41-122s) and 503 upstream errors, while gemma/qwen models hit 429 ra
 - Swarm-goal revival succeeds only after artifact (Python script) is verified running—code execution is the true readiness signal.
 - System stress >0.65 triggers conserve mode that caps iterations, starving recovery loops that need retries.
 - Hand actions fail silently when data paths resolve incorrectly; absolute paths via ZOETRON_DATA are mandatory.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate (10+ in two cycles) but no validation pipeline exists, so proposed capabilities never get tested, deployed, or retired.
 - Model latency (79–109 s) and final model_fail show single-model dependency on nemotron-3-ultra creates a reliability bottleneck that stalls the entire
 - Recurring 'push kurz' errors across cycles indicate the push organ lacks timeout, retry, and circuit-breaker guards, making it a systemic fragility po
-- Swarm goals go stale and drive goals repeat (model reliability, fresh goals, simulation use), showing missing goal-lifecycle automation.
-- Skill proposals accumulate but lack a simulation→dry-run→canary pipeline, so validated skills never reach production.
-- Pruning uses simple FIFO but skill proposals suggest utility-based scoring (reuse × success / age^0.5) would retain higher-value memories.
-- Push organ fails repeatedly across cycles, indicating a systemic integration or configuration issue rather than transient errors.
-- Model latency varies wildly (16-109s) causing reflex delays and timeouts, making latency-aware scheduling critical.
 
 ---
 
