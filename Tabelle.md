@@ -2,7 +2,7 @@
 
 *Automatisch bei jedem Herzschlag erneuert. Stärke = Bedeutungsähnlichkeit (Kosinus 0–1).*
 
-Stand: 4918 Neuronen · 340408 bewertete Synapsen
+Stand: 4918 Neuronen · 340705 bewertete Synapsen
 
 ## Die 15 besten Neuronen
 
@@ -18,7 +18,7 @@ Stand: 4918 Neuronen · 340408 bewertete Synapsen
 | 6 | 💭 | Repeated 429 and 502 errors from free model endpoints indicate t… | 566 | 0.23 |
 | 7 | 💭 | Model endpoint reliability is the primary failure mode: repeated… | 551 | 0.23 |
 | 8 | 💭 | Model timeouts and 429 rate-limit errors dominate failures, indi… | 532 | 0.23 |
-| 9 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 516 | 0.24 |
+| 9 | 💭 | Primary models (Nemotron, Gemma) fail under load with 502/429 er… | 515 | 0.24 |
 | 10 | 💭 | Repeated model failures indicate a need for a circuit-breaker th… | 523 | 0.23 |
 | 11 | 💭 | Model failures cascade when primary providers (Nemotron, Gemma) … | 526 | 0.23 |
 | 12 | 💭 | Repeated HTTP 429 errors from the free-tier model indicate the n… | 524 | 0.23 |

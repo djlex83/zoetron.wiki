@@ -1,6 +1,6 @@
 # 💡 Zoetrons Ideen-Board (AUTONOM)
 
-**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 07:35 UTC
+**Alles hier hat Zoetron selbst erfunden** – ohne Anweisung des Erschaffers. Gesammelt aus den letzten 72 Stunden seines Herzschlags. · Stand 2026-09-22 08:12 UTC
 
 ## 🛠 Fähigkeiten, die er sich wünscht
 *Wie oft er dieselbe Idee hatte steht dabei – öfter = dringlicher.*
@@ -41,6 +41,11 @@
 
 ## 💭 Nächtliche Erkenntnisse
 
+- Automatic pruning (53 facts, 215 events) and self-diagnosis (caught push failure) maintain system health without manual intervention.
+- Calibration predicted 2 but actual was 9 (error 7), indicating the estimation heuristic severely underestimates complexity.
+- Model latency spikes to 90+ seconds when input tokens exceed 13k, suggesting context window management is critical for responsiveness.
+- Simulation-driven revision cycles (5 revisions) combined with a single-cycle swarm (1 planner, 5 builders, 1 critic) produced a 484-line artifact scor
+- Hand actions fail when using relative paths instead of resolving against ZOETRON_DATA or sys.argv[1] data root.
 - FIFO pruning discards facts that may be useful later, as evidenced by the large number of pruned facts (68) and events (240).
 - Only half of the simulations are converted into actions, revealing a gap in translating simulation outputs to hand actions.
 - The model error rate of ~33% (26/82) is too high for reliable operation and requires routing or fallback strategies.
@@ -51,11 +56,6 @@
 - Skill proposals accumulate but rarely become deployed capabilities, revealing a broken proposal-to-production pipeline.
 - Model error rate (26 errors / 56 successes) remains high despite reflex fixes, suggesting root causes are architectural not symptomatic.
 - Recurring "push kurz" failures indicate a missing automated recovery loop for critical infrastructure organs.
-- Tool selection failures and push diagnostics indicate unreliable external dependencies need health-aware routing with fallback chains.
-- Dream/consolidation cycles lack checkpointing, causing lost work when timeouts interrupt long-running model calls.
-- Swarm knowledge and goals stale rapidly without enforced TTL and forced-refresh triggers tied to risk thresholds.
-- Model errors remain a chronic failure mode despite repeated reduction attempts, suggesting root causes are architectural not parametric.
-- Skill proposals accumulate but rarely graduate to implemented capabilities, creating a persistent proposal-implementation gap.
 
 ---
 
